@@ -90,7 +90,11 @@ export default function GlbScene({ src, kind, onSelect }: Props) {
     return () => { disposed = true; cancelAnimationFrame(raf); observer.disconnect(); renderer.domElement.removeEventListener('click', click); controls.dispose(); renderer.dispose(); if (root) disposeTree(root); renderer.domElement.remove(); };
   }, [src, kind]);
 
-  return <div ref={host} style={{ width: '100%', height: '100%', position: 'relative' }}>
+  // 注意：3D 宿主 DIV 不放置任何 React 子节点。
+  // WebGL canvas 由本组件命令式 append 到宿主 DIV，若该 DIV 同时承载 React 子节点，
+  // React 在卸载/更新其子节点时会清空容器（textContent = ''），把 canvas 一并移除。
+  return <div style={{ width: '100%', height: '100%', position: 'relative' }}>
+    <div ref={host} style={{ width: '100%', height: '100%' }} />
     {(state.loading || state.error) && <div style={{ position: 'absolute', zIndex: 2, top: 12, left: 12, background: '#fff', padding: '8px 12px', borderRadius: 6 }}>{state.error || `模型加载中 ${state.progress}%`}</div>}
   </div>;
 }
