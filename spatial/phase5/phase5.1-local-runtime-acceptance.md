@@ -11,7 +11,7 @@
 
 | 维度 | 结论 |
 | --- | --- |
-| Git 基线 | PASS（3 次本地提交，无远程、未 push，工作区干净） |
+| Git 基线 | PASS（4 次本地提交，无远程、未 push，工作区干净） |
 | 后端 Spring Boot | PASS（8080，默认 profile，H2 内存库） |
 | 前端 Vite | PASS（5173，`/api` 代理连通） |
 | FastAPI | NOT RUN（经核实不属于数字孪生最小链路，未安装/未升级任何 Python 依赖） |
@@ -49,6 +49,7 @@
 | `0802564` | `chore: 建立本地 Git 基线（阶段 5.1 运行验收前快照）` |
 | `54bb1ab` | `chore: 纳入 phase4 模型备份快照`（`backup/`，7 个文件，约 3 MB） |
 | `8268cde` | `fix(digital-twin): 3D 宿主 DIV 不再承载 React 子节点，避免 canvas 被卸载清空` |
+| `3676a41` | `docs(phase5.1): 本机运行基线与数字孪生最小端到端验收报告` |
 
 提交身份使用命令级配置 `-c user.name="Trae" -c user.email="trae@localhost"`，**未修改全局 git config**。
 
