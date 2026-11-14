@@ -3,6 +3,7 @@
 - 项目：`D:\Study\JAVA\medica-project\hospital`
 - 分支：`feature/phase5.2-equipment-link`
 - 起点提交（阶段 5.1 稳定基线）：`df99b87`（docs(phase5.1): 修正提交计数表述）
+- 本阶段提交：`3f1b73c`（feat(phase5.2): 打通设备三维对象与后端业务数据链路），7 files changed, 610 insertions(+), 31 deletions(-)
 - 本阶段范围：仅 1F 四台医疗设备（CT / MRI / DR / 检验科流水线），未改动床位数据模型、房间、医生、数据库 Schema、GLB 模型与 Three.js 渲染架构
 - 验证环境：后端 Spring Boot 8080（H2 开发库）、前端 Vite 5173、本机 headless Chrome（CDP 9250）
 
@@ -263,6 +264,19 @@ CT 扫描仪 | 设备类型 CT | 设备编号 EQUIP-CT-001 | 所属房间 CT 检
 | 前端构建 | `npm run build`（frontend） | 退出码 0，built in 1m 45s；`index-*.js 2,084.87 kB` 触发 chunk > 500 kB 警告（历史遗留，本阶段未做分包） |
 | 后端编译 | `mvn -B -q compile`（backend） | 退出码 0，无错误输出 |
 | 映射校验 | `node spatial/tools/verify-equipment-binding.mjs --api=http://localhost:8080` | PASS |
+
+## 交付信息
+
+| 项 | 值 |
+| -- | -- |
+| 分支 | `feature/phase5.2-equipment-link`（本地，未建远程、未 push） |
+| 起点 commit | `df99b87` |
+| 本阶段 commit | `3f1b73c` |
+| 工作区状态 | 提交后 `git status --short` 为空（干净） |
+| 前端 typecheck | 退出码 0 |
+| 前端 build | 退出码 0 |
+| 后端 compile | 退出码 0 |
+| 映射校验 | PASS（离线 + 联机） |
 
 ## 脱敏说明
 
