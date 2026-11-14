@@ -16,6 +16,7 @@ export function useCampusData() {
   const [metrics, setMetrics] = useState<TwinMetrics | null>(null);
   const [patients, setPatients] = useState<TwinPatient[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const timerRef = useRef<number | null>(null);
 
   const refresh = useCallback(async () => {
@@ -30,8 +31,10 @@ export function useCampusData() {
       setEvents(ev ?? []);
       setMetrics(mt ?? null);
       setPatients(pt ?? []);
-    } catch {
-      // 数据加载失败保持现状，不打断渲染
+      setError(null);
+    } catch (e) {
+      // 保留上一次成功数据继续渲染，同时把错误暴露给调用方，避免静默吞掉接口异常
+      setError(e instanceof Error ? e.message : '运营数据获取失败');
     } finally {
       setLoading(false);
     }
@@ -45,5 +48,5 @@ export function useCampusData() {
     };
   }, [refresh]);
 
-  return { equipment, events, metrics, patients, loading, refresh };
+  return { equipment, events, metrics, patients, loading, error, refresh };
 }

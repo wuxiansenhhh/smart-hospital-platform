@@ -1,6 +1,10 @@
-// 业务 ID ↔ 三维对象 映射层（阶段二）
-// 与 spatial/mapping/space-objects.json 同步；改动后必须重跑
+// 业务 ID ↔ 三维对象 映射层（阶段二；阶段 5.2 增加设备跨系统身份绑定）
+// 房间/床位与 spatial/mapping/space-objects.json 同步；改动后必须重跑
 // node spatial/tools/build-space-map.mjs 且校验通过。
+// 设备身份以 equipmentBindings.json 为唯一真源，改动后必须重跑
+// node spatial/tools/verify-equipment-binding.mjs 且校验通过。
+
+import equipmentBindings from './equipmentBindings.json';
 
 /** 房间 ID → GLB 对象名：f1-r37 → ROOM-F1-R37 */
 export const roomGltfName = (roomId: string): string =>
@@ -18,26 +22,65 @@ export const buildingGltfName = (buildingId: string): string =>
 export const stripSpatialPrefix = (spatialId: string): string =>
   spatialId.replace(/^(Room_|Bed_)/, '');
 
-/** 检查设备 ↔ 房间绑定（真源；TwinScene 的 EXAM_ROOM_MAP 已迁移到这里） */
-export interface ExamRoomBinding {
-  /** 业务设备类型（/twin/overview examRooms.roomType、/twin/equipment 聚合键） */
-  equipment: 'CT' | 'MRI' | 'DR' | '检验';
-  /** GLB 设备对象名 */
+/**
+ * 设备跨系统身份绑定（唯一真源：equipmentBindings.json）。
+ * 三维对象身份（objectId）↔ 空间映射身份（gltfName / spatialBusinessId）
+ * ↔ 后端业务身份（businessEquipmentId）三者显式登记，禁止推断。
+ */
+export interface EquipmentBinding {
+  /** GLB 设备根节点 extras.objectId；组件节点的 targetObjectId 与之相同 */
+  objectId: string;
+  /** GLB 对象名（组件节点 displayName 前缀），空间映射层 gltfName */
   gltfName: string;
-  /** 所在房间 */
+  /** space-objects.json 的 businessId（空间映射层业务标识） */
+  spatialBusinessId: string;
+  /** /twin/overview examRooms 的 roomType 键（检查室聚合） */
+  examRoomType: string;
+  /** 后端 /api/twin/equipment 的 TwinEquipment.id；null 表示后端暂无对应记录 */
+  businessEquipmentId: string | null;
+  /** 所属房间（空间映射真源） */
   roomId: string;
+  /** 设备展示名称（空间映射真源） */
+  displayName: string;
+  /** 设备类型（面板展示） */
+  equipmentType: string;
 }
 
-export const EXAM_ROOM_BINDINGS: ExamRoomBinding[] = [
-  { equipment: 'CT', gltfName: 'EQUIP-CT-001', roomId: 'f1-r37' },
-  { equipment: 'MRI', gltfName: 'EQUIP-MRI-001', roomId: 'f1-r38' },
-  { equipment: 'DR', gltfName: 'EQUIP-DR-001', roomId: 'f1-r36' },
-  { equipment: '检验', gltfName: 'EQUIP-LIS-001', roomId: 'f1-r42' },
-];
+export const EQUIPMENT_BINDINGS: EquipmentBinding[] =
+  equipmentBindings.bindings as EquipmentBinding[];
 
-/** 兼容旧调用：equipment → roomId（原 TwinScene EXAM_ROOM_MAP） */
-export const examRoomIdOf = (equipment: string): string | undefined =>
-  EXAM_ROOM_BINDINGS.find((b) => b.equipment === equipment)?.roomId;
+/** 兼容旧调用：examRooms.roomType → roomId（原 TwinScene EXAM_ROOM_MAP） */
+export const examRoomIdOf = (examRoomType: string): string | undefined =>
+  EQUIPMENT_BINDINGS.find((b) => b.examRoomType === examRoomType)?.roomId;
+
+/**
+ * 拾取结果是否为设备对象。
+ * 只看 GLB extras 的语义类型（objectType/equipmentId），不做名称推断。
+ */
+export const isEquipmentPick = (
+  picked: Record<string, unknown> | null | undefined,
+): boolean =>
+  !!picked &&
+  (picked.objectType === 'equipment' || typeof picked.equipmentId === 'string');
+
+/**
+ * 从拾取结果解析设备绑定。
+ * 解析顺序固定：GLB objectId → targetObjectId → GLB 对象名（displayName 精确匹配）。
+ * 三者都是 GLB 内的稳定资产标识，不使用业务显示名称推测、数组下标或模糊包含。
+ */
+export function resolveEquipmentBinding(
+  picked: Record<string, unknown> | null | undefined,
+): EquipmentBinding | undefined {
+  if (!picked) return undefined;
+  const objectIds = [picked.objectId, picked.targetObjectId].filter(
+    (v): v is string => typeof v === 'string' && v.length > 0,
+  );
+  const byObjectId = EQUIPMENT_BINDINGS.find((b) => objectIds.includes(b.objectId));
+  if (byObjectId) return byObjectId;
+  // 兜底：组件节点 displayName 为 GLB 对象名（EQUIP-CT-001），精确匹配而非包含匹配
+  const gltfName = typeof picked.displayName === 'string' ? picked.displayName : '';
+  return EQUIPMENT_BINDINGS.find((b) => b.gltfName === gltfName);
+}
 
 /** 1F 演示楼层的归属（聚合楼层现状，见 spatial/mapping/README.md 第 4 节） */
 export const DEMO_FLOOR = {

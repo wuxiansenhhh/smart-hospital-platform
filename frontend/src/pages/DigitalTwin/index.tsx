@@ -16,8 +16,8 @@ import { useTwinData } from './hooks/useTwinData';
 import { buildings } from './data/buildings';
 import { rooms } from './data/floor1Rooms';
 import { beds, bedStatusColor, bedStatusLabel } from './data/floor1Beds';
-import { EXAM_ROOM_BINDINGS } from './data/twinMapping';
-import { EXAM_STATUS_COLORS, FALLBACK_STATUS_COLOR } from './data/twinTheme';
+import { isEquipmentPick, resolveEquipmentBinding } from './data/twinMapping';
+import { EQUIPMENT_STATUS_COLORS, FALLBACK_STATUS_COLOR } from './data/twinTheme';
 import type { RoomDef } from './types';
 
 const { Title } = Typography;
@@ -217,7 +217,9 @@ export default function DigitalTwin() {
               <GlbScene src="/models/clinical-floor-1f/clinical-floor-1f.glb" kind="floor" onSelect={(data) => {
                 setSelectedObject(data);
                 if (!data) { setSelectedRoom(null); return; }
-                const id = String(data.bedId ?? data.equipmentId ?? data.objectId ?? data.targetObjectId ?? data.roomId ?? '');
+                // 设备优先：按 GLB extras 的语义类型判定，一个对象只解析为一种类型，设备不再落入房间分支
+                if (isEquipmentPick(data)) { setSelectedRoom(null); return; }
+                const id = String(data.bedId ?? data.objectId ?? data.targetObjectId ?? data.roomId ?? '');
                 const bedId = id.match(/BED-(B\d+-\d+)/i)?.[1]?.toLowerCase() ?? (id.startsWith('b') ? id : '');
                 if (bedId && beds.some((bed) => bed.id === bedId)) { setSelectedRoom(null); return; }
                 const roomId = String(data.roomId ?? id.match(/ROOM-F1-R\d+/i)?.[0]?.replace('ROOM-', '').toLowerCase() ?? '');
@@ -228,16 +230,56 @@ export default function DigitalTwin() {
                 <Button size="small" style={{ float: 'right' }} onClick={() => { setSelectedObject(null); setSelectedRoom(null); }}>关闭</Button>
                 {(() => {
                   const objectId = String(selectedObject.objectId ?? selectedObject.targetObjectId ?? '');
+                  const roomNameOf = (roomId: string) => rooms.find((r) => r.id === roomId)?.name ?? roomId;
+
+                  // 1) 设备：以 GLB extras 的语义类型判定，身份取自 equipmentBindings.json
+                  if (isEquipmentPick(selectedObject)) {
+                    const binding = resolveEquipmentBinding(selectedObject);
+                    if (!binding) {
+                      return <><b>未识别的设备对象</b><Descriptions size="small" column={1} style={{ marginTop: 12 }}><Descriptions.Item label="三维对象 ID">{objectId || '—'}</Descriptions.Item><Descriptions.Item label="GLB 对象名">{String(selectedObject.displayName ?? '—')}</Descriptions.Item><Descriptions.Item label="所属房间">{roomNameOf(String(selectedObject.roomId ?? ''))}</Descriptions.Item></Descriptions><Tag color="default">空间映射未配置</Tag></>;
+                    }
+                    const business = binding.businessEquipmentId
+                      ? campusData.equipment.find((item) => item.id === binding.businessEquipmentId)
+                      : undefined;
+                    const unlinked = !binding.businessEquipmentId
+                      ? <Tag color="default">业务数据未关联</Tag>
+                      : campusData.loading
+                        ? <>业务数据加载中…</>
+                        : campusData.error
+                          ? <Tag color="red">业务数据获取失败</Tag>
+                          : <Tag color="default">业务数据未关联</Tag>;
+                    return <>
+                      <b>{binding.displayName}</b>
+                      <Descriptions size="small" column={1} style={{ marginTop: 12 }}>
+                        <Descriptions.Item label="设备类型">{binding.equipmentType}</Descriptions.Item>
+                        <Descriptions.Item label="设备编号">{binding.gltfName}</Descriptions.Item>
+                        <Descriptions.Item label="所属房间">{roomNameOf(binding.roomId)}</Descriptions.Item>
+                        <Descriptions.Item label="三维对象 ID">{binding.objectId}</Descriptions.Item>
+                        <Descriptions.Item label="空间映射 ID">{binding.spatialBusinessId}</Descriptions.Item>
+                      </Descriptions>
+                      <div style={{ borderTop: '1px dashed #e8e8e8', margin: '8px 0 0', paddingTop: 8 }}>
+                        <span style={{ fontSize: 12, color: '#8c8c8c' }}>业务运行状态 · /api/twin/equipment（10s 轮询）</span>
+                        <Descriptions size="small" column={1} style={{ marginTop: 8 }}>
+                          <Descriptions.Item label="业务设备 ID">{binding.businessEquipmentId ?? '—'}</Descriptions.Item>
+                          {business ? <>
+                            <Descriptions.Item label="业务设备名称">{business.name}</Descriptions.Item>
+                            <Descriptions.Item label="当前业务状态"><Tag color={EQUIPMENT_STATUS_COLORS[business.status] ?? FALLBACK_STATUS_COLOR}>{business.statusLabel}</Tag><span style={{ fontSize: 12, color: '#8c8c8c', marginLeft: 6 }}>{business.status}</span></Descriptions.Item>
+                            <Descriptions.Item label="今日检查量">{business.todayCount}</Descriptions.Item>
+                            <Descriptions.Item label="待检队列">{business.queueCount}</Descriptions.Item>
+                            <Descriptions.Item label="业务位置">{business.location}</Descriptions.Item>
+                            <Descriptions.Item label="数据来源">TwinService.equipment()（ExamRequest 聚合派生）</Descriptions.Item>
+                          </> : <Descriptions.Item label="当前业务状态">{unlinked}</Descriptions.Item>}
+                          {campusData.error && <Descriptions.Item label="接口异常">{campusData.error}</Descriptions.Item>}
+                        </Descriptions>
+                        <div style={{ fontSize: 11, color: '#bbb' }}>位置来源：推导摆位，仅用于可视化</div>
+                      </div>
+                    </>;
+                  }
+
+                  // 2) 床位
                   const bedId = String(selectedObject.bedId ?? objectId.match(/BED-(B\d+-\d+)/i)?.[1]?.toLowerCase() ?? '');
                   const bed = beds.find((item) => item.id === bedId);
-                  if (bed) return <><b>床位 {bed.id}</b><Descriptions size="small" column={1} style={{ marginTop: 12 }}><Descriptions.Item label="所属房间">{rooms.find((r) => r.id === bed.roomId)?.name ?? bed.roomId}</Descriptions.Item><Descriptions.Item label="状态"><Tag color={bedStatusColor[bed.status]}>{bedStatusLabel[bed.status]}</Tag></Descriptions.Item><Descriptions.Item label="状态来源">静态演示床位数据（非住院 Bed 实体）</Descriptions.Item></Descriptions></>;
-                  const equipmentBinding = EXAM_ROOM_BINDINGS.find((entry) => entry.gltfName === objectId || entry.gltfName === selectedObject.targetObjectId);
-                  if (equipmentBinding) {
-                    const equipment = campusData.equipment.find((item) => item.type === equipmentBinding.equipment || item.name.includes(equipmentBinding.equipment));
-                    const exam = twinData?.examRooms.find((item) => item.roomType === equipmentBinding.equipment);
-                    const status = equipment?.statusLabel ?? exam?.status ?? '暂无业务状态数据';
-                    return <><b>{equipment?.name ?? selectedObject.displayName?.toString() ?? equipmentBinding.equipment}</b><Descriptions size="small" column={1} style={{ marginTop: 12 }}><Descriptions.Item label="设备类型">{equipmentBinding.equipment}</Descriptions.Item><Descriptions.Item label="所属房间">{rooms.find((r) => r.id === equipmentBinding.roomId)?.name}</Descriptions.Item><Descriptions.Item label="当前状态"><Tag color={EXAM_STATUS_COLORS[status] ?? FALLBACK_STATUS_COLOR}>{status}</Tag></Descriptions.Item><Descriptions.Item label="状态来源">{equipment ? 'TwinEquipment 聚合接口' : exam ? 'twin overview 检查室聚合' : '当前无业务数据'}</Descriptions.Item><Descriptions.Item label="位置来源">推导摆位，仅用于可视化</Descriptions.Item></Descriptions></>;
-                  }
+                  if (bed) return <><b>床位 {bed.id}</b><Descriptions size="small" column={1} style={{ marginTop: 12 }}><Descriptions.Item label="所属房间">{roomNameOf(bed.roomId)}</Descriptions.Item><Descriptions.Item label="状态"><Tag color={bedStatusColor[bed.status]}>{bedStatusLabel[bed.status]}</Tag></Descriptions.Item><Descriptions.Item label="状态来源">静态演示床位数据（非住院 Bed 实体）</Descriptions.Item></Descriptions></>;
                   return <b>{String(selectedObject.displayName ?? selectedObject.roomId ?? '空间对象')}</b>;
                 })()}
               </div>}

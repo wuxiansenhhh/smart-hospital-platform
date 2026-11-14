@@ -24,6 +24,15 @@ export const EXAM_STATUS_COLORS: Record<string, string> = {
   排队中: '#fa8c16',
 };
 
+/** 设备状态色（/twin/equipment status 枚举：IDLE/RUNNING/BUSY/MAINTENANCE/FAULT） */
+export const EQUIPMENT_STATUS_COLORS: Record<string, string> = {
+  IDLE: '#52c41a',
+  RUNNING: '#cf1322',
+  BUSY: '#fa8c16',
+  MAINTENANCE: '#faad14',
+  FAULT: '#cf1322',
+};
+
 /** 医生出诊状态色 */
 export const DOCTOR_STATUS_COLORS: Record<string, string> = {
   出诊中: '#52c41a',

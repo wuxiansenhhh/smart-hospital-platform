@@ -1,0 +1,46 @@
+{
+  "version": "phase5.2",
+  "note": "设备跨系统身份绑定唯一真源：GLB objectId <-> 空间映射 gltfName/businessId <-> 后端 /api/twin/equipment 的 TwinEquipment.id。禁止使用数组下标、显示名称模糊匹配或 id 取模建立关联。",
+  "bindings": [
+    {
+      "objectId": "obj-equip-ct",
+      "gltfName": "EQUIP-CT-001",
+      "spatialBusinessId": "CT",
+      "examRoomType": "CT",
+      "businessEquipmentId": "CT-01",
+      "roomId": "f1-r37",
+      "displayName": "CT 扫描仪",
+      "equipmentType": "CT"
+    },
+    {
+      "objectId": "obj-equip-mri",
+      "gltfName": "EQUIP-MRI-001",
+      "spatialBusinessId": "MRI",
+      "examRoomType": "MRI",
+      "businessEquipmentId": "MRI-01",
+      "roomId": "f1-r38",
+      "displayName": "MRI 磁共振",
+      "equipmentType": "MRI"
+    },
+    {
+      "objectId": "obj-equip-dr",
+      "gltfName": "EQUIP-DR-001",
+      "spatialBusinessId": "DR",
+      "examRoomType": "DR",
+      "businessEquipmentId": "DR-01",
+      "roomId": "f1-r36",
+      "displayName": "DR 拍片机",
+      "equipmentType": "DR"
+    },
+    {
+      "objectId": "obj-equip-lis",
+      "gltfName": "EQUIP-LIS-001",
+      "spatialBusinessId": "LIS",
+      "examRoomType": "检验",
+      "businessEquipmentId": "LAB-01",
+      "roomId": "f1-r42",
+      "displayName": "检验科流水线",
+      "equipmentType": "检验"
+    }
+  ]
+}
