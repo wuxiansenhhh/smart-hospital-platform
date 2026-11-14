@@ -11,7 +11,7 @@
 
 | 维度 | 结论 |
 | --- | --- |
-| Git 基线 | PASS（4 次本地提交，无远程、未 push，工作区干净） |
+| Git 基线 | PASS（本地提交已建立，无远程、未 push，工作区干净） |
 | 后端 Spring Boot | PASS（8080，默认 profile，H2 内存库） |
 | 前端 Vite | PASS（5173，`/api` 代理连通） |
 | FastAPI | NOT RUN（经核实不属于数字孪生最小链路，未安装/未升级任何 Python 依赖） |
