@@ -1,0 +1,739 @@
+{
+  "version": "1.0-phase4.1",
+  "generatedBy": "spatial/tools/fit-floor-placement.mjs",
+  "note": "本文件为三维展示用的推导位置，不是医院真实安装坐标。floor.json 是床位坐标真源；设备坐标无真源，全部为 derived-for-visualization。",
+  "constraints": {
+    "bedSize": {
+      "length": 2.1,
+      "width": 1
+    },
+    "wallClearance": 0.1,
+    "bedGap": 0.3,
+    "rowAisle": 0.6,
+    "doorLeaf": 0.9
+  },
+  "equipment": [
+    {
+      "key": "CT",
+      "gltfName": "EQUIP-CT-001",
+      "roomId": "f1-r37",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -20.025
+      },
+      "local": {
+        "x": 0,
+        "z": -2.025
+      },
+      "rotationY": 0,
+      "bbox": {
+        "x": [
+          -1,
+          1
+        ],
+        "z": [
+          -2.8,
+          -1.275
+        ]
+      },
+      "doorSide": "south",
+      "freeSide": "north",
+      "doorClearance": 4.275,
+      "placementSource": "derived-for-visualization",
+      "basis": "扫描架+检查床整体靠背门墙，前方留 4m 通行与准备区"
+    },
+    {
+      "key": "MRI",
+      "gltfName": "EQUIP-MRI-001",
+      "roomId": "f1-r38",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": -19.875
+      },
+      "local": {
+        "x": 0,
+        "z": -1.875
+      },
+      "rotationY": 0,
+      "bbox": {
+        "x": [
+          -1.1,
+          1.1
+        ],
+        "z": [
+          -2.775,
+          -0.975
+        ]
+      },
+      "doorSide": "south",
+      "freeSide": "north",
+      "doorClearance": 3.975,
+      "placementSource": "derived-for-visualization",
+      "basis": "磁体+检查床靠背门墙，屏蔽门外留通行区"
+    },
+    {
+      "key": "DR",
+      "gltfName": "EQUIP-DR-001",
+      "roomId": "f1-r36",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -19.6
+      },
+      "local": {
+        "x": 0,
+        "z": -1.6
+      },
+      "rotationY": 0,
+      "bbox": {
+        "x": [
+          -0.6,
+          1.05
+        ],
+        "z": [
+          -2.8,
+          -0.6
+        ]
+      },
+      "doorSide": "south",
+      "freeSide": "north",
+      "doorClearance": 3.6,
+      "placementSource": "derived-for-visualization",
+      "basis": "机架与摄影床靠背门墙，球管侧留操作位"
+    },
+    {
+      "key": "LIS",
+      "gltfName": "EQUIP-LIS-001",
+      "roomId": "f1-r42",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -4.66
+      },
+      "local": {
+        "x": 0,
+        "z": 1.34
+      },
+      "rotationY": 0,
+      "bbox": {
+        "x": [
+          -1.6,
+          1.6
+        ],
+        "z": [
+          0.84,
+          1.84
+        ]
+      },
+      "doorSide": "north",
+      "freeSide": "south",
+      "doorClearance": 2.84,
+      "placementSource": "derived-for-visualization",
+      "basis": "3.2m 检验流水线靠背门墙布置，保留下方采血通行"
+    }
+  ],
+  "beds": [
+    {
+      "id": "b25-01",
+      "roomId": "f1-r25",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.72,
+        "z": 1.29
+      },
+      "to": {
+        "x": -1.77,
+        "z": 1.29
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -2.34,
+          -0.73
+        ],
+        "z": [
+          0.24,
+          2.34
+        ]
+      }
+    },
+    {
+      "id": "b25-02",
+      "roomId": "f1-r25",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 1.29,
+        "z": 1.29
+      },
+      "to": {
+        "x": 1.3,
+        "z": 1.29
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.73,
+          2.34
+        ],
+        "z": [
+          0.24,
+          2.34
+        ]
+      }
+    },
+    {
+      "id": "b26-01",
+      "roomId": "f1-r26",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.72,
+        "z": 1.29
+      },
+      "to": {
+        "x": -1.77,
+        "z": 1.29
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -2.34,
+          -0.73
+        ],
+        "z": [
+          0.24,
+          2.34
+        ]
+      }
+    },
+    {
+      "id": "b26-02",
+      "roomId": "f1-r26",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 1.29,
+        "z": 1.29
+      },
+      "to": {
+        "x": 1.3,
+        "z": 1.29
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.73,
+          2.34
+        ],
+        "z": [
+          0.24,
+          2.34
+        ]
+      }
+    },
+    {
+      "id": "b27-01",
+      "roomId": "f1-r27",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.72,
+        "z": 1.29
+      },
+      "to": {
+        "x": -1.77,
+        "z": 1.29
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -2.34,
+          -0.73
+        ],
+        "z": [
+          0.24,
+          2.34
+        ]
+      }
+    },
+    {
+      "id": "b27-02",
+      "roomId": "f1-r27",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 1.29,
+        "z": 1.29
+      },
+      "to": {
+        "x": 1.3,
+        "z": 1.29
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.73,
+          2.34
+        ],
+        "z": [
+          0.24,
+          2.34
+        ]
+      }
+    },
+    {
+      "id": "b28-01",
+      "roomId": "f1-r28",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.72,
+        "z": 1.29
+      },
+      "to": {
+        "x": -1.77,
+        "z": 1.29
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -2.34,
+          -0.73
+        ],
+        "z": [
+          0.24,
+          2.34
+        ]
+      }
+    },
+    {
+      "id": "b28-02",
+      "roomId": "f1-r28",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 1.29,
+        "z": 1.29
+      },
+      "to": {
+        "x": 1.3,
+        "z": 1.29
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.73,
+          2.34
+        ],
+        "z": [
+          0.24,
+          2.34
+        ]
+      }
+    },
+    {
+      "id": "b29-01",
+      "roomId": "f1-r29",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.22,
+        "z": 1.79
+      },
+      "to": {
+        "x": -1.27,
+        "z": 1.79
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -1.84,
+          -0.23
+        ],
+        "z": [
+          0.74,
+          2.84
+        ]
+      }
+    },
+    {
+      "id": "b29-02",
+      "roomId": "f1-r29",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 0.79,
+        "z": 1.79
+      },
+      "to": {
+        "x": 0.8,
+        "z": 1.79
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.23,
+          1.84
+        ],
+        "z": [
+          0.74,
+          2.84
+        ]
+      }
+    },
+    {
+      "id": "b29-03",
+      "roomId": "f1-r29",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.22,
+        "z": -0.91
+      },
+      "to": {
+        "x": -1.27,
+        "z": -0.91
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -1.84,
+          -0.23
+        ],
+        "z": [
+          -1.96,
+          0.14
+        ]
+      }
+    },
+    {
+      "id": "b29-04",
+      "roomId": "f1-r29",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 0.79,
+        "z": -0.91
+      },
+      "to": {
+        "x": 0.8,
+        "z": -0.91
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.23,
+          1.84
+        ],
+        "z": [
+          -1.96,
+          0.14
+        ]
+      }
+    },
+    {
+      "id": "b30-01",
+      "roomId": "f1-r30",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.22,
+        "z": 1.79
+      },
+      "to": {
+        "x": -1.27,
+        "z": 1.79
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -1.84,
+          -0.23
+        ],
+        "z": [
+          0.74,
+          2.84
+        ]
+      }
+    },
+    {
+      "id": "b30-02",
+      "roomId": "f1-r30",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 0.79,
+        "z": 1.79
+      },
+      "to": {
+        "x": 0.8,
+        "z": 1.79
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.23,
+          1.84
+        ],
+        "z": [
+          0.74,
+          2.84
+        ]
+      }
+    },
+    {
+      "id": "b30-03",
+      "roomId": "f1-r30",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.22,
+        "z": -0.91
+      },
+      "to": {
+        "x": -1.27,
+        "z": -0.91
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -1.84,
+          -0.23
+        ],
+        "z": [
+          -1.96,
+          0.14
+        ]
+      }
+    },
+    {
+      "id": "b30-04",
+      "roomId": "f1-r30",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 0.79,
+        "z": -0.91
+      },
+      "to": {
+        "x": 0.8,
+        "z": -0.91
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.23,
+          1.84
+        ],
+        "z": [
+          -1.96,
+          0.14
+        ]
+      }
+    },
+    {
+      "id": "b31-01",
+      "roomId": "f1-r31",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.22,
+        "z": 1.79
+      },
+      "to": {
+        "x": -1.27,
+        "z": 1.79
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -1.84,
+          -0.23
+        ],
+        "z": [
+          0.74,
+          2.84
+        ]
+      }
+    },
+    {
+      "id": "b31-02",
+      "roomId": "f1-r31",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 0.79,
+        "z": 1.79
+      },
+      "to": {
+        "x": 0.8,
+        "z": 1.79
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.23,
+          1.84
+        ],
+        "z": [
+          0.74,
+          2.84
+        ]
+      }
+    },
+    {
+      "id": "b31-03",
+      "roomId": "f1-r31",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.22,
+        "z": -0.91
+      },
+      "to": {
+        "x": -1.27,
+        "z": -0.91
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -1.84,
+          -0.23
+        ],
+        "z": [
+          -1.96,
+          0.14
+        ]
+      }
+    },
+    {
+      "id": "b31-04",
+      "roomId": "f1-r31",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 0.79,
+        "z": -0.91
+      },
+      "to": {
+        "x": 0.8,
+        "z": -0.91
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.23,
+          1.84
+        ],
+        "z": [
+          -1.96,
+          0.14
+        ]
+      }
+    },
+    {
+      "id": "b32-01",
+      "roomId": "f1-r32",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.22,
+        "z": 1.79
+      },
+      "to": {
+        "x": -1.27,
+        "z": 1.79
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -1.84,
+          -0.23
+        ],
+        "z": [
+          0.74,
+          2.84
+        ]
+      }
+    },
+    {
+      "id": "b32-02",
+      "roomId": "f1-r32",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 0.79,
+        "z": 1.79
+      },
+      "to": {
+        "x": 0.8,
+        "z": 1.79
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.23,
+          1.84
+        ],
+        "z": [
+          0.74,
+          2.84
+        ]
+      }
+    },
+    {
+      "id": "b32-03",
+      "roomId": "f1-r32",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": -1.22,
+        "z": -0.91
+      },
+      "to": {
+        "x": -1.27,
+        "z": -0.91
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          -1.84,
+          -0.23
+        ],
+        "z": [
+          -1.96,
+          0.14
+        ]
+      }
+    },
+    {
+      "id": "b32-04",
+      "roomId": "f1-r32",
+      "doorSide": "north",
+      "freeSide": "south",
+      "from": {
+        "x": 0.79,
+        "z": -0.91
+      },
+      "to": {
+        "x": 0.8,
+        "z": -0.91
+      },
+      "rotationY": 0,
+      "spans": {
+        "x": [
+          0.23,
+          1.84
+        ],
+        "z": [
+          -1.96,
+          0.14
+        ]
+      }
+    }
+  ]
+}

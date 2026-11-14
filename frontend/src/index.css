@@ -1,0 +1,22 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: -apple-system, "Microsoft YaHei", "PingFang SC", "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  background: #f0f2f5;
+  color: rgba(0, 0, 0, 0.85);
+}
+
+a {
+  color: #1890ff;
+}

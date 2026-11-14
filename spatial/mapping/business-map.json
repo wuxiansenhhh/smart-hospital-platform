@@ -1,0 +1,66 @@
+{
+  "version": "2.0-stage2",
+  "generatedAt": "2026-11-11T13:58:51.594Z",
+  "notes": [
+    "数据库结构与 API 未做任何改动；三维展示属性全部落在本映射层。",
+    "1F 68 房间为聚合演示楼层（含门诊/急诊/医技功能），与园区 7 栋的楼层归属未一一对应，现状挂 b-outpatient-f1，待确认是否拆分。",
+    "DB Bed 表（bed_no 业务编码）为住院床位，属住院楼病区，不在 1F 演示楼层；急诊 24 床为空间配置数据，状态目前静态。",
+    "设备无独立实体表，状态全部由 ExamRequest/OperatingRoom 聚合派生。",
+    "阶段 4.1：1F 为聚合演示场景（sceneId=clinical-floor-1f，sceneType=aggregated-demo-floor）。buildingId=b-outpatient 仅表示演示导航入口（navigationEntryBuildingId），physicalBuildingId=null，不表示已证实的真实建筑归属。",
+    "阶段 4.1：床位坐标来自 floor.json 真源（static-floor.json）；4 台设备无真实安装坐标，位置由 fit-floor-placement.mjs 推导，placementSource=derived-for-visualization。"
+  ],
+  "idConventions": {
+    "room": {
+      "frontend": "f1-rNN",
+      "spatialJson": "Room_f1-rNN",
+      "gltf": "ROOM-F1-RNN",
+      "db": "（无实体）"
+    },
+    "bed": {
+      "frontend": "bNN-nn",
+      "spatialJson": "Bed_bNN-nn",
+      "gltf": "BED-BNN-NN",
+      "db": "（急诊床无实体；住院床用 bed_no）"
+    },
+    "building": {
+      "frontend": "b-<type>",
+      "gltf": "BLDG-<TYPE>",
+      "db": "（无实体）"
+    },
+    "equipment": {
+      "gltf": "EQUIP-<TYPE>-001",
+      "business": "ExamRequest.examType/itemName → CT/MRI/DR/LIS"
+    }
+  },
+  "mappings": [
+    {
+      "spatial": "building/*",
+      "business": "静态 buildings.ts",
+      "liveSource": null
+    },
+    {
+      "spatial": "room/f1-r36,37,38,42",
+      "business": "examRooms[]（/twin/overview）",
+      "liveSource": "ExamRequest 聚合：检查中/排队中/空闲",
+      "binding": "EXAM_ROOM_MAP（硬编码，阶段六迁移到本映射层）"
+    },
+    {
+      "spatial": "room/clinic*12",
+      "business": "doctors[] 前 12 条（/twin/overview）",
+      "liveSource": "Doctor + 当日 Visit 推导出诊状态",
+      "binding": "TwinScene 顺序映射（脆弱，阶段六改为显式）"
+    },
+    {
+      "spatial": "bed/b25-01~b32-04",
+      "business": "无（静态演示）",
+      "liveSource": null,
+      "binding": "floor1Beds.ts 静态 status"
+    },
+    {
+      "spatial": "equipment/CT,MRI,DR,LIS",
+      "business": "/twin/equipment → TwinEquipment",
+      "liveSource": "ExamRequest + OperatingRoom 聚合",
+      "binding": "TwinEquipment.id ↔ EQUIP-*"
+    }
+  ]
+}

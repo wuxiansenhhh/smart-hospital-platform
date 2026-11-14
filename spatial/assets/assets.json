@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0.0",
+  "assets": [
+    { "assetId": "bed", "label": "病床", "category": "furniture", "note": "本阶段仅登记 assetId，无实际3D模型" },
+    { "assetId": "night_stand", "label": "床头柜", "category": "furniture" },
+    { "assetId": "patient_monitor", "label": "床旁监护仪", "category": "device" },
+    { "assetId": "desk", "label": "诊疗桌", "category": "furniture" },
+    { "assetId": "chair", "label": "椅子", "category": "furniture" },
+    { "assetId": "nurse_station", "label": "护士站工作台", "category": "furniture" },
+    { "assetId": "infusion_stand", "label": "输液架", "category": "furniture" },
+    { "assetId": "ct", "label": "CT扫描仪", "category": "equipment" },
+    { "assetId": "mri", "label": "MRI磁共振", "category": "equipment" },
+    { "assetId": "dr", "label": "DR数字X线机", "category": "equipment" },
+    { "assetId": "wheelchair", "label": "轮椅", "category": "furniture" }
+  ]
+}

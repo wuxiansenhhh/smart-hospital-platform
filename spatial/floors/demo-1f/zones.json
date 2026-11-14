@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "floorId": "Floor_demo-1",
+  "zones": [
+    {
+      "id": "Zone_demo-1f_lobby",
+      "type": "zone",
+      "name": "门诊大厅区",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r01", "Room_f1-r02", "Room_f1-r03", "Room_f1-r04", "Room_f1-r05", "Room_f1-r06", "Room_f1-r07"]
+    },
+    {
+      "id": "Zone_demo-1f_internal",
+      "type": "zone",
+      "name": "内科诊区",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r08", "Room_f1-r09", "Room_f1-r10", "Room_f1-r11", "Room_f1-r12", "Room_f1-r13", "Room_f1-r14", "Room_f1-r15"]
+    },
+    {
+      "id": "Zone_demo-1f_surgery",
+      "type": "zone",
+      "name": "外科诊区",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r16", "Room_f1-r17", "Room_f1-r18", "Room_f1-r19", "Room_f1-r20", "Room_f1-r21", "Room_f1-r22", "Room_f1-r23"]
+    },
+    {
+      "id": "Zone_demo-1f_emergency",
+      "type": "zone",
+      "name": "急诊科",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r24", "Room_f1-r25", "Room_f1-r26", "Room_f1-r27", "Room_f1-r28", "Room_f1-r29", "Room_f1-r30", "Room_f1-r31", "Room_f1-r32", "Room_f1-r33", "Room_f1-r34", "Room_f1-r35"]
+    },
+    {
+      "id": "Zone_demo-1f_radiology",
+      "type": "zone",
+      "name": "影像科",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r36", "Room_f1-r37", "Room_f1-r38", "Room_f1-r39", "Room_f1-r40", "Room_f1-r41"]
+    },
+    {
+      "id": "Zone_demo-1f_lab",
+      "type": "zone",
+      "name": "检验科",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r42", "Room_f1-r43", "Room_f1-r44", "Room_f1-r45", "Room_f1-r46", "Room_f1-r47"]
+    },
+    {
+      "id": "Zone_demo-1f_infusion",
+      "type": "zone",
+      "name": "输液区",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r48", "Room_f1-r49"]
+    },
+    {
+      "id": "Zone_demo-1f_public",
+      "type": "zone",
+      "name": "公共服务区",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r50", "Room_f1-r51", "Room_f1-r52", "Room_f1-r53", "Room_f1-r54", "Room_f1-r60", "Room_f1-r61", "Room_f1-r62"]
+    },
+    {
+      "id": "Zone_demo-1f_corridor",
+      "type": "zone",
+      "name": "走廊",
+      "floorId": "Floor_demo-1",
+      "roomIds": ["Room_f1-r55", "Room_f1-r56", "Room_f1-r57", "Room_f1-r58", "Room_f1-r59"]
+    }
+  ]
+}

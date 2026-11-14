@@ -1,0 +1,2542 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "Floor_demo-1",
+  "type": "floor",
+  "name": "演示楼层 1F（门诊+急诊+影像+检验）",
+  "buildingId": "Building_demo-clinical",
+  "floorNo": 1,
+  "elevation": 0,
+  "kind": "detailed",
+  "source": "seed",
+  "rooms": [
+    {
+      "id": "Room_f1-r01",
+      "type": "room",
+      "name": "门诊大厅",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lobby",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 20,
+      "depth": 12,
+      "height": 4,
+      "wallThickness": 0.2,
+      "template": "lobby",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lobby",
+        "roomTypeLabel": "大厅"
+      }
+    },
+    {
+      "id": "Room_f1-r02",
+      "type": "room",
+      "name": "挂号收费窗口 1",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lobby",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 2,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r03",
+      "type": "room",
+      "name": "挂号收费窗口 2",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lobby",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 2,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r04",
+      "type": "room",
+      "name": "挂号收费窗口 3",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lobby",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 2,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r05",
+      "type": "room",
+      "name": "挂号收费窗口 4",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lobby",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": -14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 2,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r06",
+      "type": "room",
+      "name": "药房",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lobby",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 8,
+      "depth": 5,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "pharmacy",
+        "roomTypeLabel": "药房"
+      }
+    },
+    {
+      "id": "Room_f1-r07",
+      "type": "room",
+      "name": "药房取药窗口",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lobby",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 8,
+      "depth": 2,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r08",
+      "type": "room",
+      "name": "内科诊室 1",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_internal",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -16
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r09",
+      "type": "room",
+      "name": "内科诊室 2",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_internal",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": -16
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r10",
+      "type": "room",
+      "name": "内科诊室 3",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_internal",
+      "position": {
+        "x": 20,
+        "y": 0,
+        "z": -16
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r11",
+      "type": "room",
+      "name": "内科诊室 4",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_internal",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r12",
+      "type": "room",
+      "name": "内科诊室 5",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_internal",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": -10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r13",
+      "type": "room",
+      "name": "内科诊室 6",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_internal",
+      "position": {
+        "x": 20,
+        "y": 0,
+        "z": -10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r14",
+      "type": "room",
+      "name": "内科治疗室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_internal",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "treatment",
+        "roomTypeLabel": "治疗室"
+      }
+    },
+    {
+      "id": "Room_f1-r15",
+      "type": "room",
+      "name": "内科护士站",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_internal",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "nurse_station",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "nurse_station",
+        "roomTypeLabel": "护士站"
+      }
+    },
+    {
+      "id": "Room_f1-r16",
+      "type": "room",
+      "name": "外科诊室 1",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_surgery",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": 2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r17",
+      "type": "room",
+      "name": "外科诊室 2",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_surgery",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r18",
+      "type": "room",
+      "name": "外科诊室 3",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_surgery",
+      "position": {
+        "x": 20,
+        "y": 0,
+        "z": 2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r19",
+      "type": "room",
+      "name": "外科诊室 4",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_surgery",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r20",
+      "type": "room",
+      "name": "外科诊室 5",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_surgery",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r21",
+      "type": "room",
+      "name": "外科诊室 6",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_surgery",
+      "position": {
+        "x": 20,
+        "y": 0,
+        "z": 8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "clinic",
+        "roomTypeLabel": "诊室"
+      }
+    },
+    {
+      "id": "Room_f1-r22",
+      "type": "room",
+      "name": "外科换药室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_surgery",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": 14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "treatment",
+        "roomTypeLabel": "治疗室"
+      }
+    },
+    {
+      "id": "Room_f1-r23",
+      "type": "room",
+      "name": "外科护士站",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_surgery",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "nurse_station",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "nurse_station",
+        "roomTypeLabel": "护士站"
+      }
+    },
+    {
+      "id": "Room_f1-r24",
+      "type": "room",
+      "name": "急诊分诊台",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": 16
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_triage",
+        "roomTypeLabel": "分诊台"
+      }
+    },
+    {
+      "id": "Room_f1-r25",
+      "type": "room",
+      "name": "抢救室 1",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": 20
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 5,
+      "depth": 5,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "emergency",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_rescue",
+        "roomTypeLabel": "抢救室"
+      }
+    },
+    {
+      "id": "Room_f1-r26",
+      "type": "room",
+      "name": "抢救室 2",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": 20
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 5,
+      "depth": 5,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "emergency",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_rescue",
+        "roomTypeLabel": "抢救室"
+      }
+    },
+    {
+      "id": "Room_f1-r27",
+      "type": "room",
+      "name": "抢救室 3",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": 27
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 5,
+      "depth": 5,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "emergency",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_rescue",
+        "roomTypeLabel": "抢救室"
+      }
+    },
+    {
+      "id": "Room_f1-r28",
+      "type": "room",
+      "name": "抢救室 4",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": 27
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 5,
+      "depth": 5,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "emergency",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_rescue",
+        "roomTypeLabel": "抢救室"
+      }
+    },
+    {
+      "id": "Room_f1-r29",
+      "type": "room",
+      "name": "留观室 1",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": 20
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 6,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "observation",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_observation",
+        "roomTypeLabel": "留观室"
+      }
+    },
+    {
+      "id": "Room_f1-r30",
+      "type": "room",
+      "name": "留观室 2",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": 27
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 6,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "observation",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_observation",
+        "roomTypeLabel": "留观室"
+      }
+    },
+    {
+      "id": "Room_f1-r31",
+      "type": "room",
+      "name": "留观室 3",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -2,
+        "y": 0,
+        "z": 20
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 6,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "observation",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_observation",
+        "roomTypeLabel": "留观室"
+      }
+    },
+    {
+      "id": "Room_f1-r32",
+      "type": "room",
+      "name": "留观室 4",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -2,
+        "y": 0,
+        "z": 27
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 6,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "observation",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "emergency_observation",
+        "roomTypeLabel": "留观室"
+      }
+    },
+    {
+      "id": "Room_f1-r33",
+      "type": "room",
+      "name": "急诊护士站",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": 24
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 2,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "nurse_station",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "nurse_station",
+        "roomTypeLabel": "护士站"
+      }
+    },
+    {
+      "id": "Room_f1-r34",
+      "type": "room",
+      "name": "急诊治疗室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": 16
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "clinic",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "treatment",
+        "roomTypeLabel": "治疗室"
+      }
+    },
+    {
+      "id": "Room_f1-r35",
+      "type": "room",
+      "name": "急诊医生办公室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_emergency",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": 14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "office",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "office",
+        "roomTypeLabel": "办公室"
+      }
+    },
+    {
+      "id": "Room_f1-r36",
+      "type": "room",
+      "name": "DR 检查室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_radiology",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -18
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 6,
+      "depth": 6,
+      "height": 3,
+      "wallThickness": 0.2,
+      "template": "radiology",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "radiology",
+        "roomTypeLabel": "影像室"
+      }
+    },
+    {
+      "id": "Room_f1-r37",
+      "type": "room",
+      "name": "CT 检查室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_radiology",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -18
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 6,
+      "depth": 6,
+      "height": 3.2,
+      "wallThickness": 0.2,
+      "template": "ct_room",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "radiology",
+        "roomTypeLabel": "CT室"
+      }
+    },
+    {
+      "id": "Room_f1-r38",
+      "type": "room",
+      "name": "MRI 检查室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_radiology",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": -18
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 6,
+      "depth": 6,
+      "height": 3.2,
+      "wallThickness": 0.25,
+      "template": "mri_room",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "radiology",
+        "roomTypeLabel": "MRI室"
+      }
+    },
+    {
+      "id": "Room_f1-r39",
+      "type": "room",
+      "name": "影像登记处",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_radiology",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r40",
+      "type": "room",
+      "name": "影像科阅片室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_radiology",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "office",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "office",
+        "roomTypeLabel": "办公室"
+      }
+    },
+    {
+      "id": "Room_f1-r41",
+      "type": "room",
+      "name": "影像科报告室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_radiology",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": -14
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "office",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "office",
+        "roomTypeLabel": "办公室"
+      }
+    },
+    {
+      "id": "Room_f1-r42",
+      "type": "room",
+      "name": "检验科采血室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lab",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "laboratory",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lab",
+        "roomTypeLabel": "实验室"
+      }
+    },
+    {
+      "id": "Room_f1-r43",
+      "type": "room",
+      "name": "检验科生化室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lab",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "laboratory",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lab",
+        "roomTypeLabel": "实验室"
+      }
+    },
+    {
+      "id": "Room_f1-r44",
+      "type": "room",
+      "name": "检验科免疫室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lab",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": -6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "laboratory",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lab",
+        "roomTypeLabel": "实验室"
+      }
+    },
+    {
+      "id": "Room_f1-r45",
+      "type": "room",
+      "name": "检验科体液室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lab",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "laboratory",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lab",
+        "roomTypeLabel": "实验室"
+      }
+    },
+    {
+      "id": "Room_f1-r46",
+      "type": "room",
+      "name": "检验科微生物室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lab",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "laboratory",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lab",
+        "roomTypeLabel": "实验室"
+      }
+    },
+    {
+      "id": "Room_f1-r47",
+      "type": "room",
+      "name": "检验科报告发放",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_lab",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r48",
+      "type": "room",
+      "name": "输液大厅",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_infusion",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 10,
+      "depth": 8,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "waiting_area",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "infusion",
+        "roomTypeLabel": "输液区"
+      }
+    },
+    {
+      "id": "Room_f1-r49",
+      "type": "room",
+      "name": "输液配药室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_infusion",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r50",
+      "type": "room",
+      "name": "茶水间",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_public",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "waiting_area",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "amenity",
+        "roomTypeLabel": "公共设施"
+      }
+    },
+    {
+      "id": "Room_f1-r51",
+      "type": "room",
+      "name": "卫生间（男）",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_public",
+      "position": {
+        "x": 34,
+        "y": 0,
+        "z": -4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "public_restroom",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "restroom",
+        "roomTypeLabel": "卫生间"
+      }
+    },
+    {
+      "id": "Room_f1-r52",
+      "type": "room",
+      "name": "卫生间（女）",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_public",
+      "position": {
+        "x": 34,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "public_restroom",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "restroom",
+        "roomTypeLabel": "卫生间"
+      }
+    },
+    {
+      "id": "Room_f1-r53",
+      "type": "room",
+      "name": "无障碍卫生间",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_public",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": 6
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "public_restroom",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "restroom",
+        "roomTypeLabel": "卫生间"
+      }
+    },
+    {
+      "id": "Room_f1-r54",
+      "type": "room",
+      "name": "医患沟通室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_public",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "office",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "office",
+        "roomTypeLabel": "办公室"
+      }
+    },
+    {
+      "id": "Room_f1-r55",
+      "type": "corridor",
+      "name": "主走廊",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_corridor",
+      "position": {
+        "x": 28,
+        "y": 0,
+        "z": 4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 36,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "corridor",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "corridor",
+        "roomTypeLabel": "走廊"
+      }
+    },
+    {
+      "id": "Room_f1-r56",
+      "type": "corridor",
+      "name": "横向走廊 A",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_corridor",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": -10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 44,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "corridor",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "corridor",
+        "roomTypeLabel": "走廊"
+      }
+    },
+    {
+      "id": "Room_f1-r57",
+      "type": "corridor",
+      "name": "横向走廊 B",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_corridor",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": 4
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 44,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "corridor",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "corridor",
+        "roomTypeLabel": "走廊"
+      }
+    },
+    {
+      "id": "Room_f1-r58",
+      "type": "corridor",
+      "name": "横向走廊 C",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_corridor",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": 16
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 30,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "corridor",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "corridor",
+        "roomTypeLabel": "走廊"
+      }
+    },
+    {
+      "id": "Room_f1-r59",
+      "type": "corridor",
+      "name": "急诊专用走廊",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_corridor",
+      "position": {
+        "x": -22,
+        "y": 0,
+        "z": 18
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 18,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "corridor",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "corridor",
+        "roomTypeLabel": "走廊"
+      }
+    },
+    {
+      "id": "Room_f1-r60",
+      "type": "room",
+      "name": "母婴室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_public",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "waiting_area",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "amenity",
+        "roomTypeLabel": "公共设施"
+      }
+    },
+    {
+      "id": "Room_f1-r61",
+      "type": "room",
+      "name": "自助服务区",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_public",
+      "position": {
+        "x": 34,
+        "y": 0,
+        "z": -8
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "reception",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "service",
+        "roomTypeLabel": "服务窗口"
+      }
+    },
+    {
+      "id": "Room_f1-r62",
+      "type": "room",
+      "name": "安保值班室",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_public",
+      "position": {
+        "x": 36,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 3,
+      "depth": 3,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "office",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "office",
+        "roomTypeLabel": "办公室"
+      }
+    },
+    {
+      "id": "Room_f1-r63",
+      "type": "room",
+      "name": "中央候诊厅",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_waiting",
+      "position": {
+        "x": -4,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 20,
+      "depth": 8,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "lobby",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lobby",
+        "roomTypeLabel": "大厅"
+      }
+    },
+    {
+      "id": "Room_f1-r64",
+      "type": "room",
+      "name": "儿科候诊区",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_waiting",
+      "position": {
+        "x": 12,
+        "y": 0,
+        "z": 22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 16,
+      "depth": 10,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "lobby",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lobby",
+        "roomTypeLabel": "大厅"
+      }
+    },
+    {
+      "id": "Room_f1-r65",
+      "type": "room",
+      "name": "家属休息区",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_waiting",
+      "position": {
+        "x": 23.5,
+        "y": 0,
+        "z": 22
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 5,
+      "depth": 12,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "lobby",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lobby",
+        "roomTypeLabel": "大厅"
+      }
+    },
+    {
+      "id": "Room_f1-r66",
+      "type": "room",
+      "name": "电梯厅",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_waiting",
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": -2
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 10,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "corridor",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "corridor",
+        "roomTypeLabel": "走廊"
+      }
+    },
+    {
+      "id": "Room_f1-r67",
+      "type": "room",
+      "name": "检验科候诊区",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_waiting",
+      "position": {
+        "x": -21,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 10,
+      "depth": 4,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "lobby",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "lobby",
+        "roomTypeLabel": "大厅"
+      }
+    },
+    {
+      "id": "Room_f1-r68",
+      "type": "room",
+      "name": "医疗街连廊",
+      "buildingId": "Building_demo-clinical",
+      "floorId": "Floor_demo-1",
+      "zoneId": "Zone_demo-1f_waiting",
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": 10
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "width": 4,
+      "depth": 14,
+      "height": 3,
+      "wallThickness": 0.12,
+      "template": "corridor",
+      "doors": [],
+      "windows": [],
+      "source": "seed",
+      "metadata": {
+        "seedType": "corridor",
+        "roomTypeLabel": "走廊"
+      }
+    }
+  ],
+  "beds": [
+    {
+      "id": "Bed_b25-01",
+      "type": "bed",
+      "roomId": "Room_f1-r25",
+      "position": {
+        "x": -1.77,
+        "y": 0.12,
+        "z": 1.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "王大力",
+        "diagnosis": "急性心肌梗死"
+      }
+    },
+    {
+      "id": "Bed_b25-02",
+      "type": "bed",
+      "roomId": "Room_f1-r25",
+      "position": {
+        "x": 1.3,
+        "y": 0.12,
+        "z": 1.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b26-01",
+      "type": "bed",
+      "roomId": "Room_f1-r26",
+      "position": {
+        "x": -1.77,
+        "y": 0.12,
+        "z": 1.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "李秀英",
+        "diagnosis": "脑卒中"
+      }
+    },
+    {
+      "id": "Bed_b26-02",
+      "type": "bed",
+      "roomId": "Room_f1-r26",
+      "position": {
+        "x": 1.3,
+        "y": 0.12,
+        "z": 1.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "cleaning",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b27-01",
+      "type": "bed",
+      "roomId": "Room_f1-r27",
+      "position": {
+        "x": -1.77,
+        "y": 0.12,
+        "z": 1.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "孙立",
+        "diagnosis": "急性心肌梗死"
+      }
+    },
+    {
+      "id": "Bed_b27-02",
+      "type": "bed",
+      "roomId": "Room_f1-r27",
+      "position": {
+        "x": 1.3,
+        "y": 0.12,
+        "z": 1.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b28-01",
+      "type": "bed",
+      "roomId": "Room_f1-r28",
+      "position": {
+        "x": -1.77,
+        "y": 0.12,
+        "z": 1.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "赵明",
+        "diagnosis": "过敏性休克"
+      }
+    },
+    {
+      "id": "Bed_b28-02",
+      "type": "bed",
+      "roomId": "Room_f1-r28",
+      "position": {
+        "x": 1.3,
+        "y": 0.12,
+        "z": 1.29
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b29-01",
+      "type": "bed",
+      "roomId": "Room_f1-r29",
+      "position": {
+        "x": -1.27,
+        "y": 0.12,
+        "z": 1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "刘丽",
+        "diagnosis": "急性胃肠炎"
+      }
+    },
+    {
+      "id": "Bed_b29-02",
+      "type": "bed",
+      "roomId": "Room_f1-r29",
+      "position": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": 1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "陈刚",
+        "diagnosis": "泌尿系感染"
+      }
+    },
+    {
+      "id": "Bed_b29-03",
+      "type": "bed",
+      "roomId": "Room_f1-r29",
+      "position": {
+        "x": -1.27,
+        "y": 0.12,
+        "z": -0.91
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b29-04",
+      "type": "bed",
+      "roomId": "Room_f1-r29",
+      "position": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": -0.91
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b30-01",
+      "type": "bed",
+      "roomId": "Room_f1-r30",
+      "position": {
+        "x": -1.27,
+        "y": 0.12,
+        "z": 1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "张华",
+        "diagnosis": "糖尿病酮症"
+      }
+    },
+    {
+      "id": "Bed_b30-02",
+      "type": "bed",
+      "roomId": "Room_f1-r30",
+      "position": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": 1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "周涛",
+        "diagnosis": "急性胰腺炎"
+      }
+    },
+    {
+      "id": "Bed_b30-03",
+      "type": "bed",
+      "roomId": "Room_f1-r30",
+      "position": {
+        "x": -1.27,
+        "y": 0.12,
+        "z": -0.91
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b30-04",
+      "type": "bed",
+      "roomId": "Room_f1-r30",
+      "position": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": -0.91
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b31-01",
+      "type": "bed",
+      "roomId": "Room_f1-r31",
+      "position": {
+        "x": -1.27,
+        "y": 0.12,
+        "z": 1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "王芳",
+        "diagnosis": "急性支气管炎"
+      }
+    },
+    {
+      "id": "Bed_b31-02",
+      "type": "bed",
+      "roomId": "Room_f1-r31",
+      "position": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": 1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "occupied",
+      "metadata": {
+        "patientName": "吴敏",
+        "diagnosis": "社区获得性肺炎"
+      }
+    },
+    {
+      "id": "Bed_b31-03",
+      "type": "bed",
+      "roomId": "Room_f1-r31",
+      "position": {
+        "x": -1.27,
+        "y": 0.12,
+        "z": -0.91
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b31-04",
+      "type": "bed",
+      "roomId": "Room_f1-r31",
+      "position": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": -0.91
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b32-01",
+      "type": "bed",
+      "roomId": "Room_f1-r32",
+      "position": {
+        "x": -1.27,
+        "y": 0.12,
+        "z": 1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b32-02",
+      "type": "bed",
+      "roomId": "Room_f1-r32",
+      "position": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": 1.79
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b32-03",
+      "type": "bed",
+      "roomId": "Room_f1-r32",
+      "position": {
+        "x": -1.27,
+        "y": 0.12,
+        "z": -0.91
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    },
+    {
+      "id": "Bed_b32-04",
+      "type": "bed",
+      "roomId": "Room_f1-r32",
+      "position": {
+        "x": 0.8,
+        "y": 0.12,
+        "z": -0.91
+      },
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "status": "available",
+      "metadata": {
+        "patientName": null,
+        "diagnosis": null
+      }
+    }
+  ],
+  "corridors": [
+    "Room_f1-r55",
+    "Room_f1-r56",
+    "Room_f1-r57",
+    "Room_f1-r58",
+    "Room_f1-r59"
+  ]
+}

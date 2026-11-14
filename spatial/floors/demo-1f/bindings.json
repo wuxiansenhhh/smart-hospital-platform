@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "floorId": "Floor_demo-1",
+  "bedToPatient": {
+    "Bed_b25-01": { "patientName": "王大力", "diagnosis": "急性心肌梗死" },
+    "Bed_b26-01": { "patientName": "李秀英", "diagnosis": "脑卒中" },
+    "Bed_b27-01": { "patientName": "孙立", "diagnosis": "急性心肌梗死" },
+    "Bed_b28-01": { "patientName": "赵明", "diagnosis": "过敏性休克" },
+    "Bed_b29-01": { "patientName": "刘丽", "diagnosis": "急性胃肠炎" },
+    "Bed_b29-02": { "patientName": "陈刚", "diagnosis": "泌尿系感染" },
+    "Bed_b30-01": { "patientName": "张华", "diagnosis": "糖尿病酮症" },
+    "Bed_b30-02": { "patientName": "周涛", "diagnosis": "急性胰腺炎" },
+    "Bed_b31-01": { "patientName": "王芳", "diagnosis": "急性支气管炎" },
+    "Bed_b31-02": { "patientName": "吴敏", "diagnosis": "社区获得性肺炎" }
+  },
+  "deviceToEquipment": {
+    "Device_CT-01": { "equipmentId": "CT-01", "roomId": "Room_f1-r37" },
+    "Device_MRI-01": { "equipmentId": "MRI-01", "roomId": "Room_f1-r38" },
+    "Device_DR-01": { "equipmentId": "DR-01", "roomId": "Room_f1-r36" },
+    "Device_LAB-01": { "equipmentId": "LAB-01", "roomId": "Room_f1-r43" }
+  },
+  "note": "bedToPatient 当前仅含 patientName（seed 数据无 patientId，待与后端 Patient 实体对齐）；deviceToEquipment 缺 ECG-01（62房间无心电室，见校验报告）"
+}

@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "buildings": [
+    {
+      "id": "Building_demo-clinical",
+      "type": "building",
+      "name": "模拟临床综合楼（演示）",
+      "buildingType": "clinical",
+      "planned": true,
+      "source": "seed",
+      "floorCount": 1,
+      "floorHeight": 3.6,
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "seedBounds": {
+        "minX": -30,
+        "maxX": 37.5,
+        "minZ": -21,
+        "maxZ": 30,
+        "width": 67.5,
+        "depth": 51,
+        "computed": true,
+        "note": "由62个房间AABB计算得到，供Planner参考，非最终建筑几何"
+      },
+      "floors": [
+        {
+          "id": "Floor_demo-1",
+          "floorNo": 1,
+          "kind": "detailed",
+          "elevation": 0
+        }
+      ]
+    },
+    {
+      "id": "Building_b-outpatient",
+      "type": "building",
+      "name": "门诊综合楼",
+      "buildingType": "outpatient",
+      "planned": true,
+      "source": "synthetic",
+      "floorCount": 5,
+      "floorHeight": 3.6,
+      "position": { "x": -20, "y": 0, "z": -12 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "plannedFootprint": { "width": 34, "depth": 16 },
+      "floors": [
+        { "id": "Floor_b-outpatient-1", "floorNo": 1, "kind": "planned", "elevation": 0 },
+        { "id": "Floor_b-outpatient-2", "floorNo": 2, "kind": "planned", "elevation": 3.6 },
+        { "id": "Floor_b-outpatient-3", "floorNo": 3, "kind": "planned", "elevation": 7.2 },
+        { "id": "Floor_b-outpatient-4", "floorNo": 4, "kind": "planned", "elevation": 10.8 },
+        { "id": "Floor_b-outpatient-5", "floorNo": 5, "kind": "planned", "elevation": 14.4 }
+      ]
+    },
+    {
+      "id": "Building_b-inpatient",
+      "type": "building",
+      "name": "住院大楼",
+      "buildingType": "inpatient",
+      "planned": true,
+      "source": "synthetic",
+      "floorCount": 7,
+      "floorHeight": 3.6,
+      "position": { "x": 16, "y": 0, "z": -8 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "plannedFootprint": { "width": 22, "depth": 14 },
+      "floors": [
+        { "id": "Floor_b-inpatient-1", "floorNo": 1, "kind": "planned", "elevation": 0 },
+        { "id": "Floor_b-inpatient-2", "floorNo": 2, "kind": "planned", "elevation": 3.6 },
+        { "id": "Floor_b-inpatient-3", "floorNo": 3, "kind": "planned", "elevation": 7.2 },
+        { "id": "Floor_b-inpatient-4", "floorNo": 4, "kind": "planned", "elevation": 10.8 },
+        { "id": "Floor_b-inpatient-5", "floorNo": 5, "kind": "planned", "elevation": 14.4 },
+        { "id": "Floor_b-inpatient-6", "floorNo": 6, "kind": "planned", "elevation": 18.0 },
+        { "id": "Floor_b-inpatient-7", "floorNo": 7, "kind": "planned", "elevation": 21.6 }
+      ]
+    },
+    {
+      "id": "Building_b-emergency",
+      "type": "building",
+      "name": "急诊急救中心",
+      "buildingType": "emergency",
+      "planned": true,
+      "source": "synthetic",
+      "floorCount": 2,
+      "floorHeight": 3.8,
+      "position": { "x": -18, "y": 0, "z": 20 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "plannedFootprint": { "width": 20, "depth": 12 },
+      "floors": [
+        { "id": "Floor_b-emergency-1", "floorNo": 1, "kind": "planned", "elevation": 0 },
+        { "id": "Floor_b-emergency-2", "floorNo": 2, "kind": "planned", "elevation": 3.8 }
+      ]
+    },
+    {
+      "id": "Building_b-medicaltech",
+      "type": "building",
+      "name": "医技楼",
+      "buildingType": "medicalTech",
+      "planned": true,
+      "source": "synthetic",
+      "floorCount": 3,
+      "floorHeight": 4.0,
+      "position": { "x": 4, "y": 0, "z": 12 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "plannedFootprint": { "width": 24, "depth": 12 },
+      "floors": [
+        { "id": "Floor_b-medicaltech-1", "floorNo": 1, "kind": "planned", "elevation": 0 },
+        { "id": "Floor_b-medicaltech-2", "floorNo": 2, "kind": "planned", "elevation": 4.0 },
+        { "id": "Floor_b-medicaltech-3", "floorNo": 3, "kind": "planned", "elevation": 8.0 }
+      ]
+    },
+    {
+      "id": "Building_b-admin",
+      "type": "building",
+      "name": "行政办公楼",
+      "buildingType": "admin",
+      "planned": true,
+      "source": "synthetic",
+      "floorCount": 4,
+      "floorHeight": 3.6,
+      "position": { "x": 28, "y": 0, "z": 14 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "plannedFootprint": { "width": 14, "depth": 10 },
+      "floors": [
+        { "id": "Floor_b-admin-1", "floorNo": 1, "kind": "planned", "elevation": 0 },
+        { "id": "Floor_b-admin-2", "floorNo": 2, "kind": "planned", "elevation": 3.6 },
+        { "id": "Floor_b-admin-3", "floorNo": 3, "kind": "planned", "elevation": 7.2 },
+        { "id": "Floor_b-admin-4", "floorNo": 4, "kind": "planned", "elevation": 10.8 }
+      ]
+    },
+    {
+      "id": "Building_b-logistics",
+      "type": "building",
+      "name": "后勤保障楼",
+      "buildingType": "logistics",
+      "planned": true,
+      "source": "synthetic",
+      "floorCount": 3,
+      "floorHeight": 3.6,
+      "position": { "x": -30, "y": 0, "z": 6 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "plannedFootprint": { "width": 16, "depth": 10 },
+      "floors": [
+        { "id": "Floor_b-logistics-1", "floorNo": 1, "kind": "planned", "elevation": 0 },
+        { "id": "Floor_b-logistics-2", "floorNo": 2, "kind": "planned", "elevation": 3.6 },
+        { "id": "Floor_b-logistics-3", "floorNo": 3, "kind": "planned", "elevation": 7.2 }
+      ]
+    },
+    {
+      "id": "Building_b-pharmacy",
+      "type": "building",
+      "name": "药库物流中心",
+      "buildingType": "pharmacy",
+      "planned": true,
+      "source": "synthetic",
+      "floorCount": 2,
+      "floorHeight": 4.2,
+      "position": { "x": 8, "y": 0, "z": -22 },
+      "rotation": { "x": 0, "y": 0, "z": 0 },
+      "plannedFootprint": { "width": 18, "depth": 10 },
+      "floors": [
+        { "id": "Floor_b-pharmacy-1", "floorNo": 1, "kind": "planned", "elevation": 0 },
+        { "id": "Floor_b-pharmacy-2", "floorNo": 2, "kind": "planned", "elevation": 4.2 }
+      ]
+    }
+  ]
+}

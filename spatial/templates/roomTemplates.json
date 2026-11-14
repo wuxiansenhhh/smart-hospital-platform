@@ -1,0 +1,297 @@
+{
+  "schemaVersion": "1.0.0",
+  "roomTemplates": [
+    {
+      "type": "lobby",
+      "geometry": { "minWidth": 12, "minDepth": 8, "defaultHeight": 4.0, "defaultWallThickness": 0.2 },
+      "wall": { "type": "EXTERIOR", "thickness": 0.2 },
+      "door": { "count": 2, "wallSide": "south", "width": 2.0, "height": 2.4 },
+      "window": { "required": true, "wallSide": "north", "width": 2.0, "height": 1.8, "sillHeight": 0.9 },
+      "floor": { "material": "tile" },
+      "ceiling": { "enabled": true, "height": 4.0 },
+      "furnishing": [
+        { "assetId": "desk", "layout": { "x": 0, "y": 0, "z": 0 }, "rotation": 0, "count": 1 },
+        { "assetId": "chair", "layout": { "x": 0, "y": 0, "z": 1 }, "rotation": 0, "count": 2 }
+      ],
+      "equipment": [],
+      "lighting": [
+        { "type": "ambient", "intensity": 1.0, "layout": { "x": 0, "y": 3.5, "z": 0 } }
+      ],
+      "semantic": { "label": "大厅", "function": "入口与导诊" }
+    },
+    {
+      "type": "clinic",
+      "geometry": { "minWidth": 4, "minDepth": 4, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 0.9, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.2, "height": 1.4, "sillHeight": 0.9 },
+      "floor": { "material": "PVC" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "desk", "layout": { "x": -1, "y": 0, "z": 1.2 }, "rotation": 0, "count": 1 },
+        { "assetId": "chair", "layout": { "x": -1, "y": 0, "z": 0.4 }, "rotation": 0, "count": 2 }
+      ],
+      "equipment": [],
+      "lighting": [
+        { "type": "panel", "intensity": 1.0, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "诊室", "function": "门诊诊疗" }
+    },
+    {
+      "type": "ward",
+      "geometry": { "minWidth": 4, "minDepth": 5, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 0.9, "height": 2.1 },
+      "window": { "required": true, "wallSide": "north", "width": 1.2, "height": 1.4, "sillHeight": 0.9 },
+      "floor": { "material": "PVC" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "bed", "layout": { "x": -1.5, "y": 0, "z": 1.2 }, "rotation": 0, "count": 2 },
+        { "assetId": "night_stand", "layout": { "x": -1.5, "y": 0, "z": 2.4 }, "rotation": 0, "count": 2 },
+        { "assetId": "infusion_stand", "layout": { "x": 0, "y": 0, "z": 1.2 }, "rotation": 0, "count": 1 }
+      ],
+      "equipment": [
+        { "deviceType": "PATIENT_MONITOR", "assetId": "patient_monitor", "layout": { "x": 1.5, "y": 0, "z": 1.2 }, "rotation": 0 }
+      ],
+      "lighting": [
+        { "type": "panel", "intensity": 0.9, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "病房", "function": "住院治疗" }
+    },
+    {
+      "type": "nurse_station",
+      "geometry": { "minWidth": 4, "minDepth": 3, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 1.0, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.5, "height": 1.4, "sillHeight": 0.9 },
+      "floor": { "material": "PVC" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "nurse_station", "layout": { "x": 0, "y": 0, "z": 0.8 }, "rotation": 0, "count": 1 },
+        { "assetId": "chair", "layout": { "x": 0, "y": 0, "z": 0 }, "rotation": 0, "count": 2 }
+      ],
+      "equipment": [],
+      "lighting": [
+        { "type": "panel", "intensity": 1.0, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "护士站", "function": "病区护理管理" }
+    },
+    {
+      "type": "office",
+      "geometry": { "minWidth": 4, "minDepth": 3, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 0.9, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.2, "height": 1.4, "sillHeight": 0.9 },
+      "floor": { "material": "PVC" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "desk", "layout": { "x": 0, "y": 0, "z": 0.8 }, "rotation": 0, "count": 1 },
+        { "assetId": "chair", "layout": { "x": 0, "y": 0, "z": 0 }, "rotation": 0, "count": 1 }
+      ],
+      "equipment": [],
+      "lighting": [
+        { "type": "panel", "intensity": 1.0, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "办公室", "function": "医护办公" }
+    },
+    {
+      "type": "laboratory",
+      "geometry": { "minWidth": 4, "minDepth": 4, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 1.0, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.2, "height": 1.4, "sillHeight": 0.9 },
+      "floor": { "material": "epoxy" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "desk", "layout": { "x": 0, "y": 0, "z": 1 }, "rotation": 0, "count": 2 }
+      ],
+      "equipment": [],
+      "lighting": [
+        { "type": "panel", "intensity": 1.1, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "实验室", "function": "检验检测" }
+    },
+    {
+      "type": "radiology",
+      "geometry": { "minWidth": 6, "minDepth": 6, "defaultHeight": 3.0, "defaultWallThickness": 0.2 },
+      "wall": { "type": "EXTERIOR", "thickness": 0.2 },
+      "door": { "count": 1, "wallSide": "south", "width": 1.2, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.0, "height": 1.0, "sillHeight": 1.2 },
+      "floor": { "material": "epoxy" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [],
+      "equipment": [
+        { "deviceType": "DR", "assetId": "dr", "layout": { "x": 0, "y": 0, "z": -1 }, "rotation": 0 }
+      ],
+      "lighting": [
+        { "type": "panel", "intensity": 1.0, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "影像室", "function": "放射影像检查" }
+    },
+    {
+      "type": "ct_room",
+      "geometry": { "minWidth": 6, "minDepth": 6, "defaultHeight": 3.2, "defaultWallThickness": 0.2 },
+      "wall": { "type": "EXTERIOR", "thickness": 0.2 },
+      "door": { "count": 2, "wallSide": "south", "width": 1.2, "height": 2.1 },
+      "window": { "required": true, "wallSide": "east", "width": 1.0, "height": 1.0, "sillHeight": 1.2 },
+      "floor": { "material": "epoxy" },
+      "ceiling": { "enabled": true, "height": 3.2 },
+      "furnishing": [],
+      "equipment": [
+        { "deviceType": "CT", "assetId": "ct", "layout": { "x": 0, "y": 0, "z": -1 }, "rotation": 0 }
+      ],
+      "lighting": [
+        { "type": "panel", "intensity": 1.0, "layout": { "x": 0, "y": 2.9, "z": 0 } }
+      ],
+      "semantic": { "label": "CT室", "function": "计算机断层扫描" }
+    },
+    {
+      "type": "mri_room",
+      "geometry": { "minWidth": 7, "minDepth": 7, "defaultHeight": 3.2, "defaultWallThickness": 0.25 },
+      "wall": { "type": "EXTERIOR", "thickness": 0.25 },
+      "door": { "count": 2, "wallSide": "south", "width": 1.4, "height": 2.1 },
+      "window": { "required": true, "wallSide": "east", "width": 1.0, "height": 1.0, "sillHeight": 1.2 },
+      "floor": { "material": "epoxy" },
+      "ceiling": { "enabled": true, "height": 3.2 },
+      "furnishing": [],
+      "equipment": [
+        { "deviceType": "MRI", "assetId": "mri", "layout": { "x": 0, "y": 0, "z": -1 }, "rotation": 0 }
+      ],
+      "lighting": [
+        { "type": "panel", "intensity": 1.0, "layout": { "x": 0, "y": 2.9, "z": 0 } }
+      ],
+      "semantic": { "label": "MRI室", "function": "磁共振成像" }
+    },
+    {
+      "type": "operating_room",
+      "geometry": { "minWidth": 6, "minDepth": 6, "defaultHeight": 3.0, "defaultWallThickness": 0.2 },
+      "wall": { "type": "EXTERIOR", "thickness": 0.2 },
+      "door": { "count": 2, "wallSide": "south", "width": 1.4, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.0, "height": 1.0, "sillHeight": 1.2 },
+      "floor": { "material": "epoxy" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [],
+      "equipment": [],
+      "lighting": [
+        { "type": "task", "intensity": 1.2, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "手术室", "function": "手术治疗" }
+    },
+    {
+      "type": "emergency",
+      "geometry": { "minWidth": 5, "minDepth": 5, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 1.2, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.0, "height": 1.0, "sillHeight": 1.0 },
+      "floor": { "material": "PVC" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "bed", "layout": { "x": -1, "y": 0, "z": 1 }, "rotation": 0, "count": 2 }
+      ],
+      "equipment": [
+        { "deviceType": "PATIENT_MONITOR", "assetId": "patient_monitor", "layout": { "x": 1, "y": 0, "z": 1 }, "rotation": 0 }
+      ],
+      "lighting": [
+        { "type": "panel", "intensity": 1.1, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "抢救室", "function": "急诊抢救" }
+    },
+    {
+      "type": "observation",
+      "geometry": { "minWidth": 4, "minDepth": 6, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 0.9, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.2, "height": 1.4, "sillHeight": 0.9 },
+      "floor": { "material": "PVC" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "bed", "layout": { "x": -1.2, "y": 0, "z": 1 }, "rotation": 0, "count": 4 }
+      ],
+      "equipment": [],
+      "lighting": [
+        { "type": "panel", "intensity": 0.9, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "留观室", "function": "急诊留观" }
+    },
+    {
+      "type": "waiting_area",
+      "geometry": { "minWidth": 8, "minDepth": 6, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 1.5, "height": 2.4 },
+      "window": { "required": false, "wallSide": "north", "width": 1.5, "height": 1.6, "sillHeight": 0.9 },
+      "floor": { "material": "tile" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "chair", "layout": { "x": 0, "y": 0, "z": 0 }, "rotation": 0, "count": 8 }
+      ],
+      "equipment": [],
+      "lighting": [
+        { "type": "ambient", "intensity": 1.0, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "候诊区", "function": "患者候诊" }
+    },
+    {
+      "type": "public_restroom",
+      "geometry": { "minWidth": 3, "minDepth": 4, "defaultHeight": 2.8, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 0.9, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 0.8, "height": 1.0, "sillHeight": 1.5 },
+      "floor": { "material": "tile" },
+      "ceiling": { "enabled": true, "height": 2.8 },
+      "furnishing": [],
+      "equipment": [],
+      "lighting": [
+        { "type": "panel", "intensity": 0.9, "layout": { "x": 0, "y": 2.5, "z": 0 } }
+      ],
+      "semantic": { "label": "公共卫生间", "function": "公共设施" }
+    },
+    {
+      "type": "entrance",
+      "geometry": { "minWidth": 6, "minDepth": 4, "defaultHeight": 3.6, "defaultWallThickness": 0.2 },
+      "wall": { "type": "EXTERIOR", "thickness": 0.2 },
+      "door": { "count": 1, "wallSide": "south", "width": 2.4, "height": 2.7 },
+      "window": { "required": true, "wallSide": "north", "width": 2.0, "height": 1.8, "sillHeight": 0.9 },
+      "floor": { "material": "tile" },
+      "ceiling": { "enabled": true, "height": 3.6 },
+      "furnishing": [],
+      "equipment": [],
+      "lighting": [
+        { "type": "ambient", "intensity": 1.0, "layout": { "x": 0, "y": 3.2, "z": 0 } }
+      ],
+      "semantic": { "label": "入口", "function": "建筑入口" }
+    },
+    {
+      "type": "reception",
+      "geometry": { "minWidth": 4, "minDepth": 3, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 1, "wallSide": "south", "width": 1.0, "height": 2.1 },
+      "window": { "required": false, "wallSide": "north", "width": 1.2, "height": 1.4, "sillHeight": 0.9 },
+      "floor": { "material": "tile" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [
+        { "assetId": "desk", "layout": { "x": 0, "y": 0, "z": 0.8 }, "rotation": 0, "count": 1 },
+        { "assetId": "chair", "layout": { "x": 0, "y": 0, "z": 0 }, "rotation": 0, "count": 1 }
+      ],
+      "equipment": [],
+      "lighting": [
+        { "type": "panel", "intensity": 1.0, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "接待/服务", "function": "挂号收费/分诊/取药" }
+    },
+    {
+      "type": "corridor",
+      "geometry": { "minWidth": 3, "minDepth": 3, "defaultHeight": 3.0, "defaultWallThickness": 0.12 },
+      "wall": { "type": "INTERIOR", "thickness": 0.12 },
+      "door": { "count": 0, "wallSide": "none", "width": 0, "height": 0 },
+      "window": { "required": false, "wallSide": "none", "width": 0, "height": 0, "sillHeight": 0 },
+      "floor": { "material": "PVC" },
+      "ceiling": { "enabled": true, "height": 3.0 },
+      "furnishing": [],
+      "equipment": [],
+      "lighting": [
+        { "type": "ambient", "intensity": 0.8, "layout": { "x": 0, "y": 2.7, "z": 0 } }
+      ],
+      "semantic": { "label": "走廊", "function": "水平交通" }
+    }
+  ]
+}

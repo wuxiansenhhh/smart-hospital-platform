@@ -1,0 +1,11 @@
+models:
+  ecg:
+    id: ecg
+    name: "十二导联心电图多标签分类"
+    description: "基于双分支神经网络，输出 5 类诊断概率：NORM/MI/STTC/CD/HYP"
+    version: "1.0.0"
+    weight_path: "D:/Study/datastructure/output_ultimate/ensemble_models/model_seed_42.pth"
+    signal_dir: "D:/paper/paper1/dataset/ptb-xl-a-large-publicly-available-electrocardiography-dataset-1.0.3/signals_npy"
+    tf_dir: "D:/Study/PythonProject/Test/ptbxl_tfimages"
+    class_names: ["NORM", "MI", "STTC", "CD", "HYP"]
+    enabled: true
