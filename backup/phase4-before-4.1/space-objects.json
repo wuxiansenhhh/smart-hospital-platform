@@ -1,0 +1,4336 @@
+{
+  "version": "2.0-stage2",
+  "count": 129,
+  "objects": [
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-building-b-outpatient",
+      "objectType": "building",
+      "buildingId": "b-outpatient",
+      "floorId": null,
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static(buildings.ts)：园区空间配置，数据库无建筑实体",
+      "gltfName": "BLDG-OUTPATIENT",
+      "name": "门诊综合楼",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -12
+      },
+      "size": {
+        "w": 34,
+        "d": 16,
+        "h": 18
+      },
+      "meta": {
+        "floors": 5,
+        "floorHeight": 3.6,
+        "color": "#5B8FF9"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-outpatient-f1",
+      "objectType": "floor",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：唯一有房间数据的楼层（聚合演示楼层，见 business-map 说明）",
+      "gltfName": "FLOOR-OUTPATIENT-F1",
+      "name": "门诊楼 1F",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -12
+      },
+      "size": {
+        "w": 34,
+        "d": 16,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-outpatient-f2",
+      "objectType": "floor",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f2",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-OUTPATIENT-F2",
+      "name": "门诊楼 2F",
+      "position": {
+        "x": -20,
+        "y": 3.6,
+        "z": -12
+      },
+      "size": {
+        "w": 34,
+        "d": 16,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-outpatient-f3",
+      "objectType": "floor",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f3",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-OUTPATIENT-F3",
+      "name": "门诊楼 3F",
+      "position": {
+        "x": -20,
+        "y": 7.2,
+        "z": -12
+      },
+      "size": {
+        "w": 34,
+        "d": 16,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-outpatient-f4",
+      "objectType": "floor",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f4",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-OUTPATIENT-F4",
+      "name": "门诊楼 4F",
+      "position": {
+        "x": -20,
+        "y": 10.8,
+        "z": -12
+      },
+      "size": {
+        "w": 34,
+        "d": 16,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-outpatient-f5",
+      "objectType": "floor",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f5",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-OUTPATIENT-F5",
+      "name": "门诊楼 5F",
+      "position": {
+        "x": -20,
+        "y": 14.4,
+        "z": -12
+      },
+      "size": {
+        "w": 34,
+        "d": 16,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-building-b-inpatient",
+      "objectType": "building",
+      "buildingId": "b-inpatient",
+      "floorId": null,
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static(buildings.ts)：园区空间配置，数据库无建筑实体",
+      "gltfName": "BLDG-INPATIENT",
+      "name": "住院大楼",
+      "position": {
+        "x": 16,
+        "y": 0,
+        "z": -8
+      },
+      "size": {
+        "w": 22,
+        "d": 14,
+        "h": 25.2
+      },
+      "meta": {
+        "floors": 7,
+        "floorHeight": 3.6,
+        "color": "#61C0BF"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-inpatient-f1",
+      "objectType": "floor",
+      "buildingId": "b-inpatient",
+      "floorId": "b-inpatient-f1",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-INPATIENT-F1",
+      "name": "住院楼 1F",
+      "position": {
+        "x": 16,
+        "y": 0,
+        "z": -8
+      },
+      "size": {
+        "w": 22,
+        "d": 14,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-inpatient-f2",
+      "objectType": "floor",
+      "buildingId": "b-inpatient",
+      "floorId": "b-inpatient-f2",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-INPATIENT-F2",
+      "name": "住院楼 2F",
+      "position": {
+        "x": 16,
+        "y": 3.6,
+        "z": -8
+      },
+      "size": {
+        "w": 22,
+        "d": 14,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-inpatient-f3",
+      "objectType": "floor",
+      "buildingId": "b-inpatient",
+      "floorId": "b-inpatient-f3",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-INPATIENT-F3",
+      "name": "住院楼 3F",
+      "position": {
+        "x": 16,
+        "y": 7.2,
+        "z": -8
+      },
+      "size": {
+        "w": 22,
+        "d": 14,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-inpatient-f4",
+      "objectType": "floor",
+      "buildingId": "b-inpatient",
+      "floorId": "b-inpatient-f4",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-INPATIENT-F4",
+      "name": "住院楼 4F",
+      "position": {
+        "x": 16,
+        "y": 10.8,
+        "z": -8
+      },
+      "size": {
+        "w": 22,
+        "d": 14,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-inpatient-f5",
+      "objectType": "floor",
+      "buildingId": "b-inpatient",
+      "floorId": "b-inpatient-f5",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-INPATIENT-F5",
+      "name": "住院楼 5F",
+      "position": {
+        "x": 16,
+        "y": 14.4,
+        "z": -8
+      },
+      "size": {
+        "w": 22,
+        "d": 14,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-inpatient-f6",
+      "objectType": "floor",
+      "buildingId": "b-inpatient",
+      "floorId": "b-inpatient-f6",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-INPATIENT-F6",
+      "name": "住院楼 6F",
+      "position": {
+        "x": 16,
+        "y": 18,
+        "z": -8
+      },
+      "size": {
+        "w": 22,
+        "d": 14,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-inpatient-f7",
+      "objectType": "floor",
+      "buildingId": "b-inpatient",
+      "floorId": "b-inpatient-f7",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-INPATIENT-F7",
+      "name": "住院楼 7F",
+      "position": {
+        "x": 16,
+        "y": 21.6,
+        "z": -8
+      },
+      "size": {
+        "w": 22,
+        "d": 14,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-building-b-emergency",
+      "objectType": "building",
+      "buildingId": "b-emergency",
+      "floorId": null,
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static(buildings.ts)：园区空间配置，数据库无建筑实体",
+      "gltfName": "BLDG-EMERGENCY",
+      "name": "急诊急救中心",
+      "position": {
+        "x": -18,
+        "y": 0,
+        "z": 20
+      },
+      "size": {
+        "w": 20,
+        "d": 12,
+        "h": 7.6
+      },
+      "meta": {
+        "floors": 2,
+        "floorHeight": 3.8,
+        "color": "#F759AB"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-emergency-f1",
+      "objectType": "floor",
+      "buildingId": "b-emergency",
+      "floorId": "b-emergency-f1",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-EMERGENCY-F1",
+      "name": "急诊楼 1F",
+      "position": {
+        "x": -18,
+        "y": 0,
+        "z": 20
+      },
+      "size": {
+        "w": 20,
+        "d": 12,
+        "h": 3.8
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-emergency-f2",
+      "objectType": "floor",
+      "buildingId": "b-emergency",
+      "floorId": "b-emergency-f2",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-EMERGENCY-F2",
+      "name": "急诊楼 2F",
+      "position": {
+        "x": -18,
+        "y": 3.8,
+        "z": 20
+      },
+      "size": {
+        "w": 20,
+        "d": 12,
+        "h": 3.8
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-building-b-medicaltech",
+      "objectType": "building",
+      "buildingId": "b-medicaltech",
+      "floorId": null,
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static(buildings.ts)：园区空间配置，数据库无建筑实体",
+      "gltfName": "BLDG-MEDICALTECH",
+      "name": "医技楼",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": 12
+      },
+      "size": {
+        "w": 24,
+        "d": 12,
+        "h": 12
+      },
+      "meta": {
+        "floors": 3,
+        "floorHeight": 4,
+        "color": "#5AD8A6"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-medicaltech-f1",
+      "objectType": "floor",
+      "buildingId": "b-medicaltech",
+      "floorId": "b-medicaltech-f1",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-MEDICALTECH-F1",
+      "name": "医技楼 1F",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": 12
+      },
+      "size": {
+        "w": 24,
+        "d": 12,
+        "h": 4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-medicaltech-f2",
+      "objectType": "floor",
+      "buildingId": "b-medicaltech",
+      "floorId": "b-medicaltech-f2",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-MEDICALTECH-F2",
+      "name": "医技楼 2F",
+      "position": {
+        "x": 4,
+        "y": 4,
+        "z": 12
+      },
+      "size": {
+        "w": 24,
+        "d": 12,
+        "h": 4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-medicaltech-f3",
+      "objectType": "floor",
+      "buildingId": "b-medicaltech",
+      "floorId": "b-medicaltech-f3",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-MEDICALTECH-F3",
+      "name": "医技楼 3F",
+      "position": {
+        "x": 4,
+        "y": 8,
+        "z": 12
+      },
+      "size": {
+        "w": 24,
+        "d": 12,
+        "h": 4
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-building-b-admin",
+      "objectType": "building",
+      "buildingId": "b-admin",
+      "floorId": null,
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static(buildings.ts)：园区空间配置，数据库无建筑实体",
+      "gltfName": "BLDG-ADMIN",
+      "name": "行政办公楼",
+      "position": {
+        "x": 28,
+        "y": 0,
+        "z": 14
+      },
+      "size": {
+        "w": 14,
+        "d": 10,
+        "h": 14.4
+      },
+      "meta": {
+        "floors": 4,
+        "floorHeight": 3.6,
+        "color": "#D3A2FF"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-admin-f1",
+      "objectType": "floor",
+      "buildingId": "b-admin",
+      "floorId": "b-admin-f1",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-ADMIN-F1",
+      "name": "行政楼 1F",
+      "position": {
+        "x": 28,
+        "y": 0,
+        "z": 14
+      },
+      "size": {
+        "w": 14,
+        "d": 10,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-admin-f2",
+      "objectType": "floor",
+      "buildingId": "b-admin",
+      "floorId": "b-admin-f2",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-ADMIN-F2",
+      "name": "行政楼 2F",
+      "position": {
+        "x": 28,
+        "y": 3.6,
+        "z": 14
+      },
+      "size": {
+        "w": 14,
+        "d": 10,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-admin-f3",
+      "objectType": "floor",
+      "buildingId": "b-admin",
+      "floorId": "b-admin-f3",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-ADMIN-F3",
+      "name": "行政楼 3F",
+      "position": {
+        "x": 28,
+        "y": 7.2,
+        "z": 14
+      },
+      "size": {
+        "w": 14,
+        "d": 10,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-admin-f4",
+      "objectType": "floor",
+      "buildingId": "b-admin",
+      "floorId": "b-admin-f4",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-ADMIN-F4",
+      "name": "行政楼 4F",
+      "position": {
+        "x": 28,
+        "y": 10.8,
+        "z": 14
+      },
+      "size": {
+        "w": 14,
+        "d": 10,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-building-b-logistics",
+      "objectType": "building",
+      "buildingId": "b-logistics",
+      "floorId": null,
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static(buildings.ts)：园区空间配置，数据库无建筑实体",
+      "gltfName": "BLDG-LOGISTICS",
+      "name": "后勤保障楼",
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": 6
+      },
+      "size": {
+        "w": 16,
+        "d": 10,
+        "h": 10.8
+      },
+      "meta": {
+        "floors": 3,
+        "floorHeight": 3.6,
+        "color": "#FFD666"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-logistics-f1",
+      "objectType": "floor",
+      "buildingId": "b-logistics",
+      "floorId": "b-logistics-f1",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-LOGISTICS-F1",
+      "name": "后勤楼 1F",
+      "position": {
+        "x": -30,
+        "y": 0,
+        "z": 6
+      },
+      "size": {
+        "w": 16,
+        "d": 10,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-logistics-f2",
+      "objectType": "floor",
+      "buildingId": "b-logistics",
+      "floorId": "b-logistics-f2",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-LOGISTICS-F2",
+      "name": "后勤楼 2F",
+      "position": {
+        "x": -30,
+        "y": 3.6,
+        "z": 6
+      },
+      "size": {
+        "w": 16,
+        "d": 10,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-logistics-f3",
+      "objectType": "floor",
+      "buildingId": "b-logistics",
+      "floorId": "b-logistics-f3",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-LOGISTICS-F3",
+      "name": "后勤楼 3F",
+      "position": {
+        "x": -30,
+        "y": 7.2,
+        "z": 6
+      },
+      "size": {
+        "w": 16,
+        "d": 10,
+        "h": 3.6
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-building-b-pharmacy",
+      "objectType": "building",
+      "buildingId": "b-pharmacy",
+      "floorId": null,
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static(buildings.ts)：园区空间配置，数据库无建筑实体",
+      "gltfName": "BLDG-PHARMACY",
+      "name": "药库物流中心",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -22
+      },
+      "size": {
+        "w": 18,
+        "d": 10,
+        "h": 8.4
+      },
+      "meta": {
+        "floors": 2,
+        "floorHeight": 4.2,
+        "color": "#F6BD16"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-pharmacy-f1",
+      "objectType": "floor",
+      "buildingId": "b-pharmacy",
+      "floorId": "b-pharmacy-f1",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-PHARMACY-F1",
+      "name": "药库 1F",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -22
+      },
+      "size": {
+        "w": 18,
+        "d": 10,
+        "h": 4.2
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-floor-b-pharmacy-f2",
+      "objectType": "floor",
+      "buildingId": "b-pharmacy",
+      "floorId": "b-pharmacy-f2",
+      "roomId": null,
+      "businessId": null,
+      "businessSource": "static：仅楼层结构，无房间数据（按要求不编造）",
+      "gltfName": "FLOOR-PHARMACY-F2",
+      "name": "药库 2F",
+      "position": {
+        "x": 8,
+        "y": 4.2,
+        "z": -22
+      },
+      "size": {
+        "w": 18,
+        "d": 10,
+        "h": 4.2
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r01",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r01",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R01",
+      "name": "门诊大厅",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -8
+      },
+      "size": {
+        "w": 20,
+        "d": 12,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lobby"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r02",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r02",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R02",
+      "name": "挂号收费窗口 1",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -14
+      },
+      "size": {
+        "w": 3,
+        "d": 2,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r03",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r03",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R03",
+      "name": "挂号收费窗口 2",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -14
+      },
+      "size": {
+        "w": 3,
+        "d": 2,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r04",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r04",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R04",
+      "name": "挂号收费窗口 3",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -14
+      },
+      "size": {
+        "w": 3,
+        "d": 2,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r05",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r05",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R05",
+      "name": "挂号收费窗口 4",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": -14
+      },
+      "size": {
+        "w": 3,
+        "d": 2,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r06",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r06",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R06",
+      "name": "药房",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -8
+      },
+      "size": {
+        "w": 8,
+        "d": 5,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "pharmacy"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r07",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r07",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R07",
+      "name": "药房取药窗口",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -4
+      },
+      "size": {
+        "w": 8,
+        "d": 2,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r08",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r08",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R08",
+      "name": "内科诊室 1",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -16
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r09",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r09",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R09",
+      "name": "内科诊室 2",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": -16
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r10",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r10",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R10",
+      "name": "内科诊室 3",
+      "position": {
+        "x": 20,
+        "y": 0,
+        "z": -16
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r11",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r11",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R11",
+      "name": "内科诊室 4",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -10
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r12",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r12",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R12",
+      "name": "内科诊室 5",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": -10
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r13",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r13",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R13",
+      "name": "内科诊室 6",
+      "position": {
+        "x": 20,
+        "y": 0,
+        "z": -10
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r14",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r14",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R14",
+      "name": "内科治疗室",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": -4
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "treatment"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r15",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r15",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R15",
+      "name": "内科护士站",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": -4
+      },
+      "size": {
+        "w": 4,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "nurse_station"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r16",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r16",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R16",
+      "name": "外科诊室 1",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": 2
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r17",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r17",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R17",
+      "name": "外科诊室 2",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 2
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r18",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r18",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R18",
+      "name": "外科诊室 3",
+      "position": {
+        "x": 20,
+        "y": 0,
+        "z": 2
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r19",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r19",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R19",
+      "name": "外科诊室 4",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": 8
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r20",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r20",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R20",
+      "name": "外科诊室 5",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 8
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r21",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r21",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R21",
+      "name": "外科诊室 6",
+      "position": {
+        "x": 20,
+        "y": 0,
+        "z": 8
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "clinic"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r22",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r22",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R22",
+      "name": "外科换药室",
+      "position": {
+        "x": 8,
+        "y": 0,
+        "z": 14
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "treatment"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r23",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r23",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R23",
+      "name": "外科护士站",
+      "position": {
+        "x": 14,
+        "y": 0,
+        "z": 14
+      },
+      "size": {
+        "w": 4,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "nurse_station"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r24",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r24",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R24",
+      "name": "急诊分诊台",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": 16
+      },
+      "size": {
+        "w": 4,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_triage"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r25",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r25",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R25",
+      "name": "抢救室 1",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": 20
+      },
+      "size": {
+        "w": 5,
+        "d": 5,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_rescue"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r26",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r26",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R26",
+      "name": "抢救室 2",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": 20
+      },
+      "size": {
+        "w": 5,
+        "d": 5,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_rescue"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r27",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r27",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R27",
+      "name": "抢救室 3",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": 27
+      },
+      "size": {
+        "w": 5,
+        "d": 5,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_rescue"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r28",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r28",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R28",
+      "name": "抢救室 4",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": 27
+      },
+      "size": {
+        "w": 5,
+        "d": 5,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_rescue"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r29",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r29",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R29",
+      "name": "留观室 1",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": 20
+      },
+      "size": {
+        "w": 4,
+        "d": 6,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_observation"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r30",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r30",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R30",
+      "name": "留观室 2",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": 27
+      },
+      "size": {
+        "w": 4,
+        "d": 6,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_observation"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r31",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r31",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R31",
+      "name": "留观室 3",
+      "position": {
+        "x": -2,
+        "y": 0,
+        "z": 20
+      },
+      "size": {
+        "w": 4,
+        "d": 6,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_observation"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r32",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r32",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R32",
+      "name": "留观室 4",
+      "position": {
+        "x": -2,
+        "y": 0,
+        "z": 27
+      },
+      "size": {
+        "w": 4,
+        "d": 6,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "emergency_observation"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r33",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r33",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R33",
+      "name": "急诊护士站",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": 24
+      },
+      "size": {
+        "w": 3,
+        "d": 2,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "nurse_station"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r34",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r34",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R34",
+      "name": "急诊治疗室",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": 16
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "treatment"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r35",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r35",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R35",
+      "name": "急诊医生办公室",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": 14
+      },
+      "size": {
+        "w": 4,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "office"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r36",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r36",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R36",
+      "name": "DR 检查室",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -18
+      },
+      "size": {
+        "w": 6,
+        "d": 6,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "radiology"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r37",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r37",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R37",
+      "name": "CT 检查室",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -18
+      },
+      "size": {
+        "w": 6,
+        "d": 6,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "radiology"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r38",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r38",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R38",
+      "name": "MRI 检查室",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": -18
+      },
+      "size": {
+        "w": 6,
+        "d": 6,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "radiology"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r39",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r39",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R39",
+      "name": "影像登记处",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -14
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r40",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r40",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R40",
+      "name": "影像科阅片室",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -14
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "office"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r41",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r41",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R41",
+      "name": "影像科报告室",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": -14
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "office"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r42",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r42",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R42",
+      "name": "检验科采血室",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -6
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lab"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r43",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r43",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R43",
+      "name": "检验科生化室",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": -6
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lab"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r44",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r44",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R44",
+      "name": "检验科免疫室",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": -6
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lab"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r45",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r45",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R45",
+      "name": "检验科体液室",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lab"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r46",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r46",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R46",
+      "name": "检验科微生物室",
+      "position": {
+        "x": -20,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lab"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r47",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r47",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R47",
+      "name": "检验科报告发放",
+      "position": {
+        "x": -14,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "w": 4,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r48",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r48",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R48",
+      "name": "输液大厅",
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": -4
+      },
+      "size": {
+        "w": 10,
+        "d": 8,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "infusion"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r49",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r49",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R49",
+      "name": "输液配药室",
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": -8
+      },
+      "size": {
+        "w": 4,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r50",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r50",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R50",
+      "name": "茶水间",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": -4
+      },
+      "size": {
+        "w": 4,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "amenity"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r51",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r51",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R51",
+      "name": "卫生间（男）",
+      "position": {
+        "x": 34,
+        "y": 0,
+        "z": -4
+      },
+      "size": {
+        "w": 3,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "restroom"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r52",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r52",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R52",
+      "name": "卫生间（女）",
+      "position": {
+        "x": 34,
+        "y": 0,
+        "z": 0
+      },
+      "size": {
+        "w": 3,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "restroom"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r53",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r53",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R53",
+      "name": "无障碍卫生间",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": 6
+      },
+      "size": {
+        "w": 3,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "restroom"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r54",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r54",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R54",
+      "name": "医患沟通室",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": 10
+      },
+      "size": {
+        "w": 4,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "office"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r55",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r55",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R55",
+      "name": "主走廊",
+      "position": {
+        "x": 28,
+        "y": 0,
+        "z": 4
+      },
+      "size": {
+        "w": 4,
+        "d": 36,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "corridor"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r56",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r56",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R56",
+      "name": "横向走廊 A",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": -10
+      },
+      "size": {
+        "w": 44,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "corridor"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r57",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r57",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R57",
+      "name": "横向走廊 B",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": 4
+      },
+      "size": {
+        "w": 44,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "corridor"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r58",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r58",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R58",
+      "name": "横向走廊 C",
+      "position": {
+        "x": -12,
+        "y": 0,
+        "z": 16
+      },
+      "size": {
+        "w": 30,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "corridor"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r59",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r59",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R59",
+      "name": "急诊专用走廊",
+      "position": {
+        "x": -22,
+        "y": 0,
+        "z": 18
+      },
+      "size": {
+        "w": 18,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "corridor"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r60",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r60",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R60",
+      "name": "母婴室",
+      "position": {
+        "x": 30,
+        "y": 0,
+        "z": -8
+      },
+      "size": {
+        "w": 4,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "amenity"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r61",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r61",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R61",
+      "name": "自助服务区",
+      "position": {
+        "x": 34,
+        "y": 0,
+        "z": -8
+      },
+      "size": {
+        "w": 3,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "service"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r62",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r62",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R62",
+      "name": "安保值班室",
+      "position": {
+        "x": 36,
+        "y": 0,
+        "z": 10
+      },
+      "size": {
+        "w": 3,
+        "d": 3,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "office"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r63",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r63",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R63",
+      "name": "中央候诊厅",
+      "position": {
+        "x": -4,
+        "y": 0,
+        "z": 10
+      },
+      "size": {
+        "w": 20,
+        "d": 8,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lobby"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r64",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r64",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R64",
+      "name": "儿科候诊区",
+      "position": {
+        "x": 12,
+        "y": 0,
+        "z": 22
+      },
+      "size": {
+        "w": 16,
+        "d": 10,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lobby"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r65",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r65",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R65",
+      "name": "家属休息区",
+      "position": {
+        "x": 23.5,
+        "y": 0,
+        "z": 22
+      },
+      "size": {
+        "w": 5,
+        "d": 12,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lobby"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r66",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r66",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R66",
+      "name": "电梯厅",
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": -2
+      },
+      "size": {
+        "w": 4,
+        "d": 10,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "corridor"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r67",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r67",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R67",
+      "name": "检验科候诊区",
+      "position": {
+        "x": -21,
+        "y": 0,
+        "z": 10
+      },
+      "size": {
+        "w": 10,
+        "d": 4,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "lobby"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-room-f1-r68",
+      "objectType": "room",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r68",
+      "businessId": null,
+      "businessSource": "static(floor1Rooms.ts)：空间配置，数据库无房间实体；动态状态经 /twin/overview 派生",
+      "gltfName": "ROOM-F1-R68",
+      "name": "医疗街连廊",
+      "position": {
+        "x": 24,
+        "y": 0,
+        "z": 10
+      },
+      "size": {
+        "w": 4,
+        "d": 14,
+        "h": 3
+      },
+      "meta": {
+        "roomType": "corridor"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b25-01",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r25",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B25-01",
+      "name": "b25-01",
+      "position": {
+        "x": -25.7,
+        "y": 0,
+        "z": 18.3
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b25-02",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r25",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B25-02",
+      "name": "b25-02",
+      "position": {
+        "x": -24.1,
+        "y": 0,
+        "z": 18.3
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b26-01",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r26",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B26-01",
+      "name": "b26-01",
+      "position": {
+        "x": -17.7,
+        "y": 0,
+        "z": 18.3
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b26-02",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r26",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B26-02",
+      "name": "b26-02",
+      "position": {
+        "x": -16.1,
+        "y": 0,
+        "z": 18.3
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "cleaning",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b27-01",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r27",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B27-01",
+      "name": "b27-01",
+      "position": {
+        "x": -25.7,
+        "y": 0,
+        "z": 25.3
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b27-02",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r27",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B27-02",
+      "name": "b27-02",
+      "position": {
+        "x": -24.1,
+        "y": 0,
+        "z": 25.3
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b28-01",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r28",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B28-01",
+      "name": "b28-01",
+      "position": {
+        "x": -17.7,
+        "y": 0,
+        "z": 25.3
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b28-02",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r28",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B28-02",
+      "name": "b28-02",
+      "position": {
+        "x": -16.1,
+        "y": 0,
+        "z": 25.3
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b29-01",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r29",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B29-01",
+      "name": "b29-01",
+      "position": {
+        "x": -9.2,
+        "y": 0,
+        "z": 17.8
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b29-02",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r29",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B29-02",
+      "name": "b29-02",
+      "position": {
+        "x": -7.6,
+        "y": 0,
+        "z": 17.8
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b29-03",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r29",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B29-03",
+      "name": "b29-03",
+      "position": {
+        "x": -9.2,
+        "y": 0,
+        "z": 19.4
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b29-04",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r29",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B29-04",
+      "name": "b29-04",
+      "position": {
+        "x": -7.6,
+        "y": 0,
+        "z": 19.4
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b30-01",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r30",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B30-01",
+      "name": "b30-01",
+      "position": {
+        "x": -9.2,
+        "y": 0,
+        "z": 24.8
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b30-02",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r30",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B30-02",
+      "name": "b30-02",
+      "position": {
+        "x": -7.6,
+        "y": 0,
+        "z": 24.8
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b30-03",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r30",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B30-03",
+      "name": "b30-03",
+      "position": {
+        "x": -9.2,
+        "y": 0,
+        "z": 26.4
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b30-04",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r30",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B30-04",
+      "name": "b30-04",
+      "position": {
+        "x": -7.6,
+        "y": 0,
+        "z": 26.4
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b31-01",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r31",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B31-01",
+      "name": "b31-01",
+      "position": {
+        "x": -3.2,
+        "y": 0,
+        "z": 17.8
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b31-02",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r31",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B31-02",
+      "name": "b31-02",
+      "position": {
+        "x": -1.6,
+        "y": 0,
+        "z": 17.8
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "occupied",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b31-03",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r31",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B31-03",
+      "name": "b31-03",
+      "position": {
+        "x": -3.2,
+        "y": 0,
+        "z": 19.4
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b31-04",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r31",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B31-04",
+      "name": "b31-04",
+      "position": {
+        "x": -1.6,
+        "y": 0,
+        "z": 19.4
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b32-01",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r32",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B32-01",
+      "name": "b32-01",
+      "position": {
+        "x": -3.2,
+        "y": 0,
+        "z": 24.8
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b32-02",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r32",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B32-02",
+      "name": "b32-02",
+      "position": {
+        "x": -1.6,
+        "y": 0,
+        "z": 24.8
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b32-03",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r32",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B32-03",
+      "name": "b32-03",
+      "position": {
+        "x": -3.2,
+        "y": 0,
+        "z": 26.4
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-bed-b32-04",
+      "objectType": "bed",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r32",
+      "businessId": null,
+      "businessSource": "static(floor1Beds.ts) + floor.json precision beds：急诊演示床位（DB Bed 表为住院床位，不属本楼层）",
+      "gltfName": "BED-B32-04",
+      "name": "b32-04",
+      "position": {
+        "x": -1.6,
+        "y": 0,
+        "z": 26.4
+      },
+      "size": {
+        "w": 2.1,
+        "d": 0.95,
+        "h": 0.6
+      },
+      "meta": {
+        "status": "available",
+        "placementSource": "floor.json-precise"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-equip-ct",
+      "objectType": "equipment",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r37",
+      "businessId": "CT",
+      "businessSource": "derived：无设备表，状态由 ExamRequest(examType/itemName) 聚合，经 /twin/overview.examRooms 与 /twin/equipment 派生",
+      "gltfName": "EQUIP-CT-001",
+      "name": "CT 扫描仪",
+      "position": {
+        "x": -16,
+        "y": 0,
+        "z": -18
+      },
+      "size": null,
+      "meta": {
+        "placementSource": "derived-for-visualization"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-equip-mri",
+      "objectType": "equipment",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r38",
+      "businessId": "MRI",
+      "businessSource": "derived：无设备表，状态由 ExamRequest(examType/itemName) 聚合，经 /twin/overview.examRooms 与 /twin/equipment 派生",
+      "gltfName": "EQUIP-MRI-001",
+      "name": "MRI 磁共振",
+      "position": {
+        "x": -8,
+        "y": 0,
+        "z": -18
+      },
+      "size": null,
+      "meta": {
+        "placementSource": "derived-for-visualization"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-equip-dr",
+      "objectType": "equipment",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r36",
+      "businessId": "DR",
+      "businessSource": "derived：无设备表，状态由 ExamRequest(examType/itemName) 聚合，经 /twin/overview.examRooms 与 /twin/equipment 派生",
+      "gltfName": "EQUIP-DR-001",
+      "name": "DR 拍片机",
+      "position": {
+        "x": -24,
+        "y": 0,
+        "z": -18
+      },
+      "size": null,
+      "meta": {
+        "placementSource": "derived-for-visualization"
+      }
+    },
+    {
+      "rotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1
+      },
+      "objectId": "obj-equip-lis",
+      "objectType": "equipment",
+      "buildingId": "b-outpatient",
+      "floorId": "b-outpatient-f1",
+      "roomId": "f1-r42",
+      "businessId": "LIS",
+      "businessSource": "derived：无设备表，状态由 ExamRequest(examType/itemName) 聚合，经 /twin/overview.examRooms 与 /twin/equipment 派生",
+      "gltfName": "EQUIP-LIS-001",
+      "name": "检验科流水线",
+      "position": {
+        "x": -26,
+        "y": 0,
+        "z": -6
+      },
+      "size": null,
+      "meta": {
+        "placementSource": "derived-for-visualization"
+      }
+    }
+  ]
+}
