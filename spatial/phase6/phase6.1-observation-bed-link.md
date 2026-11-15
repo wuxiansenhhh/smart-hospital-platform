@@ -381,7 +381,8 @@ Console：仅 2 条既有噪声（`favicon.ico 404`、`autocomplete` 建议）�
 ## 7. Git 信息
 
 - 分支：`feature/phase6.1-observation-bed-link`（从 `feature/phase5.2-equipment-link` 的 6.0 审计提交创建）
-- 基线提交：`docs(phase6.0): complete business data source audit`
+- 基线提交：`docs(phase6.0): complete business data source audit`（294a4f6）
+- 本阶段提交：`feat(phase6.1): link observation beds to EmergencyObservation`（1cbf668，9 files changed, 1058 insertions(+), 6 deletions(-)）
 
 变更文件：
 
