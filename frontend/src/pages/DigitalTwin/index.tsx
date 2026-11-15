@@ -16,7 +16,7 @@ import { useTwinData } from './hooks/useTwinData';
 import { buildings } from './data/buildings';
 import { rooms } from './data/floor1Rooms';
 import { beds, bedStatusColor, bedStatusLabel } from './data/floor1Beds';
-import { isEquipmentPick, resolveEquipmentBinding } from './data/twinMapping';
+import { isEquipmentPick, resolveEquipmentBinding, resolveBedBinding, boundBedNoOf } from './data/twinMapping';
 import { EQUIPMENT_STATUS_COLORS, FALLBACK_STATUS_COLOR } from './data/twinTheme';
 import type { RoomDef } from './types';
 
@@ -279,7 +279,78 @@ export default function DigitalTwin() {
                   // 2) 床位
                   const bedId = String(selectedObject.bedId ?? objectId.match(/BED-(B\d+-\d+)/i)?.[1]?.toLowerCase() ?? '');
                   const bed = beds.find((item) => item.id === bedId);
-                  if (bed) return <><b>床位 {bed.id}</b><Descriptions size="small" column={1} style={{ marginTop: 12 }}><Descriptions.Item label="所属房间">{roomNameOf(bed.roomId)}</Descriptions.Item><Descriptions.Item label="状态"><Tag color={bedStatusColor[bed.status]}>{bedStatusLabel[bed.status]}</Tag></Descriptions.Item><Descriptions.Item label="状态来源">静态演示床位数据（非住院 Bed 实体）</Descriptions.Item></Descriptions></>;
+                  if (bed) {
+                    const binding = resolveBedBinding(bed.id);
+                    const isObservation = binding?.bedType === 'OBSERVATION';
+                    const obs = campusData.observationBeds;
+                    const boundBedNo = binding ? boundBedNoOf(binding) : null;
+                    const record = boundBedNo && obs ? obs.records.find((r) => r.bedNo === boundBedNo) : undefined;
+                    const conflict = !!(boundBedNo && obs?.duplicateActiveBedNos.includes(boundBedNo));
+
+                    // 业务记录：只有 BOUND 记录才允许参与匹配；未确认映射不做任何推断
+                    const recordText = !isObservation ? null
+                      : !boundBedNo ? <Tag color="default">未关联（空间—业务映射未确认）</Tag>
+                      : campusData.loading ? <>业务数据加载中…</>
+                      : campusData.error ? <Tag color="red">业务数据获取失败</Tag>
+                      : conflict ? <Tag color="orange">数据冲突（同一床号多条在观记录）</Tag>
+                      : record ? <>在观 · 入观时间 {record.admitTime ?? '—'}</>
+                      : <>无在观记录</>;
+
+                    const businessStatusText = !isObservation ? null
+                      : !boundBedNo ? <>未知（无法判定占用或空闲）</>
+                      : campusData.loading ? <>—</>
+                      : campusData.error ? <Tag color="red">获取失败</Tag>
+                      : conflict ? <Tag color="orange">需人工核对</Tag>
+                      : record ? <><Tag color="blue">在观</Tag><span style={{ fontSize: 11, color: '#8c8c8c', marginLeft: 6 }}>仅代表留观业务记录状态</span></>
+                      : <>无在观记录（不能据此判定床位空闲）</>;
+
+                    return <>
+                      <b>床位 {bed.id}</b>
+                      <Descriptions size="small" column={1} style={{ marginTop: 12 }}>
+                        <Descriptions.Item label="床位类型">{isObservation ? '急诊留观床位' : '急诊抢救床位'}</Descriptions.Item>
+                        <Descriptions.Item label="所属房间">{roomNameOf(bed.roomId)}</Descriptions.Item>
+                        <Descriptions.Item label="三维对象 ID">{bed.id}</Descriptions.Item>
+                        <Descriptions.Item label="静态演示状态">
+                          <Tag color={bedStatusColor[bed.status]}>{bedStatusLabel[bed.status]}</Tag>
+                          <span style={{ fontSize: 11, color: '#8c8c8c', marginLeft: 6 }}>floor1Beds.ts，非后端业务数据</span>
+                        </Descriptions.Item>
+                      </Descriptions>
+                      {isObservation && binding && (
+                        <div style={{ borderTop: '1px dashed #e8e8e8', margin: '8px 0 0', paddingTop: 8 }}>
+                          <span style={{ fontSize: 12, color: '#8c8c8c' }}>留观业务信息 · /api/twin/observation-beds（10s 轮询）</span>
+                          <Descriptions size="small" column={1} style={{ marginTop: 8 }}>
+                            <Descriptions.Item label="业务床位编号">
+                              {boundBedNo ?? <Tag color="default">未确认（UNCONFIRMED）</Tag>}
+                            </Descriptions.Item>
+                            <Descriptions.Item label="空间—业务映射">
+                              {boundBedNo ? <Tag color="blue">已建立</Tag> : <Tag color="orange">未建立</Tag>}
+                            </Descriptions.Item>
+                            <Descriptions.Item label="留观记录">{recordText}</Descriptions.Item>
+                            <Descriptions.Item label="当前业务状态">{businessStatusText}</Descriptions.Item>
+                            <Descriptions.Item label="数据来源">EmergencyObservation.bedNo（只读）</Descriptions.Item>
+                            <Descriptions.Item label="数据属性">{obs?.dataScope === 'dev-seed-sample' ? '开发环境样例数据' : (obs?.dataScope ?? '—')}</Descriptions.Item>
+                            <Descriptions.Item label="同步时间">{obs?.syncedAt ?? '—'}</Descriptions.Item>
+                          </Descriptions>
+                          {campusData.error && <div style={{ fontSize: 11, color: '#cf1322' }}>接口异常：{campusData.error}</div>}
+                          {!boundBedNo && obs && obs.activeObservationCount > 0 && (
+                            <div style={{ fontSize: 11, color: '#8c8c8c', marginTop: 4 }}>
+                              后端当前在观记录 {obs.activeObservationCount} 条
+                              {obs.activeBedNos.length > 0 ? `（业务床号：${obs.activeBedNos.join('、')}）` : '（均未填写床号）'}
+                              ，因空间映射未确认，未归属到本床。
+                            </div>
+                          )}
+                          {binding.evidence && (
+                            <div style={{ fontSize: 11, color: '#bfbfbf', marginTop: 4 }}>未确认依据：{binding.evidence}</div>
+                          )}
+                        </div>
+                      )}
+                      <div style={{ fontSize: 11, color: '#bbb', marginTop: 8 }}>
+                        {isObservation
+                          ? '留观状态由业务记录派生，不是病床传感器或实时检测结果；无在观记录不等于床位空闲。'
+                          : '抢救床位当前为静态演示数据，未接入后端业务数据（EmergencyRescue 无床位字段）。'}
+                      </div>
+                    </>;
+                  }
                   return <b>{String(selectedObject.displayName ?? selectedObject.roomId ?? '空间对象')}</b>;
                 })()}
               </div>}

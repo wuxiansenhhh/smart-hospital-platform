@@ -47,4 +47,10 @@ public class TwinController {
     public ApiResponse<List<Map<String, Object>>> patients() {
         return ApiResponse.ok(twinService.patients());
     }
+
+    /** 急诊留观床位只读业务数据（供 1F 留观床位详情按 bedNo 精确匹配）。 */
+    @GetMapping("/observation-beds")
+    public ApiResponse<Map<String, Object>> observationBeds() {
+        return ApiResponse.ok(twinService.observationBeds());
+    }
 }

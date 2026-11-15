@@ -1,0 +1,208 @@
+{
+  "version": "phase6.1",
+  "note": "1F 急诊留观床位空间↔业务绑定唯一真源：sceneBedId(三维床位) ↔ bedNo(EmergencyObservation.bedNo)。禁止按房间序号、床位序号、数组下标、显示名称或模糊包含推断 bedNo；无法证实的映射必须写 null 并标记 UNCONFIRMED。改动后必须重跑 node spatial/tools/verify-bed-binding.mjs。",
+  "bindingPolicy": {
+    "scope": "仅 1F 留观室 f1-r29 ~ f1-r32 的 16 张床位；抢救室 8 张床位（f1-r25 ~ f1-r28）不在本文件登记",
+    "confirmRule": "仅当存在可追溯证据（后端业务记录、明确配置或可信业务资料）证明 bedNo 与该三维床位对应时，才可写 bedNo 并把 bindingStatus 置为 BOUND",
+    "forbidden": [
+      "按 b29-01 → 留观-01 之类的序号推算",
+      "按房间内床位顺序或数组下标分配",
+      "按显示名称、房间名称模糊匹配",
+      "将住院 Bed 表（bed_no = 01-01 等）映射到急诊展示床位"
+    ]
+  },
+  "bindings": [
+    {
+      "sceneBedId": "b29-01",
+      "objectId": "obj-bed-b29-01",
+      "gltfName": "BED-B29-01",
+      "roomId": "f1-r29",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b29-02",
+      "objectId": "obj-bed-b29-02",
+      "gltfName": "BED-B29-02",
+      "roomId": "f1-r29",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b29-03",
+      "objectId": "obj-bed-b29-03",
+      "gltfName": "BED-B29-03",
+      "roomId": "f1-r29",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b29-04",
+      "objectId": "obj-bed-b29-04",
+      "gltfName": "BED-B29-04",
+      "roomId": "f1-r29",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b30-01",
+      "objectId": "obj-bed-b30-01",
+      "gltfName": "BED-B30-01",
+      "roomId": "f1-r30",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b30-02",
+      "objectId": "obj-bed-b30-02",
+      "gltfName": "BED-B30-02",
+      "roomId": "f1-r30",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b30-03",
+      "objectId": "obj-bed-b30-03",
+      "gltfName": "BED-B30-03",
+      "roomId": "f1-r30",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b30-04",
+      "objectId": "obj-bed-b30-04",
+      "gltfName": "BED-B30-04",
+      "roomId": "f1-r30",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b31-01",
+      "objectId": "obj-bed-b31-01",
+      "gltfName": "BED-B31-01",
+      "roomId": "f1-r31",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b31-02",
+      "objectId": "obj-bed-b31-02",
+      "gltfName": "BED-B31-02",
+      "roomId": "f1-r31",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b31-03",
+      "objectId": "obj-bed-b31-03",
+      "gltfName": "BED-B31-03",
+      "roomId": "f1-r31",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b31-04",
+      "objectId": "obj-bed-b31-04",
+      "gltfName": "BED-B31-04",
+      "roomId": "f1-r31",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b32-01",
+      "objectId": "obj-bed-b32-01",
+      "gltfName": "BED-B32-01",
+      "roomId": "f1-r32",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b32-02",
+      "objectId": "obj-bed-b32-02",
+      "gltfName": "BED-B32-02",
+      "roomId": "f1-r32",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b32-03",
+      "objectId": "obj-bed-b32-03",
+      "gltfName": "BED-B32-03",
+      "roomId": "f1-r32",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    },
+    {
+      "sceneBedId": "b32-04",
+      "objectId": "obj-bed-b32-04",
+      "gltfName": "BED-B32-04",
+      "roomId": "f1-r32",
+      "bedType": "OBSERVATION",
+      "bedNo": null,
+      "bindingStatus": "UNCONFIRMED",
+      "sourceEntity": "EmergencyObservation",
+      "sourceField": "bedNo",
+      "evidence": "未发现可验证依据：space-objects.json / floor.json / GLB extras 均无业务床号；DataSeeder 仅出现 \"留观-01\"，且无空间指向"
+    }
+  ]
+}

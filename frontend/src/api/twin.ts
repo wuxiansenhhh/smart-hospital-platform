@@ -127,3 +127,36 @@ export function getTwinMetrics() {
 export function getTwinPatients() {
   return api.get<TwinPatient[]>('/twin/patients');
 }
+
+// ============ 阶段 6.1：急诊留观床位业务数据（只读） ============
+
+export interface TwinObservationBedRecord {
+  /** 业务床号（EmergencyObservation.bedNo），可能为 null（未填床号） */
+  bedNo: string | null;
+  /** 业务状态枚举名，当前仅 OBSERVING 视为在观 */
+  status: string;
+  statusLabel: string;
+  admitTime: string | null;
+  dischargeTime: string | null;
+}
+
+export interface TwinObservationBeds {
+  sourceEntity: string;
+  sourceField: string;
+  /** dev-seed-sample：开发环境样例数据，非生产数据 */
+  dataScope: string;
+  syncedAt: string;
+  totalRecordCount: number;
+  activeObservationCount: number;
+  unassignedBedNoCount: number;
+  activeBedNos: string[];
+  duplicateActiveBedNos: string[];
+  records: TwinObservationBedRecord[];
+  stateSemantics: string;
+  privacy: string;
+}
+
+/** 获取急诊留观床位只读业务数据（不含患者个人信息） */
+export function getTwinObservationBeds() {
+  return api.get<TwinObservationBeds>('/twin/observation-beds');
+}

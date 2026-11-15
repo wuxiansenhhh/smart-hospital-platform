@@ -5,6 +5,7 @@ import com.hospital.domain.Bed;
 import com.hospital.domain.Department;
 import com.hospital.domain.Doctor;
 import com.hospital.domain.DrugStock;
+import com.hospital.domain.EmergencyObservation;
 import com.hospital.domain.EmergencyRescue;
 import com.hospital.domain.EmergencyVisit;
 import com.hospital.domain.ExamRequest;
@@ -22,6 +23,7 @@ import com.hospital.domain.enums.BedStatus;
 import com.hospital.domain.enums.EmergencyVisitStatus;
 import com.hospital.domain.enums.ExamStatus;
 import com.hospital.domain.enums.ExamType;
+import com.hospital.domain.enums.ObservationStatus;
 import com.hospital.domain.enums.PrescriptionStatus;
 import com.hospital.domain.enums.RescueStatus;
 import com.hospital.domain.enums.RoomStatus;
@@ -32,6 +34,7 @@ import com.hospital.repository.BedRepository;
 import com.hospital.repository.DepartmentRepository;
 import com.hospital.repository.DoctorRepository;
 import com.hospital.repository.DrugStockRepository;
+import com.hospital.repository.EmergencyObservationRepository;
 import com.hospital.repository.EmergencyRescueRepository;
 import com.hospital.repository.EmergencyVisitRepository;
 import com.hospital.repository.ExamRequestRepository;
@@ -53,6 +56,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -78,6 +82,7 @@ public class TwinService {
     private final InpatientAdmissionRepository inpatientAdmissionRepository;
     private final EmergencyVisitRepository emergencyVisitRepository;
     private final EmergencyRescueRepository emergencyRescueRepository;
+    private final EmergencyObservationRepository emergencyObservationRepository;
     private final DrugStockRepository drugStockRepository;
     private final PrescriptionRepository prescriptionRepository;
     private final PaymentRepository paymentRepository;
@@ -603,5 +608,64 @@ public class TwinService {
         if (wardName.contains("骨科")) return 6;
         if (wardName.contains("肿瘤")) return 7;
         return 2;
+    }
+
+    /**
+     * 急诊留观业务床位数据（只读，供数字孪生床位详情按 bedNo 精确匹配）。
+     *
+     * <p>状态口径：仅 {@link ObservationStatus#OBSERVING} 且 dischargeTime 为空的记录视为“当前在观”；
+     * 历史记录（DISCHARGED / ADMITTED）不计入当前状态，避免把历史留观误读为当前占用。</p>
+     *
+     * <p>语义边界：本接口只表达“留观业务记录状态”，<b>不</b>代表物理床位占用/空闲，
+     * 也<b>不</b>代表任何设备在线或故障状态。无在观记录不代表床位空闲。</p>
+     *
+     * <p>隐私：不返回患者姓名、证件号、电话、诊断等任何个人信息，仅返回业务床号与记录状态。</p>
+     */
+    @Transactional(readOnly = true)
+    public Map<String, Object> observationBeds() {
+        List<EmergencyObservation> all = emergencyObservationRepository.findAll();
+        List<EmergencyObservation> active = all.stream()
+                .filter(o -> o.getStatus() == ObservationStatus.OBSERVING && o.getDischargeTime() == null)
+                .sorted(Comparator.comparing(EmergencyObservation::getAdmitTime,
+                        Comparator.nullsLast(Comparator.naturalOrder())))
+                .collect(Collectors.toList());
+
+        Map<String, Long> perBed = active.stream()
+                .map(EmergencyObservation::getBedNo)
+                .filter(no -> no != null && !no.trim().isEmpty())
+                .collect(Collectors.groupingBy(no -> no, Collectors.counting()));
+
+        List<String> activeBedNos = perBed.keySet().stream().sorted().collect(Collectors.toList());
+        List<String> duplicateBedNos = perBed.entrySet().stream()
+                .filter(e -> e.getValue() > 1)
+                .map(Map.Entry::getKey)
+                .sorted()
+                .collect(Collectors.toList());
+
+        List<Map<String, Object>> records = new ArrayList<>();
+        for (EmergencyObservation o : active) {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("bedNo", o.getBedNo());
+            m.put("status", o.getStatus().name());
+            m.put("statusLabel", "在观");
+            m.put("admitTime", o.getAdmitTime() == null ? null : o.getAdmitTime().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+            m.put("dischargeTime", o.getDischargeTime() == null ? null : o.getDischargeTime().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+            records.add(m);
+        }
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("sourceEntity", "EmergencyObservation");
+        result.put("sourceField", "bedNo");
+        result.put("dataScope", "dev-seed-sample");
+        result.put("syncedAt", LocalDateTime.now().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME));
+        result.put("totalRecordCount", all.size());
+        result.put("activeObservationCount", active.size());
+        result.put("unassignedBedNoCount", active.stream().filter(o -> o.getBedNo() == null || o.getBedNo().trim().isEmpty()).count());
+        result.put("activeBedNos", activeBedNos);
+        result.put("duplicateActiveBedNos", duplicateBedNos);
+        result.put("records", records);
+        result.put("stateSemantics", "ACTIVE 仅表示留观记录处于在观状态，不代表物理床位占用/空闲，也不代表设备在线或故障");
+        result.put("privacy", "不含患者姓名、证件号、联系方式与诊断内容");
+        return result;
     }
 }
