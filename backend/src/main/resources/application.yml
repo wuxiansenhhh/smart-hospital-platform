@@ -50,6 +50,16 @@ management:
 app:
   ai-service-url: ${AI_SERVICE_URL:http://localhost:8000}
   agent-service-url: ${AGENT_SERVICE_URL:http://localhost:8001}
+  # 演示数据总开关：默认关闭；6.2C 的 demo profile 才能显式开启
+  demo-data:
+    enabled: false
+  # 6.2 数据库约束初始化器
+  db:
+    constraints:
+      # off | apply | verify
+      mode: apply
+      # 仅 PostgreSQL 生效：只允许在这些一次性测试库执行 6.2 DDL
+      allowed-databases: hospital_phase62_test,hospital_phase62_ci
 
 logging:
   level:

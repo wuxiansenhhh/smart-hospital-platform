@@ -42,6 +42,22 @@ public class EmergencyObservation {
     @Column(name = "bed_no", length = 16)
     private String bedNo;
 
+    /** 床位资源 id：6.2 起新建记录必须关联，6.1 历史记录为 null */
+    @Column(name = "bed_id")
+    private Long bedId;
+
+    /** 有效在观占位：在观时等于 bedId，结束置 null；唯一约束保证一床最多一条在观记录 */
+    @Column(name = "active_bed_id", unique = true)
+    private Long activeBedId;
+
+    /** 有效在观占位：在观时等于 visitId，结束置 null；唯一约束保证一次就诊最多一条在观记录 */
+    @Column(name = "active_visit_id", unique = true)
+    private Long activeVisitId;
+
+    /** 该留观记录是否为演示数据 */
+    @Column(name = "demo_data", nullable = false)
+    private Boolean demoData = Boolean.FALSE;
+
     /** 留观诊断 */
     @Column(name = "obs_diagnosis", length = 1000)
     private String obsDiagnosis;
@@ -75,6 +91,18 @@ public class EmergencyObservation {
         if (createdAt == null) {
             createdAt = LocalDateTime.now();
         }
+    }
+
+    /** 置为有效在观：active 字段必须与关联字段一致（由数据库 CHECK 兜底） */
+    public void markActive() {
+        this.activeBedId = this.bedId;
+        this.activeVisitId = this.visitId;
+    }
+
+    /** 结束在观：清空 active 字段（离观 / 转住院） */
+    public void markClosed() {
+        this.activeBedId = null;
+        this.activeVisitId = null;
     }
 
     // ---- 响应用瞬时字段 ----

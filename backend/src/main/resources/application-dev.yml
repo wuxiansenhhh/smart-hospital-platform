@@ -9,7 +9,8 @@ spring:
       maximum-pool-size: 10
   jpa:
     hibernate:
-      ddl-auto: update
+      # 6.2 起 dev 不允许 Hibernate 改动现有 hospital 库结构
+      ddl-auto: none
     show-sql: false
     properties:
       hibernate:
@@ -21,3 +22,14 @@ spring:
   redis:
     host: ${SPRING_REDIS_HOST:localhost}
     port: ${SPRING_REDIS_PORT:6379}
+
+app:
+  # dev 连接现有开发库，禁止写入演示数据
+  demo-data:
+    enabled: false
+  db:
+    constraints:
+      # dev 不执行任何 6.2 DDL；结构验证只能使用独立白名单测试库
+      # 注意：mode=off 只关闭约束初始化，不关闭连接白名单预检，
+      # 目标库为 hospital 时仍会在建立连接前拒绝启动
+      mode: off
