@@ -181,7 +181,7 @@
 | `operationalStatus` | 采纳 | 枚举 `varchar(16)` not null | `AVAILABLE / CLEANING / OUT_OF_SERVICE`，**不含 OCCUPIED** |
 | `statusReason` | 建议新增 | `varchar(255)` | 停用原因（如「床栏损坏待维修」）、清洁原因；AVAILABLE 时为 null |
 | `statusChangedAt` | 建议新增 | `LocalDateTime` | **仅**记录 `operationalStatus` 的最近一次变更时间（清洁/停用/恢复），**不**代表「变成 OCCUPIED」的时间 |
-| `demoData` | 采纳 | `Boolean` not null default `true` | 表明该床位资源本身是演示资源；**不得**作为返回患者信息的唯一依据（见 8.1） |
+| `demoData` | 采纳 | `Boolean` not null default `false`（Java 字段默认值） | 表明该床位资源本身是演示资源；**不得**作为返回患者信息的唯一依据（见 8.1）。默认为 `false`：资源实体不应默认宣称自己是演示数据，演示床位由 6.2C 的 Seeder 显式置 `true`。**注意**：`false` 目前只是 JPA 实体字段初始化值，不等同于数据库列 `DEFAULT FALSE`（见 10.2 说明） |
 | `createdAt` | 采纳 | `LocalDateTime`，`@PrePersist` | |
 | `updatedAt` | 采纳 | `LocalDateTime`，`@PreUpdate` | 项目现有实体普遍缺少该字段；本实体必须补上，否则无法回答「这条床位数据什么时候变的」 |
 
@@ -987,7 +987,7 @@ type Props = {
 | Spring Boot / JPA | 2.7.18 / spring-boot-starter-data-jpa（Hibernate 5.6） |
 | 默认库 | H2 内存 `jdbc:h2:mem:hospital;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE` |
 | dev 库 | PostgreSQL（`application-dev.yml`） |
-| Schema 生成 | `ddl-auto: update`（默认与 dev 均是） |
+| Schema 生成 | 默认 H2 为 `ddl-auto: update`；**dev 自 6.2B 起为 `ddl-auto: none`**（禁止 Hibernate 改动现有 `hospital` 库结构） |
 | 迁移工具 | **无** Flyway / Liquibase（pom 无依赖） |
 | 现有外键 | 全项目裸 `Long` 关联，**数据库层没有任何外键**（`bed.occupiedBy`、`observation.patientId` 等全部无约束） |
 
@@ -1016,6 +1016,12 @@ type Props = {
 | `status_changed_at` | `TIMESTAMP` | NULL |
 | `demo_data` | `BOOLEAN` | NOT NULL DEFAULT FALSE |
 | `created_at` / `updated_at` | `TIMESTAMP` | |
+
+**`demo_data` 默认值的实际状态（6.2B）**：上表的 `NOT NULL DEFAULT FALSE` 是**目标结构**。当前实现只在 JPA 实体上声明 `private Boolean demoData = Boolean.FALSE`（对象级默认值），Hibernate 生成的列仅有 `NOT NULL`，**没有**数据库级 `DEFAULT FALSE`；`constraints-pg.sql` 也未追加 `SET DEFAULT`。因此：
+
+- 「新建实体默认 `demoData=false`」已实现，可验证；
+- 「原生 SQL INSERT 省略 `demo_data` 时取 FALSE」**未实现**，必须在后续独立 schema migration 中显式 `ALTER TABLE ... ALTER COLUMN demo_data SET DEFAULT FALSE`，并纳入 PG 侧验收清单；
+- 本阶段未在 PostgreSQL 部署该默认值，不得记为已完成。
 
 **表 2：`emergency_bed_status_log`（新）**
 
