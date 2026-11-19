@@ -1,0 +1,25 @@
+# demo profile：独立 H2 内存库，仅用于可重复初始化的演示数据（6.2C）
+# 与 dev / prod 互斥：demo+dev、demo+prod 且 app.demo-data.enabled=true 时，
+# DatabaseConstraintPreflight 会在 Spring Context refresh 之前拒绝启动。
+spring:
+  datasource:
+    url: jdbc:h2:mem:hospital-demo;DB_CLOSE_DELAY=-1;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      # demo 使用独立内存库，允许 Hibernate 建表
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+
+app:
+  demo-data:
+    # 仅 demo profile 显式开启；其他 profile 保持 application.yml 的 false
+    enabled: true
+    # 业务时区：演示数据时间锚点统一使用该时区
+    zone: Asia/Shanghai

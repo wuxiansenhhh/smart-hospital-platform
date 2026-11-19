@@ -1,0 +1,90 @@
+{
+  "version": "phase6.2",
+  "numberingPolicy": {
+    "description": "演示编号，不代表真实医院床号",
+    "bedType": "OBSERVATION",
+    "areaCode": "ED-OBS"
+  },
+  "beds": [
+    {
+      "bedNo": "OBS-29-01",
+      "sceneBedId": "b29-01",
+      "sceneRoomId": "f1-r29"
+    },
+    {
+      "bedNo": "OBS-29-02",
+      "sceneBedId": "b29-02",
+      "sceneRoomId": "f1-r29"
+    },
+    {
+      "bedNo": "OBS-29-03",
+      "sceneBedId": "b29-03",
+      "sceneRoomId": "f1-r29"
+    },
+    {
+      "bedNo": "OBS-29-04",
+      "sceneBedId": "b29-04",
+      "sceneRoomId": "f1-r29"
+    },
+    {
+      "bedNo": "OBS-30-01",
+      "sceneBedId": "b30-01",
+      "sceneRoomId": "f1-r30"
+    },
+    {
+      "bedNo": "OBS-30-02",
+      "sceneBedId": "b30-02",
+      "sceneRoomId": "f1-r30"
+    },
+    {
+      "bedNo": "OBS-30-03",
+      "sceneBedId": "b30-03",
+      "sceneRoomId": "f1-r30"
+    },
+    {
+      "bedNo": "OBS-30-04",
+      "sceneBedId": "b30-04",
+      "sceneRoomId": "f1-r30"
+    },
+    {
+      "bedNo": "OBS-31-01",
+      "sceneBedId": "b31-01",
+      "sceneRoomId": "f1-r31"
+    },
+    {
+      "bedNo": "OBS-31-02",
+      "sceneBedId": "b31-02",
+      "sceneRoomId": "f1-r31"
+    },
+    {
+      "bedNo": "OBS-31-03",
+      "sceneBedId": "b31-03",
+      "sceneRoomId": "f1-r31"
+    },
+    {
+      "bedNo": "OBS-31-04",
+      "sceneBedId": "b31-04",
+      "sceneRoomId": "f1-r31"
+    },
+    {
+      "bedNo": "OBS-32-01",
+      "sceneBedId": "b32-01",
+      "sceneRoomId": "f1-r32"
+    },
+    {
+      "bedNo": "OBS-32-02",
+      "sceneBedId": "b32-02",
+      "sceneRoomId": "f1-r32"
+    },
+    {
+      "bedNo": "OBS-32-03",
+      "sceneBedId": "b32-03",
+      "sceneRoomId": "f1-r32"
+    },
+    {
+      "bedNo": "OBS-32-04",
+      "sceneBedId": "b32-04",
+      "sceneRoomId": "f1-r32"
+    }
+  ]
+}

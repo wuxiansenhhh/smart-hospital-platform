@@ -11,6 +11,8 @@ import java.util.Optional;
 
 public interface EmergencyObservationRepository extends JpaRepository<EmergencyObservation, Long> {
 
+    Optional<EmergencyObservation> findByObsNo(String obsNo);
+
     List<EmergencyObservation> findByStatusOrderByAdmitTimeDesc(ObservationStatus status);
 
     List<EmergencyObservation> findByVisitIdOrderByAdmitTimeDesc(Long visitId);

@@ -13,6 +13,8 @@ import java.util.Optional;
 
 public interface EmergencyVisitRepository extends JpaRepository<EmergencyVisit, Long> {
 
+    Optional<EmergencyVisit> findByVisitNo(String visitNo);
+
     List<EmergencyVisit> findAllByOrderByVisitTimeDesc();
 
     List<EmergencyVisit> findByStatusOrderByVisitTimeDesc(EmergencyVisitStatus status);

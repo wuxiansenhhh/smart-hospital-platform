@@ -98,11 +98,60 @@ class DatabaseConstraintPreflightTest {
         assertNull(DatabaseConstraintPreflight.resolveDatabase("jdbc:h2:mem:hospital"));
     }
 
+    // ------------------------------------------------ 6.2C demo profile 组合守卫
+
+    @Test
+    @DisplayName("demo 单独启用且开关 true -> 放行")
+    void allowsDemoProfileAlone() {
+        preflight.postProcessEnvironment(demoEnv(true, "demo"), null);
+    }
+
+    @Test
+    @DisplayName("demo+dev 且开关 true -> 启动前拒绝")
+    void rejectsDemoWithDev() {
+        IllegalStateException error = assertThrows(IllegalStateException.class,
+                () -> preflight.postProcessEnvironment(demoEnv(true, "demo", "dev"), null));
+        assertTrue(error.getMessage().contains("demo+dev"), "实际=" + error.getMessage());
+        assertTrue(error.getMessage().contains("Context refresh"), "必须声明拒绝发生在 refresh 之前");
+    }
+
+    @Test
+    @DisplayName("demo+prod 且开关 true -> 启动前拒绝")
+    void rejectsDemoWithProd() {
+        IllegalStateException error = assertThrows(IllegalStateException.class,
+                () -> preflight.postProcessEnvironment(demoEnv(true, "demo", "prod"), null));
+        assertTrue(error.getMessage().contains("demo+prod"), "实际=" + error.getMessage());
+    }
+
+    @Test
+    @DisplayName("demo+dev 但开关 false -> 放行（不加载演示数据）")
+    void allowsDemoWithDevWhenDisabled() {
+        preflight.postProcessEnvironment(demoEnv(false, "demo", "dev"), null);
+    }
+
+    @Test
+    @DisplayName("profile 通过 spring.profiles.active 声明时同样生效")
+    void rejectsProfilesDeclaredByProperty() {
+        MockEnvironment environment = demoEnv(true);
+        environment.setProperty("spring.profiles.active", "demo,prod");
+        IllegalStateException error = assertThrows(IllegalStateException.class,
+                () -> preflight.postProcessEnvironment(environment, null));
+        assertTrue(error.getMessage().contains("demo+prod"), "实际=" + error.getMessage());
+    }
+
     private MockEnvironment env(String mode, String url, String allowed) {
         MockEnvironment environment = new MockEnvironment();
         environment.setProperty("app.db.constraints.mode", mode);
         environment.setProperty("spring.datasource.url", url);
         environment.setProperty("app.db.constraints.allowed-databases", allowed);
+        return environment;
+    }
+
+    private MockEnvironment demoEnv(boolean enabled, String... profiles) {
+        MockEnvironment environment = new MockEnvironment();
+        environment.setProperty("spring.datasource.url", "jdbc:h2:mem:demo-guard");
+        environment.setProperty("app.demo-data.enabled", String.valueOf(enabled));
+        environment.setActiveProfiles(profiles);
         return environment;
     }
 }

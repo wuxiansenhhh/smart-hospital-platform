@@ -10,6 +10,8 @@ import java.util.List;
  */
 public interface EmergencyBedStatusLogRepository extends JpaRepository<EmergencyBedStatusLog, Long> {
 
+    List<EmergencyBedStatusLog> findByBedIdOrderByChangedAtAsc(Long bedId);
+
     List<EmergencyBedStatusLog> findTop5ByBedIdOrderByChangedAtDesc(Long bedId);
 
     List<EmergencyBedStatusLog> findByObservationIdOrderByChangedAtAsc(Long observationId);
