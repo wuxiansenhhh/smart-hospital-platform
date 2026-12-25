@@ -124,6 +124,57 @@ public class AIController {
     }
 
     /**
+     * 启动 LangGraph 智能随访（转发到 agent-service 8001）。
+     *
+     * <p>请求体：{@code {"patient": {...}, "thread_id": "可选", "feedback": "可选"}}；
+     * 响应包含风险分层、康复计划、随访问卷、随访任务与人工升级结论。</p>
+     */
+    @PostMapping("/followup/start")
+    public ResponseEntity<Map<String, Object>> followupStart(@RequestBody Map<String, Object> request) {
+        return postToAgent("/api/agents/followup/start", request, "随访服务启动失败");
+    }
+
+    /**
+     * 提交患者随访反馈：同一 thread_id 上继续运行，异常反馈触发人工升级。
+     */
+    @PostMapping("/followup/{threadId}/feedback")
+    public ResponseEntity<Map<String, Object>> followupFeedback(@PathVariable String threadId,
+                                                                @RequestBody Map<String, Object> request) {
+        return postToAgent("/api/agents/followup/" + threadId + "/feedback", request, "随访反馈处理失败");
+    }
+
+    /**
+     * 查询随访会话状态（风险、问卷、任务、审计轨迹）。
+     */
+    @GetMapping("/followup/{threadId}")
+    public ResponseEntity<Map<String, Object>> followupState(@PathVariable String threadId) {
+        try {
+            ResponseEntity<Map> response = restTemplate.getForEntity(
+                    agentServiceUrl + "/api/agents/followup/" + threadId, Map.class);
+            return ResponseEntity.ok(response.getBody());
+        } catch (Exception e) {
+            return errorResponse(HttpStatus.SERVICE_UNAVAILABLE, "随访状态查询失败: " + e.getMessage());
+        }
+    }
+
+    private ResponseEntity<Map<String, Object>> postToAgent(String path, Map<String, Object> body, String errorPrefix) {
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+            HttpEntity<Map<String, Object>> entity = new HttpEntity<>(body, headers);
+
+            @SuppressWarnings("unchecked")
+            Map<String, Object> response = restTemplate.postForObject(agentServiceUrl + path, entity, Map.class);
+            if (response == null) {
+                return errorResponse(HttpStatus.SERVICE_UNAVAILABLE, "多智能体服务返回空响应");
+            }
+            return ResponseEntity.ok(response);
+        } catch (Exception e) {
+            return errorResponse(HttpStatus.SERVICE_UNAVAILABLE, errorPrefix + ": " + e.getMessage());
+        }
+    }
+
+    /**
      * 多智能体服务健康检查（转发到 agent-service）
      */
     @GetMapping("/agent/health")

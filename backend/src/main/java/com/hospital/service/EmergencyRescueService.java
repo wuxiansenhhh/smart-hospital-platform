@@ -1,6 +1,8 @@
 package com.hospital.service;
 
+import com.hospital.common.BusinessConflictException;
 import com.hospital.common.BusinessException;
+import com.hospital.domain.EmergencyBed;
 import com.hospital.domain.EmergencyObservation;
 import com.hospital.domain.EmergencyRescue;
 import com.hospital.domain.EmergencyTriage;
@@ -10,9 +12,9 @@ import com.hospital.domain.enums.EmergencyVisitStatus;
 import com.hospital.domain.enums.GreenChannel;
 import com.hospital.domain.enums.ObservationStatus;
 import com.hospital.domain.enums.RescueStatus;
-import com.hospital.domain.enums.VisitOutcome;
 import com.hospital.dto.ObservationRequest;
 import com.hospital.dto.RescueRequest;
+import com.hospital.repository.EmergencyBedRepository;
 import com.hospital.repository.EmergencyObservationRepository;
 import com.hospital.repository.EmergencyRescueRepository;
 import com.hospital.repository.EmergencyTriageRepository;
@@ -41,6 +43,8 @@ public class EmergencyRescueService {
     private final EmergencyTriageRepository triageRepository;
     private final EmergencyVisitRepository visitRepository;
     private final PatientRepository patientRepository;
+    private final EmergencyBedRepository bedRepository;
+    private final EmergencyBedService emergencyBedService;
 
     private static final DateTimeFormatter NO_FMT = DateTimeFormatter.ofPattern("yyyyMMddHHmmss");
 
@@ -49,8 +53,15 @@ public class EmergencyRescueService {
     /** 发起抢救（I 级自动触发，或医生手动发起）。 */
     @Transactional
     public EmergencyRescue startRescue(RescueRequest req) {
-        EmergencyVisit visit = visitRepository.findById(req.getVisitId())
+        // 锁顺序：EmergencyVisit 先于任何床位操作
+        EmergencyVisit visit = visitRepository.lockVisit(req.getVisitId())
                 .orElseThrow(() -> new BusinessException(404, "就诊记录不存在"));
+        if (visit.getStatus() == EmergencyVisitStatus.COMPLETED) {
+            throw new BusinessConflictException("就诊已结束，不可发起抢救");
+        }
+        if (visit.getStatus() == EmergencyVisitStatus.OBSERVING) {
+            throw new BusinessConflictException("就诊处于留观中，不可覆盖为抢救状态");
+        }
         Patient patient = patientRepository.findById(visit.getPatientId())
                 .orElseThrow(() -> new BusinessException(404, "患者不存在"));
 
@@ -191,31 +202,22 @@ public class EmergencyRescueService {
 
     // ---------- 留观 ----------
 
-    /** 收住留观（由就诊结束转归=OBSERVATION 触发，或医生直接收住）。 */
-    @Transactional
-    public EmergencyObservation admit(ObservationRequest req) {
-        EmergencyVisit visit = visitRepository.findById(req.getVisitId())
-                .orElseThrow(() -> new BusinessException(404, "就诊记录不存在"));
-        Patient patient = patientRepository.findById(visit.getPatientId())
-                .orElseThrow(() -> new BusinessException(404, "患者不存在"));
-
-        EmergencyObservation obs = new EmergencyObservation();
-        obs.setObsNo(generateNo("OBS"));
-        obs.setVisitId(visit.getId());
-        obs.setPatientId(patient.getId());
-        obs.setBedNo(req.getBedNo());
-        obs.setObsDiagnosis(req.getObsDiagnosis() != null ? req.getObsDiagnosis() : visit.getDiagnosis());
-        obs.setObsProgress(req.getObsProgress());
-        obs.setStatus(ObservationStatus.OBSERVING);
-        EmergencyObservation saved = obsRepository.save(obs);
-
-        // 就诊状态切换为留观
-        visit.setStatus(EmergencyVisitStatus.OBSERVING);
-        visit.setOutcome(VisitOutcome.OBSERVATION);
-        visitRepository.save(visit);
-
-        saved.setPatientName(patient.getName());
-        return saved;
+    /**
+     * 旧留观入口兼容适配器。
+     *
+     * <p>保留原 DTO 与路由，但不再直接保存 Observation：按 bedNo 定位已登记床位，
+     * 再委托 {@link EmergencyBedService#admitObservation} 完成统一的锁、
+     * 状态校验、占用推导与状态日志。床位不存在时直接拒绝，不允许无床位留观。</p>
+     */
+    @Transactional(rollbackFor = Exception.class)
+    public EmergencyObservation admit(ObservationRequest req, Long operatorId) {
+        if (req.getBedNo() == null || req.getBedNo().trim().isEmpty()) {
+            throw new BusinessException("留观必须指定已登记床位号");
+        }
+        EmergencyBed bed = bedRepository.findByBedNo(req.getBedNo().trim())
+                .orElseThrow(() -> new BusinessException("床位号 " + req.getBedNo() + " 未登记，不能收住留观"));
+        return emergencyBedService.admitObservation(bed.getSceneBedId(), req.getVisitId(),
+                req.getObsDiagnosis(), req.getObsProgress(), operatorId);
     }
 
     /** 更新留观病程。 */

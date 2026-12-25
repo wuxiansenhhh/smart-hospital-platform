@@ -1,6 +1,7 @@
 package com.hospital.controller;
 
 import com.hospital.common.ApiResponse;
+import com.hospital.config.AuthInterceptor;
 import com.hospital.domain.EmergencyObservation;
 import com.hospital.domain.EmergencyRescue;
 import com.hospital.domain.enums.GreenChannel;
@@ -15,6 +16,7 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -102,10 +104,11 @@ public class EmergencyRescueController {
 
     // ---------- 留观 ----------
 
-    /** 收住留观。 */
+    /** 收住留观（兼容旧路由，内部委托 6.2D 床位关联入观业务）。 */
     @PostMapping("/observation")
-    public ApiResponse<EmergencyObservation> admit(@Valid @RequestBody ObservationRequest req) {
-        return ApiResponse.ok(rescueService.admit(req));
+    public ApiResponse<EmergencyObservation> admit(@Valid @RequestBody ObservationRequest req,
+                                                   @RequestAttribute(AuthInterceptor.ATTR_USER_ID) Long operatorId) {
+        return ApiResponse.ok(rescueService.admit(req, operatorId));
     }
 
     /** 更新留观病程。 */

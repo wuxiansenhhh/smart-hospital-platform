@@ -1,5 +1,6 @@
 package com.hospital.service;
 
+import com.hospital.common.BusinessConflictException;
 import com.hospital.common.BusinessException;
 import com.hospital.domain.EmergencyTriage;
 import com.hospital.domain.EmergencyVisit;
@@ -13,6 +14,7 @@ import com.hospital.dto.AdmitRequest;
 import com.hospital.dto.EmergencyVisitCompleteRequest;
 import com.hospital.dto.EmergencyVisitRequest;
 import com.hospital.dto.TriageRequest;
+import com.hospital.repository.EmergencyObservationRepository;
 import com.hospital.repository.EmergencyTriageRepository;
 import com.hospital.repository.EmergencyVisitRepository;
 import com.hospital.repository.PatientRepository;
@@ -48,6 +50,7 @@ public class EmergencyService {
 
     private final EmergencyTriageRepository triageRepository;
     private final EmergencyVisitRepository visitRepository;
+    private final EmergencyObservationRepository observationRepository;
     private final PatientRepository patientRepository;
     private final UserRepository userRepository;
     private final InpatientService inpatientService;
@@ -212,12 +215,15 @@ public class EmergencyService {
     // ---------- 急诊就诊 ----------
 
     /** 医生接诊。 */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public EmergencyVisit receive(Long visitId, Long doctorId) {
-        EmergencyVisit visit = visitRepository.findById(visitId)
+        EmergencyVisit visit = visitRepository.lockVisit(visitId)
                 .orElseThrow(() -> new BusinessException(404, "急诊就诊记录不存在"));
         if (visit.getStatus() == EmergencyVisitStatus.COMPLETED) {
-            throw new BusinessException("就诊已结束，不可再次接诊");
+            throw new BusinessConflictException("就诊已结束，不可再次接诊");
+        }
+        if (visit.getStatus() == EmergencyVisitStatus.OBSERVING) {
+            throw new BusinessConflictException("就诊处于留观中，不可覆盖为诊疗状态");
         }
         visit.setDoctorId(doctorId);
         visit.setStatus(EmergencyVisitStatus.IN_TREATMENT);
@@ -239,13 +245,16 @@ public class EmergencyService {
         return fillNames(visitRepository.save(visit));
     }
 
-    /** 结束就诊（填写转归）。 */
-    @Transactional
+    /** 结束就诊（填写转归）。存在有效留观时必须先离观或转住院，普通 complete 不得自动离观。 */
+    @Transactional(rollbackFor = Exception.class)
     public EmergencyVisit complete(EmergencyVisitCompleteRequest req) {
-        EmergencyVisit visit = visitRepository.findById(req.getVisitId())
+        EmergencyVisit visit = visitRepository.lockVisit(req.getVisitId())
                 .orElseThrow(() -> new BusinessException(404, "就诊记录不存在"));
         if (visit.getStatus() == EmergencyVisitStatus.COMPLETED) {
-            throw new BusinessException("就诊已结束");
+            throw new BusinessConflictException("就诊已结束");
+        }
+        if (observationRepository.findActiveByVisitId(visit.getId()).isPresent()) {
+            throw new BusinessConflictException("就诊存在有效留观记录，请先办理离观或转住院");
         }
         if (req.getDiagnosis() != null) visit.setDiagnosis(req.getDiagnosis());
         if (req.getTreatmentPlan() != null) visit.setTreatmentPlan(req.getTreatmentPlan());
@@ -300,14 +309,22 @@ public class EmergencyService {
     // ---------- 急诊转住院 ----------
 
     /** 急诊一键转住院：生成住院证 + 关联急诊诊断 + 更新急诊就诊转归。 */
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public com.hospital.domain.InpatientAdmission transferToInpatient(Long visitId,
                                                                        Long deptId,
                                                                        Long doctorId,
                                                                        Long bedId,
                                                                        Long operatorId) {
-        EmergencyVisit visit = visitRepository.findById(visitId)
+        EmergencyVisit visit = visitRepository.lockVisit(visitId)
                 .orElseThrow(() -> new BusinessException(404, "急诊就诊记录不存在"));
+        if (visit.getStatus() == EmergencyVisitStatus.COMPLETED) {
+            throw new BusinessConflictException("就诊已结束，不可转住院");
+        }
+        // 6.2D 第二批：完整转住院闭环在第五批实现。
+        // 在此之前，存在有效留观的就诊不允许经旧入口创建住院记录而留下未关闭的留观。
+        if (observationRepository.findActiveByVisitId(visit.getId()).isPresent()) {
+            throw new BusinessConflictException("就诊存在有效留观记录，完整转住院流程尚未开放");
+        }
 
         AdmitRequest req = new AdmitRequest();
         req.setPatientId(visit.getPatientId());

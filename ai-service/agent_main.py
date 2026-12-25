@@ -10,6 +10,7 @@
 """
 import os
 import sys
+import uuid
 
 # 1) 将 langgraph 等依赖（安装在项目内 site-packages311）加入 import 路径
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,9 +21,10 @@ sys.path.insert(0, _HERE)
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 
 from app.agents.supervisor import supervisor
+from app.agents.followup_graph import FollowupWorkflow
 
 app = FastAPI(title="临床辅助决策多智能体服务", version="1.0.0")
 
@@ -38,6 +40,48 @@ app.add_middleware(
 class AgentChatRequest(BaseModel):
     input: str
     thread_id: Optional[str] = "default"
+
+
+class FollowupStartRequest(BaseModel):
+    patient: Dict[str, Any]
+    thread_id: Optional[str] = None
+    feedback: Optional[str] = ""
+
+
+class FollowupFeedbackRequest(BaseModel):
+    feedback: str
+
+
+followup_workflow = FollowupWorkflow()
+
+
+@app.post("/api/agents/followup/start")
+async def followup_start(request: FollowupStartRequest):
+    """启动随访：风险分层 → 康复计划 → 问卷 → 任务/人工升级。"""
+    if not request.patient:
+        raise HTTPException(status_code=400, detail="patient 不能为空")
+    thread_id = request.thread_id or f"fu-{uuid.uuid4().hex[:12]}"
+    result = await followup_workflow.astart(request.patient, thread_id)
+    if request.feedback:
+        result = await followup_workflow.afeedback(thread_id, request.feedback)
+    return result
+
+
+@app.post("/api/agents/followup/{thread_id}/feedback")
+async def followup_feedback(thread_id: str, request: FollowupFeedbackRequest):
+    """在既有随访会话上提交患者反馈；异常反馈触发人工升级。"""
+    if not request.feedback.strip():
+        raise HTTPException(status_code=400, detail="feedback 不能为空")
+    try:
+        return await followup_workflow.afeedback(thread_id, request.feedback)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+@app.get("/api/agents/followup/{thread_id}")
+async def followup_state(thread_id: str):
+    """查询随访会话的完整状态（风险、问卷、任务、审计轨迹）。"""
+    return followup_workflow.get_state(thread_id)
 
 
 @app.post("/api/agent/chat")
@@ -67,6 +111,7 @@ async def agent_health():
             "病历生成Agent",
             "随访管理Agent",
             "ChatAgent",
+            "LangGraph随访工作流",
         ]
     }
 

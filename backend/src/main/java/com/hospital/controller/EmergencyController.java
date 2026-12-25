@@ -2,12 +2,15 @@ package com.hospital.controller;
 
 import com.hospital.common.ApiResponse;
 import com.hospital.config.AuthInterceptor;
+import com.hospital.domain.EmergencyObservation;
 import com.hospital.domain.EmergencyTriage;
 import com.hospital.domain.EmergencyVisit;
 import com.hospital.domain.InpatientAdmission;
 import com.hospital.dto.EmergencyVisitCompleteRequest;
 import com.hospital.dto.EmergencyVisitRequest;
+import com.hospital.dto.ObservationAdmitRequest;
 import com.hospital.dto.TriageRequest;
+import com.hospital.service.EmergencyBedService;
 import com.hospital.service.EmergencyService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.Data;
@@ -26,21 +29,32 @@ import java.math.BigDecimal;
 import java.util.List;
 
 /**
- * 急诊管理接口：预检分诊（自动分级） + 急诊就诊（接诊/病历/转归）。
+ * 急诊管理接口：预检分诊（自动分级） + 急诊就诊（接诊/病历/转归） + 床位关联入观。
  */
-@Tag(name = "急诊管理", description = "分诊/就诊/转归")
+@Tag(name = "急诊管理", description = "分诊/就诊/转归/入观")
 @RestController
 @RequestMapping("/api/emergency")
 @RequiredArgsConstructor
 public class EmergencyController {
 
     private final EmergencyService emergencyService;
+    private final EmergencyBedService emergencyBedService;
 
     /** 急诊分诊（自动计算分诊级别与绿色通道）。 */
     @PostMapping("/triage")
     public ApiResponse<EmergencyTriage> triage(@Valid @RequestBody TriageRequest req,
                                                 @RequestAttribute(AuthInterceptor.ATTR_USER_ID) Long userId) {
         return ApiResponse.ok(emergencyService.triage(req, userId));
+    }
+
+    /** 床位关联入观：锁顺序 EmergencyVisit → EmergencyBed。 */
+    @PostMapping("/beds/{sceneBedId}/observations")
+    public ApiResponse<EmergencyObservation> admitObservation(
+            @PathVariable String sceneBedId,
+            @Valid @RequestBody ObservationAdmitRequest req,
+            @RequestAttribute(AuthInterceptor.ATTR_USER_ID) Long operatorId) {
+        return ApiResponse.ok(emergencyBedService.admitObservation(sceneBedId, req.getVisitId(),
+                req.getObsDiagnosis(), req.getObsProgress(), operatorId));
     }
 
     /** 分诊记录列表。 */
