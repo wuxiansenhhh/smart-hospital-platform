@@ -67,3 +67,9 @@ tomcat-docbase.*/
 .trae/
 .screenshots/
 *.patch
+
+# ---------- 本地私人文件 / 临时脚本 / 历史备份（不入公开仓库） ----------
+MEMORY.md
+p.py
+p.txt
+backup/

@@ -1,23 +1,23 @@
-# 🏥 省级智慧医院信息系统 (Smart Hospital)
+# 智慧医院三维可视化运营与 AI 辅助决策平台
 
-面向省级三甲医院的全流程、数智化医院信息系统。覆盖 HIS + EMR 核心业务、AI 辅助诊疗、管理决策、患者服务，采用微服务混合架构。
+以医院真实业务流程为原型的全栈系统，覆盖门诊、急诊、住院、检验、影像、药房、手术麻醉、ICU、护理、互联网医院与运营分析等 **10+ 业务域**。业务数据通过 **Three.js 三维场景**呈现，AI 侧提供心电判读、病历生成、康复计划、资源预测与 **LangGraph 智能随访工作流**。
 
-> 当前为 **Phase 1**：工程脚手架 + 「预约挂号」垂直切片端到端打通。AI 能力以 Mock 桩接口先行，后续接入真实模型。
+- 后端：**40 个控制器 / 243 个 REST 接口 / 51 个业务实体**
+- AI 侧：**19 个 AI 与智能体接口**，双服务拆分部署
+- 三维：**68 个房间 / 24 张床位**，与后端状态 10 秒轮询联动
 
 ---
 
 ## 技术栈
 
-| 层 | 技术 | 版本 | 说明 |
-|----|------|------|------|
-| 前端 | React + TypeScript + Ant Design + Vite | React 18 / AntD 5 / Vite 5 | 响应式、专业 UI |
-| 后端 | Spring Boot (Java) | **2.7.18 / Java 8** | ⚠️ 当前本机 JDK=8，Phase 1 采用 SB 2.7.18 保证可运行；**建议升级 JDK 17 + Spring Boot 3.x**（见 `docs/01-architecture.md` 升级路径） |
-| AI 服务 | Python + FastAPI | Python 3.9 | Phase 1 为 Mock 桩，后续接 DeepSeek / ECG 模型 |
-| 数据库 | PostgreSQL | 15 | 业务数据 |
-| 缓存 | Redis | 7 | 高频数据 / 会话 |
-| 检索 | Elasticsearch | (Phase 3) | 全文检索，当前未启用 |
-| API 文档 | springdoc-openapi | 1.7.0 | Swagger UI |
-| 编排 | Docker Compose | — | 一键启动基础设施与服务 |
+| 层 | 技术 |
+|----|------|
+| 前端 | React 18 · TypeScript · Ant Design 5 · Vite 5 · Three.js |
+| 后端 | Spring Boot 2.7.18 · Java 8 · Spring Data JPA · springdoc-openapi |
+| AI 模型服务 | Python · FastAPI · PyTorch · statsmodels（端口 8000） |
+| AI 智能体服务 | Python 3.11 · FastAPI · LangGraph（端口 8001） |
+| 存储 | PostgreSQL 15 · Redis 7 · H2（本地默认，PostgreSQL 兼容模式） |
+| 编排 | Docker Compose |
 
 ---
 
@@ -25,134 +25,146 @@
 
 ```
 hospital/
-├── README.md
-├── .gitignore
-├── docker-compose.yml          # 基础设施 + 服务编排（PG/Redis/backend/ai-service）
-├── docs/                       # 架构 / 数据库 / API 设计文档
-├── frontend/                   # React + TS + AntD + Vite
-│   ├── package.json
-│   ├── vite.config.ts
-│   ├── tsconfig.json
-│   └── src/
-├── backend/                    # Spring Boot (Maven, Java 8)
-│   ├── pom.xml
-│   ├── Dockerfile
-│   └── src/main/java/.../hospital/
-└── ai-service/                 # FastAPI (Mock 桩)
-    ├── requirements.txt
-    ├── Dockerfile
-    └── main.py
+├── backend/                 # Spring Boot 业务后端（:8080）
+│   └── src/main/java/com/hospital/
+│       ├── controller/      # 40 个 REST 控制器
+│       ├── service/         # 业务服务
+│       ├── domain/          # 51 个 JPA 实体
+│       └── repository/
+├── frontend/                # React + TypeScript 前端（:5173）
+│   └── src/pages/DigitalTwin/   # Three.js 三维场景
+├── ai-service/              # AI 服务
+│   ├── main.py              # 模型/规则服务（:8000）
+│   ├── app/main.py          # 预测、模型注册、病历、康复计划
+│   ├── agent_main.py        # LangGraph 智能体服务（:8001）
+│   └── app/agents/          # supervisor + followup_graph
+├── spatial/                 # 三维空间模型与设计文档
+├── docs/                    # 架构与阶段设计文档
+└── docker-compose.yml       # 五服务编排
 ```
+
+---
+
+## 架构概览
+
+```
+浏览器 (React + Three.js)
+        │  /api/**
+        ▼
+Spring Boot 后端 (:8080)
+   ├── 业务接口 243 个
+   └── /api/ai/* 网关 ──┬──> FastAPI 模型服务 (:8000)
+                        └──> LangGraph 智能体服务 (:8001)
+```
+
+后端对 AI 调用统一设置 5s 连接 / 30s 读取超时，失败返回 503 并携带原因，**不阻断病历保存等主业务流程**。
+
+---
+
+## AI 能力
+
+| 能力 | 实现 | 说明 |
+|------|------|------|
+| 心电判读 | PyTorch 双分支网络 | 时域信号 + 时频图双输入，PTB-XL 五分类（NORM/MI/STTC/CD/HYP），输出各类概率与置信度 |
+| 病历生成 | DeepSeek + 规则回退 | 依据主诉/现病史生成结构化病历草稿，含质控评分 |
+| 康复计划 | 规则模板 + LLM | 按出院诊断匹配康复方案、复诊科室与注意事项 |
+| 资源预测 | ARIMA + Holt-Winters | 门诊量、床位、药品需求预测，输出置信区间 |
+| 智能随访 | **LangGraph StateGraph** | 风险分层 → 康复计划 → 动态问卷 → 分层随访任务，高危自动人工升级 |
+| 多智能体路由 | LangGraph Supervisor | 意图识别后调度 ECG / 病历 / 随访三个 Agent |
+
+### 智能随访工作流
+
+`ai-service/app/agents/followup_graph.py` 使用 `StateGraph` + 条件边 + `thread_id` 检查点：
+
+```
+start ──> route_mode ──> assess_risk ──> generate_plan ──> build_questionnaire
+                │                                    │
+                │ (已有反馈)                          ├─ 高危 ──> escalate (人工复核 + 2h SLA)
+                ▼                                    └─ 其余 ──> create_tasks
+          check_feedback ──> (异常) escalate                         │
+                          └─ (正常) create_tasks ───────────────> finalize
+```
+
+- 风险评分融合诊断等级、年龄、合并症与反馈异常，分 high / medium / low 三档
+- 随访任务线按风险生成：high `[1,3,7,14,30]`、medium `[3,7,14,30]`、low `[7,30]` 天
+- 高危患者追加 `HUMAN_REVIEW` 任务（2 小时 SLA）
+- 全程记录 audit 轨迹；同一 `thread_id` 可持续提交反馈
 
 ---
 
 ## 快速开始
 
-### 方式 A：本地立即运行（无需 Docker，后端用内嵌 H2）
-
-> 本项目所有产物、缓存、工具均在 **D 盘**。本机已配置：
-> - JDK 8 + Maven 在 `D:\Study\JAVA\jdk1.8` / IDEA 自带 Maven
-> - JDK 17 在 `D:\Tools\jdk17`（如需升级 SB 3 时用）
-> - Python 3.9 + pip 在 `D:\Tools\python39`
-> - 缓存：`D:\cache\{npm,maven,pip,temp}`
-
-#### A.1 一键启动（推荐）
-
-```powershell
-# 在项目根目录执行
-powershell -ExecutionPolicy Bypass -File .\start-dev.ps1
-```
-
-脚本会同时拉起：后端（:8080）、AI 服务（:8000）、前端（:5173）。
-
-#### A.2 手动分步启动
+### 方式 A：本地运行（无需 Docker）
 
 ```bash
-# 1) 前端
+# 1) 后端（默认 H2 内存库 + 种子数据）
+cd backend
+mvn spring-boot:run
+# http://localhost:8080   Swagger: /swagger-ui.html
+
+# 2) 前端
 cd frontend
-npm install --cache D:\cache\npm
-npm run dev          # http://localhost:5173
+npm install
+npm run dev
+# http://localhost:5173
 
-# 2) 后端（默认 profile，使用内嵌 H2 + 种子数据，无需安装 PG/Redis）
-cd ../backend
-mvn -Dmaven.repo.local=D:\cache\maven spring-boot:run
-# http://localhost:8080   Swagger: /swagger-ui.html   H2 控制台: /h2-console
+# 3) AI 模型服务
+cd ai-service
+pip install -r requirements.txt
+uvicorn main:app --port 8000
 
-# 3) AI 服务（Mock 桩）
-cd ../ai-service
-D:\Tools\python39\python.exe -m pip install --cache-dir D:\cache\pip -r requirements.txt
-D:\Tools\python39\python.exe -m uvicorn main:app --reload --port 8000
-# http://localhost:8000/docs
+# 4) AI 智能体服务（需 Python 3.9+）
+pip install langgraph fastapi uvicorn
+uvicorn agent_main:app --port 8001
 ```
 
-#### A.3 停止服务
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\stop-dev.ps1
-```
-
-### 方式 B：Docker Compose（生产级，需先完成 Docker Desktop 配置）
-
-> Docker Desktop 已安装但**需要先启用 WSL2 + 迁移数据到 D 盘**，一次性配置：
-> ```powershell
-> # 以管理员身份运行
-> powershell -ExecutionPolicy Bypass -File D:\Docker\setup-docker.ps1
-> # 如提示需重启，重启后再次运行同一脚本以完成迁移
-> ```
-
-#### B.1 一键启动（推荐）
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\docker-up.ps1
-```
-
-#### B.2 手动启动
+### 方式 B：Docker Compose
 
 ```bash
-docker compose up -d --build       # 首次构建约 5-10 分钟
-docker compose ps                  # 查看服务状态
-docker compose logs -f backend     # 跟踪后端日志
-docker compose down                # 停止所有服务
+docker compose up -d --build
+# 前端 http://localhost   后端 :8080   AI :8000   PG :5432   Redis :6379
 ```
 
-启动后：
-- 前端：http://localhost （容器内 nginx）
-- 后端：http://localhost:8080
-- AI 服务：http://localhost:8000/docs
-- PostgreSQL：localhost:5432 (hospital / hospital123)
-- Redis：localhost:6379
+### 可选：启用大模型
+
+未配置密钥时，病历/问卷生成自动回退到确定性规则模板，功能仍可完整演示。
+
+```bash
+export DEEPSEEK_API_KEY=你的密钥
+```
 
 ---
 
-## 接口与文档
+## 主要接口
 
-- 后端 Swagger UI：http://localhost:8080/swagger-ui.html
-- 后端健康检查：http://localhost:8080/actuator/health
-- AI 服务文档：http://localhost:8000/docs
-- AI 健康检查：http://localhost:8000/ai/health
-- H2 控制台（仅 dev 模式）：http://localhost:8080/h2-console
-- 设计文档：见 [`docs/`](./docs) 目录
+| 模块 | 示例 |
+|------|------|
+| AI 网关 | `POST /api/ai/ecg`、`POST /api/ai/medical-record/generate` |
+| 智能随访 | `POST /api/ai/followup/start`、`POST /api/ai/followup/{threadId}/feedback` |
+| 多智能体 | `POST /api/ai/agent/chat`、`GET /api/ai/agent/health` |
+| 三维联动 | `GET /api/twin/metrics`、`/equipment`、`/events`、`/patients`、`/observation-beds` |
+| 康复随访 | `POST /api/rehab/generate`、`GET /api/rehab/followups` |
 
----
-
-## 服务清单
-
-| 服务 | 端口 | 描述 |
-|------|------|------|
-| frontend | 80 (Docker) / 5173 (dev) | React + AntD 前端 |
-| backend | 8080 | Spring Boot REST API |
-| ai-service | 8000 | FastAPI AI 辅助服务 |
-| postgres | 5432 | PostgreSQL 15 业务库 |
-| redis | 6379 | Redis 7 缓存 |
+完整文档见 Swagger UI：`http://localhost:8080/swagger-ui.html`
 
 ---
 
-## 路线图
+## 测试
 
-| 阶段 | 内容 | 状态 |
-|------|------|------|
-| Phase 0 | 工程脚手架 | ✅ |
-| Phase 1 | 预约挂号垂直切片 + 工作台 UI 外壳 + AI Mock | 🚧 进行中 |
-| Phase 2 | 门诊/住院/EMR 主流程 + 患者建档 | ⏳ |
-| Phase 3 | LIS/PACS/药品物资 + AI 接入真实模型 | ⏳ |
-| Phase 4 | 管理决策 / 患者端 / DRGs / 安全加固 / 测试部署 | ⏳ |
+```bash
+# 后端（含急诊床位并发、锁与回滚用例）
+cd backend && mvn test
+
+# 随访工作流
+python -m unittest ai-service.tests.test_followup_graph
+```
+
+---
+
+## 已知限制
+
+- 登录态当前使用服务端内存 Token（重启失效），尚未接入 JWT 与细粒度 RBAC
+- 随访检查点使用 `InMemorySaver`，未持久化到数据库，服务重启后会话丢失
+- 本地默认 H2 内存库；切换 PostgreSQL 需启用 `dev` profile
+- 三维场景仅覆盖 1F 门诊/急诊区域，房间布局为自建演示数据
+- ECG 推理依赖本地模型权重文件，仓库未随附
