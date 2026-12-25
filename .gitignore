@@ -73,3 +73,6 @@ MEMORY.md
 p.py
 p.txt
 backup/
+
+# ---------- 三维素材源文件（体积大，本地保留；渲染用 GLB 在 frontend/public/models） ----------
+spatial/models/
