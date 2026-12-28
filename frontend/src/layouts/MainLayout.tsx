@@ -5,6 +5,7 @@ import {
   BarChartOutlined,
   BookOutlined,
   DashboardOutlined,
+  SafetyCertificateOutlined,
   DatabaseOutlined,
   FileSearchOutlined,
   GlobalOutlined,
@@ -58,6 +59,7 @@ const navItems: NavItem[] = [
   { key: '/analytics', icon: <BarChartOutlined />, label: '运营决策分析', roles: ['ADMIN'] },
   { key: '/knowledge', icon: <BookOutlined />, label: '知识库 RAG', roles: ['ADMIN', 'DOCTOR', 'NURSE'] },
   { key: '/nl-query', icon: <BarChartOutlined />, label: '智能数据分析', roles: ['ADMIN', 'DOCTOR'] },
+  { key: '/data-governance', icon: <SafetyCertificateOutlined />, label: '数据治理中心', roles: ['ADMIN'] },
   { key: '/digital-twin', icon: <BankOutlined />, label: '数字孪生医院', roles: ['ADMIN', 'DOCTOR'] },
   { key: '/system', icon: <SettingOutlined />, label: '系统管理', roles: ['ADMIN'] },
 ];
