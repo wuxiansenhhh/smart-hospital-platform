@@ -3,6 +3,7 @@ import {
   ApartmentOutlined,
   BankOutlined,
   BarChartOutlined,
+  BookOutlined,
   DashboardOutlined,
   DatabaseOutlined,
   FileSearchOutlined,
@@ -55,6 +56,7 @@ const navItems: NavItem[] = [
   { key: '/patients', icon: <UserOutlined />, label: '患者档案', roles: ['ADMIN', 'DOCTOR', 'NURSE', 'REGISTRAR'] },
   { key: '/patient-360', icon: <UserOutlined />, label: '患者 360', roles: ['ADMIN', 'DOCTOR', 'NURSE', 'REGISTRAR'] },
   { key: '/analytics', icon: <BarChartOutlined />, label: '运营决策分析', roles: ['ADMIN'] },
+  { key: '/knowledge', icon: <BookOutlined />, label: '知识库 RAG', roles: ['ADMIN', 'DOCTOR', 'NURSE'] },
   { key: '/digital-twin', icon: <BankOutlined />, label: '数字孪生医院', roles: ['ADMIN', 'DOCTOR'] },
   { key: '/system', icon: <SettingOutlined />, label: '系统管理', roles: ['ADMIN'] },
 ];
