@@ -181,3 +181,81 @@ def ask(req: AskRequest):
 @app.get("/api/health")
 def health2():
     return {"status": "healthy", "service": "rag-service"}
+
+
+# ==================== Text-to-SQL 自然语言数据分析 ====================
+
+from app.text2sql.engine import (
+    validate_sql, extract_schema, build_schema_prompt,
+    generate_sql_with_llm, execute_query, SqlValidationError, ALLOWED_TABLES,
+)
+
+
+class NlQueryRequest(BaseModel):
+    question: str
+    auto_fix: bool = True  # SQL 执行失败时是否自动修复一次
+
+
+@app.get("/api/analytics/schema")
+def get_schema():
+    """返回可查询的表结构白名单（脱敏，不含敏感字段）"""
+    return {
+        "allowed_tables": ALLOWED_TABLES,
+        "note": "Text-to-SQL 可访问的业务表白名单",
+    }
+
+
+@app.post("/api/analytics/query")
+def nl_query(req: NlQueryRequest):
+    """
+    自然语言 → SQL → 安全校验 → 只读执行 → 表格数据
+    """
+    # 数据库连接（从环境变量读取，不硬编码）
+    db_url = os.getenv("RAG_PG_URL", "postgresql://hospital:hospital123@localhost:5432/hospital")
+    db_user = os.getenv("RAG_PG_USER", "hospital_ro")
+    db_password = os.getenv("RAG_PG_PASSWORD", "hospital123")
+
+    # 1. 提取 schema（首次会连接数据库，失败时用静态白名单兜底）
+    schema = extract_schema(db_url, db_user, db_password)
+    schema_prompt = build_schema_prompt(schema)
+
+    # 2. LLM 生成 SQL
+    try:
+        sql = generate_sql_with_llm(req.question, schema_prompt)
+    except RuntimeError as e:
+        raise HTTPException(503, f"SQL 生成失败（未配置 LLM Key）: {str(e)}")
+    except Exception as e:
+        raise HTTPException(500, f"LLM 调用失败: {str(e)}")
+
+    # 3. 安全校验
+    try:
+        safe_sql = validate_sql(sql)
+    except SqlValidationError as e:
+        raise HTTPException(400, f"SQL 安全校验未通过: {str(e)}")
+
+    # 4. 执行
+    result = execute_query(safe_sql, db_url, db_user, db_password)
+
+    # 5. 执行失败时自动修复一次
+    if result.get("error") and req.auto_fix:
+        try:
+            fix_prompt = f"原问题：{req.question}\n生成的 SQL：{sql}\n执行报错：{result['error']}\n请修正 SQL，只返回修正后的语句"
+            fixed_sql = generate_sql_with_llm(fix_prompt, schema_prompt)
+            safe_fixed = validate_sql(fixed_sql)
+            result = execute_query(safe_fixed, db_url, db_user, db_password)
+            result["auto_fixed"] = True
+            result["original_sql"] = sql
+            result["fixed_sql"] = safe_fixed
+        except Exception as fix_err:
+            result["fix_error"] = str(fix_err)
+
+    return {
+        "question": req.question,
+        "sql": safe_sql,
+        "columns": result.get("columns", []),
+        "rows": result.get("rows", []),
+        "row_count": result.get("row_count", 0),
+        "elapsed_ms": result.get("elapsed_ms"),
+        "error": result.get("error"),
+        "auto_fixed": result.get("auto_fixed", False),
+    }

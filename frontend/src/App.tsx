@@ -13,6 +13,7 @@ import IcuMonitor from './pages/IcuMonitor';
 import InpatientManagement from './pages/InpatientManagement';
 import InternetHospital from './pages/InternetHospital';
 import KnowledgeBase from './pages/KnowledgeBase';
+import NlQuery from './pages/NlQuery';
 import Login from './pages/Login';
 import OperatingRoom from './pages/OperatingRoom';
 import Patient360 from './pages/Patient360';
@@ -67,6 +68,7 @@ export default function App() {
         <Route path="supply" element={<SupplyManagement />} />
         <Route path="analytics" element={<Analytics />} />
         <Route path="knowledge" element={<KnowledgeBase />} />
+        <Route path="nl-query" element={<NlQuery />} />
         <Route path="system" element={<SystemAdmin />} />
       </Route>
       <Route

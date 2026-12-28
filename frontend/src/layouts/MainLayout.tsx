@@ -57,6 +57,7 @@ const navItems: NavItem[] = [
   { key: '/patient-360', icon: <UserOutlined />, label: '患者 360', roles: ['ADMIN', 'DOCTOR', 'NURSE', 'REGISTRAR'] },
   { key: '/analytics', icon: <BarChartOutlined />, label: '运营决策分析', roles: ['ADMIN'] },
   { key: '/knowledge', icon: <BookOutlined />, label: '知识库 RAG', roles: ['ADMIN', 'DOCTOR', 'NURSE'] },
+  { key: '/nl-query', icon: <BarChartOutlined />, label: '智能数据分析', roles: ['ADMIN', 'DOCTOR'] },
   { key: '/digital-twin', icon: <BankOutlined />, label: '数字孪生医院', roles: ['ADMIN', 'DOCTOR'] },
   { key: '/system', icon: <SettingOutlined />, label: '系统管理', roles: ['ADMIN'] },
 ];
