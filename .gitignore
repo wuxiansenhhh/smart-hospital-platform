@@ -76,3 +76,12 @@ backup/
 
 # ---------- 三维素材源文件（体积大，本地保留；渲染用 GLB 在 frontend/public/models） ----------
 spatial/models/
+
+# ---------- Python 虚拟环境与运行期数据（Phase 7 RAG） ----------
+ai-service/.venv*/
+ai-service/site-packages311/
+ai-service/data/uploads/
+ai-service/data/rag_store.db
+ai-service/data/*.db
+__pycache__/
+*.pyc
