@@ -1,43 +1,23 @@
 """
-RAG 答案生成：DeepSeek LLM + 无依据拒答 + 来源引用
+RAG 答案生成：统一 LLM 客户端 + 无依据拒答 + 来源引用
 """
 import os
 import re
 from typing import List, Dict, Any
 
 from .retriever import retrieve_hybrid, retrieve_bm25, retrieve_semantic
+from app.llm import client as llm_client
 
 
-def _call_deepseek(prompt: str) -> str:
-    """调用 DeepSeek，失败返回空字符串"""
-    api_key = os.getenv("DEEPSEEK_API_KEY", "")
-    if not api_key:
-        return ""
-    try:
-        import urllib.request
-        import json
-
-        req_body = json.dumps({
-            "model": "deepseek-chat",
-            "messages": [
-                {"role": "system", "content": "你是医院知识库助手。必须基于给定参考资料回答，不得编造。若资料不足，明确说'根据现有知识库无法回答'。"},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": 0.3,
-            "max_tokens": 800,
-        }).encode("utf-8")
-
-        req = urllib.request.Request(
-            "https://api.deepseek.com/v1/chat/completions",
-            data=req_body,
-            headers={"Content-Type": "application/json", "Authorization": f"Bearer {api_key}"},
-        )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            return data["choices"][0]["message"]["content"].strip()
-    except Exception as e:
-        print(f"[RAG] DeepSeek 调用失败: {e}")
-        return ""
+def _call_llm(prompt: str) -> str:
+    """调用统一 LLM 客户端，失败返回空字符串"""
+    resp = llm_client.chat(
+        system_prompt="你是医院知识库助手。必须基于给定参考资料回答，不得编造。若资料不足，明确说'根据现有知识库无法回答'。",
+        user_prompt=prompt,
+        temperature=0.3,
+        max_tokens=800,
+    )
+    return resp["content"] if resp["ok"] else ""
 
 
 def _build_context(chunks: List[Dict[str, Any]]) -> str:
@@ -87,7 +67,7 @@ def generate_answer(query: str, top_k: int = 4, mode: str = "hybrid") -> Dict[st
 
 用户问题：{query}"""
 
-    answer = _call_deepseek(prompt)
+    answer = _call_llm(prompt)
 
     # 4. 无 LLM Key 时的降级：返回检索摘要
     llm_used = bool(answer)
