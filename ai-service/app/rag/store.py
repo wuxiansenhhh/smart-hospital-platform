@@ -1,150 +1,260 @@
 """
-向量存储：PostgreSQL + pgvector
-本地无 PG 时自动降级为 SQLite + numpy 内存向量检索（仅用于开发演示）。
+向量存储：PostgreSQL + pgvector（生产模式）
+- 512维 BGE 向量，vector(512) 类型
+- 余弦距离运算符 <=>
+- 数据持久化在 PG，服务重启不丢失
+- 保留 SQLite 兜底，无 PG 时可降级
 """
 import os
-import json
 import time
-from typing import List, Dict, Any, Optional
 import numpy as np
+from typing import List, Dict, Any, Optional
 
-# 存储模式：pg | sqlite_memory
-STORAGE_MODE = os.getenv("RAG_STORAGE_MODE", "sqlite_memory").lower()
+# ---------- 读取 .env ----------
+_ENV_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".env")
+def _load_env():
+    env = {}
+    # store.py 在 ai-service/app/rag/ 下，.env 在 ai-service/ 下
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".env")
+    if os.path.exists(p):
+        with open(p, encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line and not line.startswith("#") and "=" in line:
+                    k, v = line.split("=", 1)
+                    env[k.strip()] = v.strip()
+    return env
 
-# ---------- SQLite 内存存储（开发模式） ----------
-try:
-    import sqlite3
-except ImportError:
-    sqlite3 = None
+_env = _load_env()
 
-_SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "rag_store.db")
+STORAGE_MODE = os.getenv("RAG_STORAGE_MODE", _env.get("RAG_STORAGE_MODE", "pg")).lower()
 
+# ---------- PG 连接 ----------
+import psycopg2
+import psycopg2.extras
 
-def _ensure_sqlite_dir():
-    d = os.path.dirname(_SQLITE_PATH)
-    os.makedirs(d, exist_ok=True)
+_pg_conn = None
 
+def _pg_dsn() -> str:
+    return (
+        f"host={_env.get('RAG_PG_HOST','localhost')} "
+        f"port={_env.get('RAG_PG_PORT','5432')} "
+        f"dbname={_env.get('RAG_PG_DB','hospital_rag')} "
+        f"user={_env.get('RAG_PG_USER','rag_owner')} "
+        f"password={_env.get('RAG_PG_PASSWORD','')}"
+    )
 
-def _sqlite_conn():
-    _ensure_sqlite_dir()
-    conn = sqlite3.connect(_SQLITE_PATH)
-    conn.execute("""CREATE TABLE IF NOT EXISTS documents (
-        id TEXT PRIMARY KEY, filename TEXT, title TEXT, source TEXT,
-        uploaded_at TEXT, chunk_count INTEGER)""")
-    conn.execute("""CREATE TABLE IF NOT EXISTS chunks (
-        id TEXT PRIMARY KEY, doc_id TEXT, text TEXT, page INTEGER,
-        heading TEXT, chunk_index INTEGER, embedding BLOB, created_at TEXT)""")
-    conn.commit()
-    return conn
-
-
-# ---------- pgvector 存储（生产模式） ----------
-_pg_engine = None
-
-def _get_pg_engine():
-    global _pg_engine
-    if _pg_engine is not None:
-        return _pg_engine
+def _get_pg():
+    global _pg_conn
+    if _pg_conn is not None:
+        try:
+            _pg_conn.execute("SELECT 1")
+            return _pg_conn
+        except Exception:
+            _pg_conn = None
     try:
-        from sqlalchemy import create_engine
-        url = os.getenv("RAG_PG_URL", "postgresql://hospital:hospital123@localhost:5432/hospital")
-        _pg_engine = create_engine(url)
-        return _pg_engine
+        conn = psycopg2.connect(_pg_dsn())
+        conn.autocommit = True
+        _pg_conn = conn
+        return conn
     except Exception as e:
-        print(f"[RAG] PG 连接失败，降级到 sqlite: {e}")
+        print(f"[RAG] PG 连接失败: {e}")
         return None
 
+def init_pg_schema():
+    """初始化 pgvector 表结构（幂等）"""
+    conn = _get_pg()
+    if not conn:
+        return False
+    cur = conn.cursor()
+    # 确保 vector 扩展存在
+    cur.execute("CREATE EXTENSION IF NOT EXISTS vector;")
+    # 文档表
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS documents (
+            id TEXT PRIMARY KEY,
+            filename TEXT, title TEXT, source TEXT,
+            uploaded_at TEXT, chunk_count INTEGER
+        )
+    """)
+    # chunks 表：512维向量
+    cur.execute("""
+        CREATE TABLE IF NOT EXISTS chunks (
+            id TEXT PRIMARY KEY,
+            doc_id TEXT,
+            text TEXT,
+            page INTEGER,
+            heading TEXT,
+            chunk_index INTEGER,
+            embedding vector(512),
+            created_at TEXT
+        )
+    """)
+    # HNSW 索引（余弦距离）
+    cur.execute("""
+        CREATE INDEX IF NOT EXISTS chunks_embedding_idx
+        ON chunks USING hnsw (embedding vector_cosine_ops)
+    """)
+    cur.execute("""
+        CREATE INDEX IF NOT EXISTS chunks_doc_id_idx ON chunks(doc_id)
+    """)
+    print("[RAG] pgvector 表结构初始化完成")
+    return True
 
 def get_storage_mode() -> str:
-    """返回当前实际使用的存储模式"""
-    if STORAGE_MODE == "pg" and _get_pg_engine() is not None:
+    if STORAGE_MODE == "pg" and _get_pg() is not None:
         return "pg"
     return "sqlite_memory"
 
-
-# ---------- 文档 CRUD ----------
+# ---------- 文档 CRUD（pg 实现） ----------
 
 def upsert_document(doc: Dict[str, Any], chunks: List[Dict[str, Any]]):
-    """
-    写入文档及其 chunks。
-    doc: {"id", "filename", "title", "source"}
-    chunks: [{"id", "text", "page", "heading", "chunk_index", "embedding": np.ndarray}]
-    """
     mode = get_storage_mode()
     now = time.strftime("%Y-%m-%d %H:%M:%S")
+    conn = _get_pg()
 
-    if mode == "sqlite_memory":
-        conn = _sqlite_conn()
-        # 重复检测：先删旧 chunks
-        conn.execute("DELETE FROM chunks WHERE doc_id=?", (doc["id"],))
-        conn.execute("DELETE FROM documents WHERE id=?", (doc["id"],))
-        conn.execute(
-            "INSERT INTO documents (id, filename, title, source, uploaded_at, chunk_count) VALUES (?,?,?,?,?,?)",
+    if mode == "pg" and conn:
+        cur = conn.cursor()
+        # 重复检测：先删旧
+        cur.execute("DELETE FROM chunks WHERE doc_id=%s", (doc["id"],))
+        cur.execute("DELETE FROM documents WHERE id=%s", (doc["id"],))
+        cur.execute(
+            "INSERT INTO documents (id, filename, title, source, uploaded_at, chunk_count) VALUES (%s,%s,%s,%s,%s,%s)",
             (doc["id"], doc["filename"], doc.get("title", ""), doc.get("source", ""), now, len(chunks)),
         )
+        # 批量插入 chunks（向量用 psycopg2 适配器）
         for c in chunks:
-            emb_bytes = np.array(c["embedding"], dtype=np.float32).tobytes()
-            conn.execute(
-                "INSERT INTO chunks (id, doc_id, text, page, heading, chunk_index, embedding, created_at) VALUES (?,?,?,?,?,?,?,?)",
+            emb = np.array(c["embedding"], dtype=np.float32).tolist()
+            emb_str = "[" + ",".join(str(x) for x in emb) + "]"
+            cur.execute(
+                "INSERT INTO chunks (id, doc_id, text, page, heading, chunk_index, embedding, created_at) VALUES (%s,%s,%s,%s,%s,%s,%s::vector,%s)",
                 (c["id"], doc["id"], c["text"], c.get("page"), c.get("heading", ""),
-                 c.get("chunk_index", 0), emb_bytes, now),
+                 c.get("chunk_index", 0), emb_str, now),
             )
-        conn.commit()
-        conn.close()
-    return mode
+        return mode
+
+    # sqlite 兜底
+    import sqlite3
+    _SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "rag_store.db")
+    os.makedirs(os.path.dirname(_SQLITE_PATH), exist_ok=True)
+    c2 = sqlite3.connect(_SQLITE_PATH)
+    c2.execute("""CREATE TABLE IF NOT EXISTS documents (id TEXT PRIMARY KEY, filename TEXT, title TEXT, source TEXT, uploaded_at TEXT, chunk_count INTEGER)""")
+    c2.execute("""CREATE TABLE IF NOT EXISTS chunks (id TEXT PRIMARY KEY, doc_id TEXT, text TEXT, page INTEGER, heading TEXT, chunk_index INTEGER, embedding BLOB, created_at TEXT)""")
+    c2.execute("DELETE FROM chunks WHERE doc_id=?", (doc["id"],))
+    c2.execute("DELETE FROM documents WHERE id=?", (doc["id"],))
+    c2.execute("INSERT INTO documents VALUES (?,?,?,?,?,?)",
+               (doc["id"], doc["filename"], doc.get("title",""), doc.get("source",""), now, len(chunks)))
+    for c in chunks:
+        eb = np.array(c["embedding"], dtype=np.float32).tobytes()
+        c2.execute("INSERT INTO chunks VALUES (?,?,?,?,?,?,?,?)",
+                   (c["id"], doc["id"], c["text"], c.get("page"), c.get("heading",""), c.get("chunk_index",0), eb, now))
+    c2.commit(); c2.close()
+    return "sqlite_memory"
 
 
 def delete_document(doc_id: str) -> bool:
-    mode = get_storage_mode()
-    if mode == "sqlite_memory":
-        conn = _sqlite_conn()
-        cur = conn.execute("DELETE FROM chunks WHERE doc_id=?", (doc_id,))
-        conn.execute("DELETE FROM documents WHERE id=?", (doc_id,))
-        conn.commit()
-        conn.close()
-        return cur.rowcount > 0
-    return False
+    conn = _get_pg()
+    if get_storage_mode() == "pg" and conn:
+        cur = conn.cursor()
+        cur.execute("DELETE FROM chunks WHERE doc_id=%s", (doc_id,))
+        cur.execute("DELETE FROM documents WHERE id=%s", (doc_id,))
+        return True
+    import sqlite3
+    _SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "rag_store.db")
+    c2 = sqlite3.connect(_SQLITE_PATH)
+    cur = c2.execute("DELETE FROM chunks WHERE doc_id=?", (doc_id,))
+    c2.execute("DELETE FROM documents WHERE id=?", (doc_id,))
+    c2.commit(); c2.close()
+    return cur.rowcount > 0
 
 
 def list_documents() -> List[Dict[str, Any]]:
-    mode = get_storage_mode()
+    conn = _get_pg()
     result = []
-    if mode == "sqlite_memory":
-        conn = _sqlite_conn()
-        conn.row_factory = sqlite3.Row
-        rows = conn.execute("SELECT * FROM documents ORDER BY uploaded_at DESC").fetchall()
-        for r in rows:
+    if get_storage_mode() == "pg" and conn:
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        cur.execute("SELECT * FROM documents ORDER BY uploaded_at DESC")
+        for r in cur.fetchall():
             result.append(dict(r))
-        conn.close()
+        return result
+    import sqlite3
+    _SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "rag_store.db")
+    c2 = sqlite3.connect(_SQLITE_PATH)
+    c2.row_factory = sqlite3.Row
+    for r in c2.execute("SELECT * FROM documents ORDER BY uploaded_at DESC").fetchall():
+        result.append(dict(r))
+    c2.close()
     return result
 
 
 def get_all_chunks() -> List[Dict[str, Any]]:
-    """读取所有 chunk 及其向量（用于检索）"""
-    mode = get_storage_mode()
+    """读取所有 chunk（用于 BM25 关键词检索）"""
+    conn = _get_pg()
     chunks = []
-    if mode == "sqlite_memory":
-        conn = _sqlite_conn()
-        conn.row_factory = sqlite3.Row
-        rows = conn.execute("""
+    if get_storage_mode() == "pg" and conn:
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        cur.execute("""
             SELECT c.id, c.doc_id, c.text, c.page, c.heading, c.chunk_index, c.embedding,
                    d.filename, d.title, d.source
             FROM chunks c JOIN documents d ON c.doc_id = d.id
-        """).fetchall()
-        for r in rows:
+        """)
+        for r in cur.fetchall():
             d = dict(r)
-            d["embedding"] = np.frombuffer(d["embedding"], dtype=np.float32)
+            # embedding 转 numpy
+            emb_str = d["embedding"]
+            if isinstance(emb_str, str):
+                emb_str = emb_str.strip("[]")
+                d["embedding"] = np.array([float(x) for x in emb_str.split(",")], dtype=np.float32)
             chunks.append(d)
-        conn.close()
+        return chunks
+    import sqlite3
+    _SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "rag_store.db")
+    c2 = sqlite3.connect(_SQLITE_PATH)
+    c2.row_factory = sqlite3.Row
+    for r in c2.execute("""
+        SELECT c.id, c.doc_id, c.text, c.page, c.heading, c.chunk_index, c.embedding,
+               d.filename, d.title, d.source
+        FROM chunks c JOIN documents d ON c.doc_id = d.id
+    """).fetchall():
+        d = dict(r)
+        d["embedding"] = np.frombuffer(d["embedding"], dtype=np.float32)
+        chunks.append(d)
+    c2.close()
     return chunks
 
 
+def vector_search(query_vec: np.ndarray, top_k: int = 10) -> List[Dict[str, Any]]:
+    """pgvector 余弦距离检索（<=>），返回带距离的结果"""
+    conn = _get_pg()
+    if get_storage_mode() != "pg" or not conn:
+        return []
+    cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+    q_str = "[" + ",".join(str(float(x)) for x in query_vec.tolist()) + "]"
+    cur.execute("""
+        SELECT c.id, c.doc_id, c.text, c.page, c.heading, c.chunk_index,
+               d.filename, d.title, d.source,
+               (c.embedding <=> %s::vector) AS distance
+        FROM chunks c JOIN documents d ON c.doc_id = d.id
+        ORDER BY c.embedding <=> %s::vector
+        LIMIT %s
+    """, (q_str, q_str, top_k))
+    results = []
+    for r in cur.fetchall():
+        results.append(dict(r))
+    return results
+
+
 def find_duplicate(filename: str) -> Optional[Dict[str, Any]]:
-    """按文件名检测重复文档"""
-    if get_storage_mode() == "sqlite_memory":
-        conn = _sqlite_conn()
-        conn.row_factory = sqlite3.Row
-        row = conn.execute("SELECT * FROM documents WHERE filename=?", (filename,)).fetchone()
-        conn.close()
-        return dict(row) if row else None
-    return None
+    conn = _get_pg()
+    if get_storage_mode() == "pg" and conn:
+        cur = conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor)
+        cur.execute("SELECT * FROM documents WHERE filename=%s", (filename,))
+        r = cur.fetchone()
+        return dict(r) if r else None
+    import sqlite3
+    _SQLITE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data", "rag_store.db")
+    c2 = sqlite3.connect(_SQLITE_PATH)
+    c2.row_factory = sqlite3.Row
+    r = c2.execute("SELECT * FROM documents WHERE filename=?", (filename,)).fetchone()
+    c2.close()
+    return dict(r) if r else None
