@@ -88,7 +88,9 @@ def validate_sql(sql: str) -> str:
             raise SqlValidationError(f"包含危险函数: {fn}")
 
     # 5. 表名白名单（提取 FROM/JOIN 后的表名）
-    tables_used = re.findall(r'(?:from|join)\s+([a-zA-Z_][a-zA-Z0-9_]*)', sql_lower)
+    # 先剥离 EXTRACT(... FROM ...) 这类函数内的 FROM，避免误抓 AGE/EXTRACT 为表名
+    sql_for_table = re.sub(r'extract\s*\([^)]*from[^)]*\)', '', sql_no_comment, flags=re.IGNORECASE)
+    tables_used = re.findall(r'(?:from|join)\s+([a-zA-Z_][a-zA-Z0-9_]*)', sql_for_table)
     for t in tables_used:
         if t not in ALLOWED_TABLES:
             raise SqlValidationError(f"表 [{t}] 不在允许访问的白名单内")

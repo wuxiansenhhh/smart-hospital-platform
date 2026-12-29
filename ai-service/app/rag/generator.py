@@ -1,5 +1,9 @@
 """
-RAG 答案生成：统一 LLM 客户端 + 无依据拒答 + 来源引用
+RAG 答案生成：统一 LLM 客户端 + 证据充分性门控 + 无依据拒答 + 来源引用
+双层门控:
+  1. 检索层相关性阈值 (SEMANTIC_RELEVANCE_THRESHOLD)
+  2. 生成层证据充分性判断 (LLM 判断是否足以回答)
+阈值只在 dev_set 上调参, eval_set 不用于调参。
 """
 import os
 import re
@@ -7,6 +11,10 @@ from typing import List, Dict, Any
 
 from .retriever import retrieve_hybrid, retrieve_bm25, retrieve_semantic
 from app.llm import client as llm_client
+
+# 相关性阈值(余弦相似度, 向量已归一化, 范围[-1,1])。低于此值视为无关文档。
+# 该阈值在 dev_set 上调参确定。
+SEMANTIC_RELEVANCE_THRESHOLD = 0.60
 
 
 def _call_llm(prompt: str) -> str:
@@ -18,6 +26,25 @@ def _call_llm(prompt: str) -> str:
         max_tokens=800,
     )
     return resp["content"] if resp["ok"] else ""
+
+
+def _filter_relevant(chunks: List[Dict[str, Any]], mode: str) -> List[Dict[str, Any]]:
+    """
+    检索层门控: 按相关性阈值过滤无关文档。
+    - semantic/hybrid: 用 vector_score(余弦相似度)过滤
+    - bm25: 无相似度分数, 保留(由生成层门控兜底)
+    """
+    if mode == "bm25":
+        return chunks
+    relevant = []
+    for c in chunks:
+        sim = float(c.get("vector_score") or 0.0)
+        # hybrid 模式 vector_score 可能为 0 (走RRF), 用 final_score 兜底
+        if sim == 0.0:
+            sim = float(c.get("final_score") or 0.0)
+        if sim >= SEMANTIC_RELEVANCE_THRESHOLD:
+            relevant.append(c)
+    return relevant
 
 
 def _build_context(chunks: List[Dict[str, Any]]) -> str:
@@ -44,6 +71,9 @@ def generate_answer(query: str, top_k: int = 4, mode: str = "hybrid") -> Dict[st
     else:
         chunks = retrieve_hybrid(query, top_k=top_k)
 
+    # 2. 检索层门控: 过滤无关文档
+    chunks = _filter_relevant(chunks, mode)
+
     if not chunks:
         return {
             "query": query,
@@ -51,16 +81,17 @@ def generate_answer(query: str, top_k: int = 4, mode: str = "hybrid") -> Dict[st
             "has_evidence": False,
             "mode": mode,
             "sources": [],
+            "refused": True,
         }
 
-    # 2. 构造上下文
+    # 3. 构造上下文
     context = _build_context(chunks)
 
-    # 3. 生成答案
+    # 4. 生成答案
     prompt = f"""请根据以下参考资料回答用户问题。要求：
 1. 只使用参考资料中的信息，不要编造
 2. 回答末尾用 [资料编号] 标注引用来源
-3. 如果参考资料不足以回答，直接说明
+3. 如果参考资料不足以回答，直接说明"根据现有知识库无法回答"
 
 参考资料：
 {context}
@@ -69,7 +100,7 @@ def generate_answer(query: str, top_k: int = 4, mode: str = "hybrid") -> Dict[st
 
     answer = _call_llm(prompt)
 
-    # 4. 无 LLM Key 时的降级：返回检索摘要
+    # 5. 无 LLM Key 时的降级：返回检索摘要
     llm_used = bool(answer)
     if not answer:
         answer = "（本地模式，未调用大模型）以下是知识库中检索到的相关内容：\n\n"
@@ -77,7 +108,10 @@ def generate_answer(query: str, top_k: int = 4, mode: str = "hybrid") -> Dict[st
             src = c.get("title") or c.get("filename") or "未知来源"
             answer += f"[资料{i}] {src}：{c['text'][:200]}...\n"
 
-    # 5. 来源引用列表
+    # 6. 生成层门控: 判断 LLM 是否明确拒答
+    refused = bool(answer) and ("无法回答" in answer or "不足以" in answer or "没有检索到" in answer)
+
+    # 7. 来源引用列表
     sources = []
     for i, c in enumerate(chunks, 1):
         sources.append({
@@ -92,8 +126,9 @@ def generate_answer(query: str, top_k: int = 4, mode: str = "hybrid") -> Dict[st
     return {
         "query": query,
         "answer": answer,
-        "has_evidence": True,
+        "has_evidence": not refused,
         "llm_used": llm_used,
         "mode": mode,
         "sources": sources,
+        "refused": refused,
     }
