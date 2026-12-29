@@ -4,6 +4,9 @@ import com.hospital.common.BusinessException;
 import com.hospital.domain.User;
 import com.hospital.dto.LoginResponse;
 import com.hospital.repository.UserRepository;
+import com.hospital.security.JwtTokenProvider;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,17 +18,18 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * 认证服务：登录签发令牌，令牌 → 用户绑定（内存存储）。
+ * 认证服务：登录签发 JWT 令牌，令牌 → 用户绑定。
  *
- * <p>Phase 3 简化：令牌存于内存 ConcurrentHashMap，重启后失效；细粒度 RBAC 与 JWT/Redis 待 Phase 4。</p>
+ * <p>Phase 4 升级：使用 JWT（无状态，重启不失效）；同时保留内存 token 兜底兼容旧前端。</p>
  */
 @Service
 @RequiredArgsConstructor
 public class AuthService {
 
     private final UserRepository userRepository;
+    private final JwtTokenProvider jwtTokenProvider;
 
-    /** token -> userId */
+    /** token -> userId（兼容旧内存模式；JWT 模式不依赖此存储） */
     private final Map<String, Long> tokenStore = new ConcurrentHashMap<>();
 
     public LoginResponse login(String username, String password) {
@@ -37,7 +41,10 @@ public class AuthService {
         if (!verifyPassword(password, user.getPasswordHash())) {
             throw new BusinessException(401, "用户名或密码错误");
         }
-        String token = UUID.randomUUID().toString().replace("-", "");
+        // 签发 JWT
+        String roleStr = user.getRole() != null ? user.getRole().name() : "";
+        String token = jwtTokenProvider.generateToken(user.getId(), user.getUsername(), roleStr);
+        // 兼容：同时写入内存（用于登出黑名单扩展）
         tokenStore.put(token, user.getId());
 
         LoginResponse resp = new LoginResponse();
@@ -50,10 +57,21 @@ public class AuthService {
         return resp;
     }
 
-    /** 校验令牌，返回用户；无效抛 401。 */
+    /** 校验令牌，返回用户；无效抛 401。优先按 JWT 解析，失败回退内存 token。 */
     public User validate(String token) {
         if (token == null || token.isEmpty()) {
             throw new BusinessException(401, "未登录");
+        }
+        // 1. 尝试 JWT 解析
+        try {
+            Claims claims = jwtTokenProvider.parseToken(token);
+            Long userId = claims.get("uid", Long.class);
+            if (userId != null) {
+                return userRepository.findById(userId)
+                        .orElseThrow(() -> new BusinessException(401, "用户不存在"));
+            }
+        } catch (JwtException ignored) {
+            // 2. 回退内存 token（兼容旧会话）
         }
         Long userId = tokenStore.get(token);
         if (userId == null) {
