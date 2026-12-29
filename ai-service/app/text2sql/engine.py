@@ -93,7 +93,14 @@ def validate_sql(sql: str) -> str:
         if t not in ALLOWED_TABLES:
             raise SqlValidationError(f"表 [{t}] 不在允许访问的白名单内")
 
-    # 6. 自动追加 LIMIT（如果没有）
+    # 6. 敏感字段黑名单（禁止直接 SELECT 患者隐私字段）
+    for table, cols in SENSITIVE_COLUMNS.items():
+        for col in cols:
+            # 匹配 SELECT 子句中直接出现该字段
+            if re.search(r'\b' + re.escape(col) + r'\b', sql_no_comment):
+                raise SqlValidationError(f"敏感字段 [{col}] 禁止查询（患者隐私保护）")
+
+    # 7. 自动追加 LIMIT（如果没有）
     if not re.search(r'\blimit\s+\d+', sql_lower):
         sql_clean = sql_clean.rstrip() + " LIMIT 500"
 
