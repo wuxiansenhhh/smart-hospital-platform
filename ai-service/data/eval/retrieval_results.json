@@ -1,0 +1,32 @@
+{
+  "bm25": {
+    "recall@1": 0.8529411764705882,
+    "recall@3": 0.9705882352941176,
+    "recall@5": 0.9705882352941176,
+    "mrr": 0.9068627450980392,
+    "avg_latency_ms": 310.64838018172827,
+    "no_answer_correct": 3,
+    "no_answer_total": 5,
+    "answered": 34
+  },
+  "semantic": {
+    "recall@1": 0.9117647058823529,
+    "recall@3": 1.0,
+    "recall@5": 1.0,
+    "mrr": 0.9558823529411765,
+    "avg_latency_ms": 382.6004541837252,
+    "no_answer_correct": 0,
+    "no_answer_total": 5,
+    "answered": 34
+  },
+  "hybrid": {
+    "recall@1": 0.8823529411764706,
+    "recall@3": 0.9705882352941176,
+    "recall@5": 1.0,
+    "mrr": 0.9289215686274509,
+    "avg_latency_ms": 682.8068097432455,
+    "no_answer_correct": 0,
+    "no_answer_total": 5,
+    "answered": 34
+  }
+}

@@ -5,13 +5,19 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from app.rag.parser import parse_document
 from app.rag.chunker import chunk_document
 from app.rag.embedder import embed_texts
-from app.rag.store import upsert_document, list_documents
+from app.rag.store import upsert_document, list_documents, find_duplicate
 
 KNOWLEDGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "knowledge")
 
-files = ["门诊挂号管理制度.md", "急诊抢救工作流程.md", "医保报销政策指引.md"]
+# 导入 knowledge 目录下全部 .md 文档（已存在的跳过）
+all_files = sorted([f for f in os.listdir(KNOWLEDGE_DIR) if f.endswith(".md")])
+print(f"待导入文档: {len(all_files)} 份")
 
-for fname in files:
+for fname in all_files:
+    # 重复检测
+    if find_duplicate(fname):
+        print(f"跳过(已存在): {fname}")
+        continue
     fpath = os.path.join(KNOWLEDGE_DIR, fname)
     title = os.path.splitext(fname)[0]
     doc_id = "doc-" + uuid.uuid4().hex[:12]
