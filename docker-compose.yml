@@ -16,7 +16,7 @@ services:
     environment:
       POSTGRES_DB: hospital
       POSTGRES_USER: hospital
-      POSTGRES_PASSWORD: hospital123
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME}
       TZ: Asia/Shanghai
     ports:
       - "5432:5432"
@@ -73,7 +73,7 @@ services:
       SPRING_PROFILES_ACTIVE: dev          # 连接真实 PG/Redis
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/hospital
       SPRING_DATASOURCE_USERNAME: hospital
-      SPRING_DATASOURCE_PASSWORD: hospital123
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-CHANGE_ME}
       SPRING_REDIS_HOST: redis
       SPRING_REDIS_PORT: "6379"
       AI_SERVICE_URL: http://ai-service:8000

@@ -13,7 +13,8 @@ with open(env_path, encoding="utf-8") as f:
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip()
 
-conn = psycopg2.connect(host="localhost", port=5432, dbname="postgres", user="postgres", password="hospital123")
+conn = psycopg2.connect(host="localhost", port=5432, dbname="postgres",
+                         user="postgres", password=env["POSTGRES_ADMIN_PASSWORD"])
 conn.set_isolation_level(ISOLATION_LEVEL_AUTOCOMMIT)
 cur = conn.cursor()
 

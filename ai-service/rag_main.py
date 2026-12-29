@@ -210,10 +210,10 @@ def nl_query(req: NlQueryRequest):
     """
     自然语言 → SQL → 安全校验 → 只读执行 → 表格数据
     """
-    # 数据库连接（从环境变量读取，不硬编码）
-    db_url = os.getenv("RAG_PG_URL", "postgresql://hospital:hospital123@localhost:5432/hospital")
+    # 数据库连接（从环境变量读取，不硬编码；占位符仅提示需配置）
+    db_url = os.getenv("RAG_PG_URL", "postgresql://hospital_ro:CHANGE_ME@localhost:5432/hospital_eval")
     db_user = os.getenv("RAG_PG_USER", "hospital_ro")
-    db_password = os.getenv("RAG_PG_PASSWORD", "hospital123")
+    db_password = os.getenv("RAG_PG_PASSWORD", "")
 
     # 1. 提取 schema（首次会连接数据库，失败时用静态白名单兜底）
     schema = extract_schema(db_url, db_user, db_password)
