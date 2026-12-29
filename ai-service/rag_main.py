@@ -259,3 +259,8 @@ def nl_query(req: NlQueryRequest):
         "error": result.get("error"),
         "auto_fixed": result.get("auto_fixed", False),
     }
+
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8002)

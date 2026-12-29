@@ -147,7 +147,7 @@ tomcat-docbase.*/
   - `frontend/.env.docker` 已提交，但三项值均为空，无敏感信息。
   - 唯一存在的 `.pem` 位于 `ai-service/.venv311/Lib/site-packages/pip/_vendor/certifi/` 与 `ai-service/site-packages311/certifi/`，属第三方依赖，已被忽略规则排除。
   - 未发现 `.key` / `.p12` / `.jks`。
-- **需要你知悉的既有明文口令**：`docker-compose.yml` 与 `backend/src/main/resources/application-dev.yml` 中含本地开发/容器默认口令（PostgreSQL 默认口令 `hospital123`）。判断为**演示用默认值而非真实生产凭据**，因此：
+- **需要你知悉的既有明文口令**：`docker-compose.yml` 与 `backend/src/main/resources/application-dev.yml` 中含本地开发/容器默认口令（PostgreSQL 默认口令 `CHANGE_ME`）。判断为**演示用默认值而非真实生产凭据**，因此：
   - 未擅自修改其内容（遵守"含真实密钥的配置不擅自改"的约束）；
   - 未纳入本报告的明文清单，只做类别说明；
   - 建议后续引入 `.env` + 环境变量注入，在报告中另行登记。
@@ -411,7 +411,7 @@ FastAPI（8000）与 PostgreSQL（5432）在本链路中**未被使用**。
 
 1. `start-dev.ps1` 第 2 步（FastAPI）会失败：`D:\Tools\python39\python.exe` 缺少 `uvicorn`/`fastapi`。不影响孪生链路，但会让"一键启动"看起来失败。
 2. 后端与前端进程随启动终端关闭而退出，没有守护机制（本阶段为验收临时启动，未引入进程管理）。
-3. 默认口令 `hospital123` 仍以明文存在于 `docker-compose.yml` / `application-dev.yml`（本地开发默认值）。
+3. 默认口令 `CHANGE_ME` 仍以明文存在于 `docker-compose.yml` / `application-dev.yml`（本地开发默认值）。
 
 ### 后端
 

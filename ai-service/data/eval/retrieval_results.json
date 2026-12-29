@@ -4,7 +4,7 @@
     "recall@3": 0.9705882352941176,
     "recall@5": 0.9705882352941176,
     "mrr": 0.9068627450980392,
-    "avg_latency_ms": 310.64838018172827,
+    "avg_latency_ms": 258.2596571017534,
     "no_answer_correct": 3,
     "no_answer_total": 5,
     "answered": 34
@@ -14,7 +14,7 @@
     "recall@3": 1.0,
     "recall@5": 1.0,
     "mrr": 0.9558823529411765,
-    "avg_latency_ms": 382.6004541837252,
+    "avg_latency_ms": 393.9335957551614,
     "no_answer_correct": 0,
     "no_answer_total": 5,
     "answered": 34
@@ -24,7 +24,7 @@
     "recall@3": 0.9705882352941176,
     "recall@5": 1.0,
     "mrr": 0.9289215686274509,
-    "avg_latency_ms": 682.8068097432455,
+    "avg_latency_ms": 656.613276554988,
     "no_answer_correct": 0,
     "no_answer_total": 5,
     "answered": 34
