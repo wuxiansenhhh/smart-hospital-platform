@@ -37,70 +37,27 @@
 
 ## 系统架构图
 
-```mermaid
-flowchart TD
-    FE[前端 React 5173] -->|HTTP /api| BE[Spring Boot 后端 8080]
-    BE -->|JWT 认证| AUTH[AuthInterceptor]
-    BE -->|代理| AIService[Python AI 服务 8002]
-    BE -->|JPA| BizDB[(业务库 H2/PG)]
-    AIService -->|向量检索| PGV[(PostgreSQL pgvector)]
-    AIService -->|Text-to-SQL| RO[(hospital_ro 只读账户)]
-    AIService -->|LLM生成| LLM[DeepSeek API]
-    subgraph AI服务
-        RAG[RAG 检索]
-        T2S[Text-to-SQL]
-        AGENT[统一智能体]
-        MON[监控统计]
-    end
-    AIService --> RAG & T2S & AGENT & MON
-```
+![系统架构图](docs/images/architecture.png)
+
+> 架构示意图：展示四层（前端 / Spring Boot 后端 / Python FastAPI AI 服务 / PostgreSQL）的分层关系与数据流向。
 
 ## RAG 核心调用流程
 
-```mermaid
-sequenceDiagram
-    participant U as 用户
-    participant F as 前端
-    participant B as 后端代理
-    participant P as Python服务
-    participant R as pgvector
-    participant L as DeepSeek
-    U->>F: 提问"挂号时间"
-    F->>B: POST /api/knowledge/ask
-    B->>P: 代理转发
-    P->>P: BGE嵌入问题
-    P->>R: 余弦相似度检索 top3
-    R-->>P: chunks
-    P->>P: 阈值0.60门控过滤
-    P->>L: 带资料生成答案
-    L-->>P: 答案+引用
-    P-->>B: {answer, sources}
-    B-->>F: 返回展示
-```
+![RAG 流程](docs/images/rag-flow.png)
+
+> 从文档输入到带引用回答的完整链路。说明：图中 HNSW 索引为已建但**未实测出加速收益**的规划项（见已知限制）。
 
 ## Text-to-SQL 核心调用流程
 
-```mermaid
-flowchart LR
-    Q[自然语言问题] --> LLM[DeepSeek生成SQL]
-    LLM --> V[安全校验: SELECT-only<br/>表白名单<br/>敏感字段拦截]
-    V -->|通过| RO[hospital_ro只读执行]
-    V -->|拒绝| ER[返回安全拦截原因]
-    RO --> R[表格结果]
-```
+![Text-to-SQL 流程](docs/images/text2sql-flow.png)
+
+> 自然语言到只读 SQL 执行的安全链路。说明：图中"全流程审计留痕"为**规划项**，当前操作审计日志表未建（见已知限制）。
 
 ## 智能体调度流程
 
-```mermaid
-flowchart TD
-    Q[用户问题] --> SC[医疗安全检查]
-    SC -->|诊断类| HC[标记需人工确认]
-    SC --> IR[LLM意图路由]
-    IR -->|制度类| RAG[RAG工具]
-    IR -->|统计类| SQL[Text-to-SQL工具]
-    RAG & SQL --> TR[执行轨迹记录]
-    TR --> OUT[结果+trace返回]
-```
+![智能体调度](docs/images/agent-dispatch.png)
+
+> LLM 意图路由与工具分发。说明：安全控制层中的"操作审计与可追溯"为**规划项**，当前为轻量状态机实现（见已知限制）。
 
 ## 数据库及安全设计
 
@@ -227,17 +184,17 @@ hospital/
 
 ## 已知限制及未完成事项（如实）
 
-1. 无答案误拒率 40%（阈值权衡）
+1. 有答案问题抽样误拒率 40%（2/5，小样本，阈值权衡）
 2. HNSW 已建但未验证加速收益（数据量小）
 3. 统一智能体为轻量状态机 + LLM 意图路由，**非完整 LangGraph 多智能体架构**
 4. Docker Compose 未实际运行验证
 5. 操作审计日志表未建（JWT 已做）
 6. ECG 模型推理未深度集成进智能体
-7. 浏览器截图未生成（渲染器节流），用 URL+内容长度作证据
+7. 暂未提供系统运行截图
 
 ## AI 辅助开发说明
 
-本项目由开发者使用 AI 编程工具（Trae）辅助完成。所有代码、配置、测试结果均基于真实运行验证，关键缺陷（如 SQL 校验器误判、RAG 拒答门控）通过真实测试发现并修复，非 AI 自动生成的虚构结果。
+本项目由开发者使用 AI 编程工具（Trae）辅助完成。核心功能及所列评估指标经过实际运行验证，关键缺陷（如 SQL 校验器误判、RAG 拒答门控）通过真实测试发现并修复，非 AI 自动生成的虚构结果。
 
 ---
 
