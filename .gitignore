@@ -83,5 +83,11 @@ ai-service/site-packages311/
 ai-service/data/uploads/
 ai-service/data/rag_store.db
 ai-service/data/*.db
+# 数据库备份与导出文件（敏感数据，禁止入库）
+*.db.bak
+*.sqlite
+*.sqlite3
+*.dump
+*.sql.bak
 __pycache__/
 *.pyc

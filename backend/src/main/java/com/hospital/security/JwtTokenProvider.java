@@ -15,7 +15,9 @@ import java.util.Map;
 
 /**
  * JWT 工具类：签发与校验令牌。
- * 密钥从配置项 app.jwt.secret 读取，不硬编码；默认有效期 12 小时。
+ * 密钥必须通过环境变量 JWT_SECRET 注入，不提供任何可用于生产签名的默认值；
+ * 缺少有效密钥或长度不足时直接拒绝启动（fail-fast）。
+ * 默认有效期 12 小时。
  */
 @Component
 public class JwtTokenProvider {
@@ -24,9 +26,14 @@ public class JwtTokenProvider {
     private final long expirationMs;
 
     public JwtTokenProvider(
-            @Value("${app.jwt.secret:hospital-dev-jwt-secret-key-please-change-in-production-2026}") String secret,
+            @Value("${app.jwt.secret:}") String secret,
             @Value("${app.jwt.expiration-ms:43200000}") long expirationMs) {
-        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        if (secret == null || secret.trim().length() < 32) {
+            throw new IllegalStateException(
+                "JWT_SECRET 未配置或长度不足（至少32字符），拒绝启动。" +
+                "请通过环境变量 JWT_SECRET 注入强随机密钥。");
+        }
+        this.key = Keys.hmacShaKeyFor(secret.trim().getBytes(StandardCharsets.UTF_8));
         this.expirationMs = expirationMs;
     }
 
