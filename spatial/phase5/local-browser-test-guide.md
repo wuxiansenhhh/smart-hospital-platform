@@ -41,7 +41,7 @@ Get-Service | Where-Object { $_.Name -match 'redis' -or $_.DisplayName -match 'r
 Test-NetConnection 127.0.0.1 -Port 6379
 ```
 
-若采用 PostgreSQL/Redis 的 `dev` profile，则项目 `application-dev.yml` 默认连接 `localhost:5432/hospital`（用户名 `hospital`，密码 `hospital123`）及 Redis `localhost:6379`。也可由 `SPRING_DATASOURCE_URL`、`SPRING_DATASOURCE_USERNAME`、`SPRING_DATASOURCE_PASSWORD`、`SPRING_REDIS_HOST`、`SPRING_REDIS_PORT` 覆盖。仅在确认本机服务和数据卷后使用已有 Docker Compose：
+若采用 PostgreSQL/Redis 的 `dev` profile，则项目 `application-dev.yml` 默认连接 `localhost:5432/hospital`（用户名 `hospital`，密码 `CHANGE_ME`）及 Redis `localhost:6379`。也可由 `SPRING_DATASOURCE_URL`、`SPRING_DATASOURCE_USERNAME`、`SPRING_DATASOURCE_PASSWORD`、`SPRING_REDIS_HOST`、`SPRING_REDIS_PORT` 覆盖。仅在确认本机服务和数据卷后使用已有 Docker Compose：
 
 ```powershell
 docker compose up -d postgres redis

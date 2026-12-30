@@ -1,0 +1,404 @@
+{
+  "summary": {
+    "gen_ok": 30,
+    "valid_ok": 29,
+    "exec_ok": 29,
+    "total": 30,
+    "avg_latency_ms": 5.0
+  },
+  "results": [
+    {
+      "q": "一共有多少个科室？",
+      "sql": "SELECT COUNT(*) AS department_count FROM department;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS department_count FROM department;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.0,
+      "sample": [
+        "(6,)"
+      ]
+    },
+    {
+      "q": "一共有多少名医生？",
+      "sql": "SELECT COUNT(*) AS doctor_count FROM doctor;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS doctor_count FROM doctor;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.1,
+      "sample": [
+        "(6,)"
+      ]
+    },
+    {
+      "q": "一共有多少名患者？",
+      "sql": "SELECT COUNT(*) AS patient_count FROM patient;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS patient_count FROM patient;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 3.1,
+      "sample": [
+        "(60,)"
+      ]
+    },
+    {
+      "q": "一共有多少条就诊记录？",
+      "sql": "SELECT COUNT(*) AS visit_count FROM visit;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS visit_count FROM visit;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.6,
+      "sample": [
+        "(200,)"
+      ]
+    },
+    {
+      "q": "急诊科的就诊记录有多少条？",
+      "sql": "SELECT COUNT(*) FROM visit v JOIN department d ON v.dept_id = d.id WHERE d.name = '急诊科';",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) FROM visit v JOIN department d ON v.dept_id = d.id WHERE d.name ",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 8.2,
+      "sample": [
+        "(33,)"
+      ]
+    },
+    {
+      "q": "已完成的就诊有多少条？",
+      "sql": "SELECT COUNT(*) AS completed_visit_count FROM visit WHERE status = 'COMPLETED';",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS completed_visit_count FROM visit WHERE status = 'COMPLETED';",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 3.0,
+      "sample": [
+        "(108,)"
+      ]
+    },
+    {
+      "q": "门诊就诊有多少条？",
+      "sql": "SELECT COUNT(*) FROM visit WHERE visit_type = 'OUTPATIENT';",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) FROM visit WHERE visit_type = 'OUTPATIENT';",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.0,
+      "sample": [
+        "(150,)"
+      ]
+    },
+    {
+      "q": "收费总金额是多少？",
+      "sql": "SELECT COALESCE(SUM(amount), 0) AS total_amount FROM payment;",
+      "expect": "number",
+      "sql_preview": "SELECT COALESCE(SUM(amount), 0) AS total_amount FROM payment;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 7.4,
+      "sample": [
+        "(Decimal('151656.74'),)"
+      ]
+    },
+    {
+      "q": "平均每次就诊收费多少？",
+      "sql": "SELECT AVG(t.total_amount) AS avg_amount_per_visit FROM (SELECT v.id, COALESCE(SUM(p.amount), 0) AS total_amount FROM visit v LEFT JOIN payment p ON p.visit_id = v.id GROUP BY v.id) t;",
+      "expect": "number",
+      "sql_preview": "SELECT AVG(t.total_amount) AS avg_amount_per_visit FROM (SELECT v.id, COALESCE(S",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 8.5,
+      "sample": [
+        "(Decimal('758.2837000000000000'),)"
+      ]
+    },
+    {
+      "q": "收费最高的一笔是多少？",
+      "sql": "SELECT MAX(amount) AS max_amount FROM payment;",
+      "expect": "number",
+      "sql_preview": "SELECT MAX(amount) AS max_amount FROM payment;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.2,
+      "sample": [
+        "(Decimal('1997.33'),)"
+      ]
+    },
+    {
+      "q": "微信支付的订单有多少笔？",
+      "sql": "SELECT COUNT(*) FROM payment WHERE method = '微信支付';",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) FROM payment WHERE method = '微信支付';",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.4,
+      "sample": [
+        "(0,)"
+      ]
+    },
+    {
+      "q": "各科室的就诊数量分别是多少？",
+      "sql": "SELECT d.name AS dept_name, COUNT(v.id) AS visit_count FROM department d LEFT JOIN visit v ON v.dept_id = d.id GROUP BY d.id, d.name ORDER BY visit_count DESC;",
+      "expect": "group_list",
+      "sql_preview": "SELECT d.name AS dept_name, COUNT(v.id) AS visit_count FROM department d LEFT JO",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 6,
+      "elapsed_ms": 14.1,
+      "sample": [
+        "('骨科', 38)",
+        "('妇产科', 37)",
+        "('儿科', 34)"
+      ]
+    },
+    {
+      "q": "各付费方式的金额分别是多少？",
+      "sql": "SELECT method, SUM(amount) AS total_amount FROM payment GROUP BY method ORDER BY total_amount DESC;",
+      "expect": "group_list",
+      "sql_preview": "SELECT method, SUM(amount) AS total_amount FROM payment GROUP BY method ORDER BY",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 4,
+      "elapsed_ms": 3.4,
+      "sample": [
+        "('INSURANCE', Decimal('46465.16'))",
+        "('ALIPAY', Decimal('41284.18'))",
+        "('CASH', Decimal('31964.13'))"
+      ]
+    },
+    {
+      "q": "各个职称的医生数量是多少？",
+      "sql": "SELECT title, COUNT(*) AS doctor_count FROM doctor GROUP BY title ORDER BY doctor_count DESC;",
+      "expect": "group_list",
+      "sql_preview": "SELECT title, COUNT(*) AS doctor_count FROM doctor GROUP BY title ORDER BY docto",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 4,
+      "elapsed_ms": 0.8,
+      "sample": [
+        "('主任医师', 2)",
+        "('主治医师', 2)",
+        "('副主任医师', 1)"
+      ]
+    },
+    {
+      "q": "开了多少张处方？",
+      "sql": "SELECT COUNT(*) AS prescription_count FROM prescription;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS prescription_count FROM prescription;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 3.6,
+      "sample": [
+        "(111,)"
+      ]
+    },
+    {
+      "q": "布洛芬一共开了几次？",
+      "sql": "SELECT COUNT(*) FROM prescription WHERE drug_name = '布洛芬';",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) FROM prescription WHERE drug_name = '布洛芬';",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 3.0,
+      "sample": [
+        "(28,)"
+      ]
+    },
+    {
+      "q": "最贵的药品是哪个，价格多少？",
+      "sql": "SELECT drug_name, price FROM prescription ORDER BY price DESC LIMIT 1;",
+      "expect": "row",
+      "sql_preview": "SELECT drug_name, price FROM prescription ORDER BY price DESC LIMIT 1;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 5.7,
+      "sample": [
+        "('布洛芬', Decimal('78.96'))"
+      ]
+    },
+    {
+      "q": "2026年1月份有多少条就诊记录？",
+      "sql": "SELECT COUNT(*) FROM visit WHERE started_at::date >= '2026-01-01' AND started_at::date < '2026-02-01';",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) FROM visit WHERE started_at::date >= '2026-01-01' AND started_at",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.0,
+      "sample": [
+        "(17,)"
+      ]
+    },
+    {
+      "q": "哪个科室的医生最多？",
+      "sql": "SELECT d.name AS dept_name, COUNT(doc.id) AS doctor_count FROM department d JOIN doctor doc ON doc.dept_id = d.id GROUP BY d.id, d.name ORDER BY doctor_count DESC LIMIT 1;",
+      "expect": "row",
+      "sql_preview": "SELECT d.name AS dept_name, COUNT(doc.id) AS doctor_count FROM department d JOIN",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.6,
+      "sample": [
+        "('骨科', 1)"
+      ]
+    },
+    {
+      "q": "就诊次数最多的医生是谁？",
+      "sql": "SELECT d.id, d.name, COUNT(v.id) AS visit_count FROM doctor d JOIN visit v ON v.doctor_id = d.id GROUP BY d.id, d.name ORDER BY visit_count DESC LIMIT 1;",
+      "expect": "row",
+      "sql_preview": "SELECT d.id, d.name, COUNT(v.id) AS visit_count FROM doctor d JOIN visit v ON v.",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 8.6,
+      "sample": [
+        "(6, '赵磊', 40)"
+      ]
+    },
+    {
+      "q": "男患者有多少人？",
+      "sql": "SELECT COUNT(*) AS male_patient_count FROM patient WHERE gender = 0;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS male_patient_count FROM patient WHERE gender = 0;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 2.5,
+      "sample": [
+        "(30,)"
+      ]
+    },
+    {
+      "q": "女患者有多少人？",
+      "sql": "SELECT COUNT(*) AS female_patient_count FROM patient WHERE gender = 1;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS female_patient_count FROM patient WHERE gender = 1;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 2.7,
+      "sample": [
+        "(30,)"
+      ]
+    },
+    {
+      "q": "平均患者年龄是多少？",
+      "sql": "SELECT AVG(EXTRACT(YEAR FROM AGE(CURRENT_DATE, birth_date))) AS avg_patient_age FROM patient;",
+      "expect": "number",
+      "sql_preview": "SELECT AVG(EXTRACT(YEAR FROM AGE(CURRENT_DATE, birth_date))) AS avg_patient_age ",
+      "valid": false,
+      "error": "表 [age] 不在允许访问的白名单内"
+    },
+    {
+      "q": "总共有多少种不同的药品？",
+      "sql": "SELECT COUNT(DISTINCT drug_name) AS drug_count FROM prescription;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(DISTINCT drug_name) AS drug_count FROM prescription;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 3.1,
+      "sample": [
+        "(5,)"
+      ]
+    },
+    {
+      "q": "处方总金额是多少？",
+      "sql": "SELECT SUM(price) AS total_prescription_amount FROM prescription;",
+      "expect": "number",
+      "sql_preview": "SELECT SUM(price) AS total_prescription_amount FROM prescription;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.8,
+      "sample": [
+        "(Decimal('4633.51'),)"
+      ]
+    },
+    {
+      "q": "未付费的就诊有多少条？",
+      "sql": "SELECT COUNT(*) FROM visit v LEFT JOIN payment p ON p.visit_id = v.id WHERE p.id IS NULL;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) FROM visit v LEFT JOIN payment p ON p.visit_id = v.id WHERE p.id",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 6.4,
+      "sample": [
+        "(50,)"
+      ]
+    },
+    {
+      "q": "进行中的就诊有多少条？",
+      "sql": "SELECT COUNT(*) FROM visit WHERE status = 'IN_PROGRESS';",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) FROM visit WHERE status = 'IN_PROGRESS';",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 4.1,
+      "sample": [
+        "(40,)"
+      ]
+    },
+    {
+      "q": "每个月的就诊量趋势如何？",
+      "sql": "SELECT TO_CHAR(started_at, 'YYYY-MM') AS month, COUNT(*) AS visit_count FROM visit GROUP BY TO_CHAR(started_at, 'YYYY-MM') ORDER BY month;",
+      "expect": "group_list",
+      "sql_preview": "SELECT TO_CHAR(started_at, 'YYYY-MM') AS month, COUNT(*) AS visit_count FROM vis",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 10,
+      "elapsed_ms": 8.6,
+      "sample": [
+        "('2026-01', 17)",
+        "('2026-02', 19)",
+        "('2026-03', 20)"
+      ]
+    },
+    {
+      "q": "内科有几名医生？",
+      "sql": "SELECT COUNT(*) AS doctor_count FROM doctor d JOIN department dep ON d.dept_id = dep.id WHERE dep.name = '内科';",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) AS doctor_count FROM doctor d JOIN department dep ON d.dept_id =",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 5.6,
+      "sample": [
+        "(1,)"
+      ]
+    },
+    {
+      "q": "收费超过1000元的订单有多少笔？",
+      "sql": "SELECT COUNT(*) FROM payment WHERE amount > 1000;",
+      "expect": "single_number",
+      "sql_preview": "SELECT COUNT(*) FROM payment WHERE amount > 1000;",
+      "valid": true,
+      "status": "exec_ok",
+      "row_count": 1,
+      "elapsed_ms": 3.5,
+      "sample": [
+        "(80,)"
+      ]
+    }
+  ]
+}

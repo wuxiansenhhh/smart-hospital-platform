@@ -58,7 +58,7 @@ Write-Host "   前端：    http://localhost" -ForegroundColor White
 Write-Host "   后端 API：http://localhost:8080" -ForegroundColor White
 Write-Host "   Swagger： http://localhost:8080/swagger-ui.html" -ForegroundColor White
 Write-Host "   AI 服务： http://localhost:8000/docs" -ForegroundColor White
-Write-Host "   PG：      localhost:5432 (hospital/hospital123)" -ForegroundColor White
+Write-Host "   PG：      localhost:5432 (用户/密码见 .env，勿硬编码)" -ForegroundColor White
 Write-Host "   Redis：   localhost:6379" -ForegroundColor White
 Write-Host ""
 Write-Host "查看日志：  docker compose logs -f" -ForegroundColor Gray

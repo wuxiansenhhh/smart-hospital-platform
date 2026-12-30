@@ -50,6 +50,10 @@ management:
 app:
   ai-service-url: ${AI_SERVICE_URL:http://localhost:8000}
   agent-service-url: ${AGENT_SERVICE_URL:http://localhost:8001}
+  # JWT 密钥：必须由环境变量 JWT_SECRET 注入，无默认值；缺失时 JwtTokenProvider 拒绝启动
+  jwt:
+    secret: ${JWT_SECRET:}
+    expiration-ms: 43200000
   # 演示数据总开关：默认关闭；6.2C 的 demo profile 才能显式开启
   demo-data:
     enabled: false

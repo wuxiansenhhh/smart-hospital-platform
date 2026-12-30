@@ -1,0 +1,5 @@
+# 测试专用配置：为单元/集成测试提供专用 JWT 密钥（非生产密钥）
+# 仅用于 src/test 加载的上下文，不进入生产打包
+app:
+  jwt:
+    secret: test-only-jwt-secret-key-for-unit-tests-not-for-production-use-32chars-min
