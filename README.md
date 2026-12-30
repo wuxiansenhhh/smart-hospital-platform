@@ -4,7 +4,7 @@
 >
 > 一个基于 Spring Boot + React + Python AI 服务的全栈医院信息化平台，集成 RAG 知识库问答、Text-to-SQL 自然语言查询、数据治理中心、统一智能体调度与 AI 监控。所有演示数据均为**合成数据**，不含真实患者隐私。
 
-[English](#english-summary) | [启动教程](#windows-本地启动教程) | [测试报告](#真实测试与评估结果) | [面试题](docs/interview)
+[English](#english-summary) | [启动教程](#windows-本地启动教程) | [测试报告](#真实测试与评估结果) | [架构文档](docs/01-architecture.md)
 
 ---
 
@@ -221,7 +221,7 @@ hospital/
 │   ├── app/agents/  统一智能体调度
 │   ├── app/monitoring/ 监控API
 │   └── rag_main.py  FastAPI 入口
-├── docs/            验收报告 + 面试学习材料
+├── docs/            架构/数据库/API 文档 + 运行验收报告
 └── spatial/        三维可视化素材
 ```
 
@@ -245,5 +245,3 @@ hospital/
 ## English Summary
 
 **Smart Hospital AI Platform** — a full-stack hospital information system (Spring Boot + React + Python FastAPI) that adds three AI modules on top of a legacy HIS: RAG knowledge-base QA (BGE embeddings + pgvector + BM25 hybrid retrieval), Text-to-SQL analytics (DeepSeek-generated SQL with three-layer security and a read-only DB role), and a data-governance center (rule-based quality scanning with masking). A lightweight LLM-routed agent dispatches tasks to the right tool, flagging medical-diagnosis questions for human confirmation. All data is synthetic; no real patient information is used.
-
-> 面向不同岗位的项目描述与指标口径说明，见 [docs/interview/RESUME.md](docs/interview/RESUME.md)；系统学习与面试材料，见 [docs/interview/LEARNING.md](docs/interview/LEARNING.md)。
