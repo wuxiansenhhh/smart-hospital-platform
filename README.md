@@ -10,11 +10,11 @@
 
 ## 项目背景与业务场景
 
-面向医院信息化建设岗位求职展示。传统医院系统（HIS）能管理业务数据，但缺乏 AI 能力：医务人员查制度要翻文档、做统计要找信息科写 SQL、数据质量没人管。本平台在保留原有业务系统的基础上，叠加三个 AI 模块：
+传统医院信息系统（HIS）能管理日常业务数据，但普遍缺乏智能化辅助能力：医务人员查阅制度需翻阅纸质或散落的文档、业务人员做统计需依赖信息科编写固定 SQL、数据质量问题缺乏自动发现机制。本项目在保留原有 HIS 业务功能的基础上，叠加三个 AI 应用模块，探索医疗信息化场景下的大模型落地路径：
 
-1. **RAG 知识库问答**：把医院制度文档向量化，医务人员自然语言提问，带引用来源
-2. **Text-to-SQL 数据分析**：业务人员用自然语言查统计（如"各科室就诊量"），LLM 生成安全 SQL
-3. **数据治理中心**：自动扫描数据质量问题（缺失/重复/异常），脱敏展示
+1. **RAG 知识库问答**：将医院制度文档向量化，医务人员以自然语言提问，系统检索相关片段并生成带引用来源的答案
+2. **Text-to-SQL 数据分析**：业务人员用自然语言描述统计需求，大模型生成经过安全校验的只读 SQL 并返回表格结果
+3. **数据治理中心**：基于规则引擎自动扫描数据质量问题（缺失/重复/异常/跨表不一致），并对敏感字段脱敏展示
 
 ## 核心功能
 
@@ -119,15 +119,18 @@ flowchart TD
 
 ### RAG 检索评估（39 条小规模合成评估集，34 有答案 + 5 无答案）
 
-| 方案 | Recall@3 | Recall@5 | MRR | 延迟 |
-|---|---|---|---|---|
-| BM25 | 0.971 | 0.971 | 0.907 | 258ms |
-| **BGE 语义（默认）** | 1.000 | 1.000 | 0.956 | 394ms |
-| 混合 RRF | 0.971 | 1.000 | 0.929 | 657ms |
+> 以下 Recall@K / MRR 仅针对 **34 条有答案问题**计算（分子=期望文档是否进入前 K 名），5 条无答案问题不计入检索召回，单独统计拒答。
 
-- 无答案拒答率：**5/5 = 100%**（阈值 0.60 双层门控）
-- **已知限制**：有答案误拒率 40%（阈值权衡，dev_set 调参）
-- **HNSW 索引已建**，当前 102 chunks 走顺序扫描，未验证加速收益（万级数据才生效）
+| 检索方案 | Recall@3 | Recall@5 | MRR | 平均延迟 |
+|---|---|---|---|---|
+| BM25 关键词 | 0.971 (33/34) | 0.971 (33/34) | 0.907 | 258ms |
+| **BGE 语义（默认方案）** | 1.000 (34/34) | 1.000 (34/34) | 0.956 | 394ms |
+| BM25+BGE 混合 RRF | 0.971 (33/34) | 1.000 (34/34) | 0.929 | 657ms |
+
+- **默认方案选择**：依据上述真实评估，BGE 语义检索在 Recall@3 与 MRR 上最优，因此作为默认；混合 RRF 保留用于对比，不强制采用。
+- **无答案问题拒答**：5 条无答案问题（知识库中确无答案）经双层门控全部正确拒答，拒答率 **5/5 = 100%**（检索层余弦相似度阈值 0.60 + 生成层证据充分性判断）。
+- **已知限制（如实）**：在 5 条有答案问题抽样中，有 2 条被阈值误拒，**有答案误拒率 2/5 = 40%**（小样本抽样，反映 precision/recall 权衡；阈值仅在开发集调参，未在最终验收集反复调参）。
+- **HNSW 向量索引**：已在 pgvector 中创建，但当前语料规模（102 个文本块）下未实测出检索加速收益，不对索引加速效果作任何性能承诺。
 
 ### Text-to-SQL 评估（30 条真实 DeepSeek 生成）
 
@@ -146,27 +149,60 @@ flowchart TD
 
 ## Windows 本地启动教程
 
-```bash
-# 前置：PostgreSQL 16 + pgvector 已安装运行
-# 1. 配置环境变量
-cd ai-service
-cp .env.example .env   # 填入真实密码和 DEEPSEEK_API_KEY
+### 前置依赖
+- JDK 17、Maven 3.8+
+- Node.js 16+（npm）
+- Python 3.10
+- PostgreSQL 16（含 pgvector 扩展）
 
-# 2. 启动 AI 服务（端口 8002）
+### 步骤 1：配置环境变量
+```bash
+cd ai-service
+cp .env.example .env   # 编辑 .env，填入真实数据库密码与 DEEPSEEK_API_KEY
+```
+> 数据库密码与 API Key 只写入本地 `.env`（已被 .gitignore 排除），绝不提交。
+
+### 步骤 2：创建 Python 虚拟环境（首次）
+```bash
+cd ai-service
+python -m venv .venv310
+.venv310/Scripts/activate
+pip install -r requirements.txt
+# 若 BGE 模型下载慢，设置镜像：
+# set HF_ENDPOINT=https://hf-mirror.com
+```
+
+### 步骤 3：注入 JWT_SECRET（后端启动必需）
+后端采用 fail-fast 设计，缺少有效 JWT_SECRET（≥32字符）会拒绝启动。
+```powershell
+# PowerShell（当前会话）
+$env:JWT_SECRET = "你的强随机密钥至少32个字符"
+```
+> 此密钥仅用于本地演示，**不可作为生产部署默认凭据**。
+
+### 步骤 4：按顺序启动四个服务
+```bash
+# ① 确认 PostgreSQL 已运行（5432 端口）
+
+# ② 启动 AI 服务（端口 8002）
+cd ai-service
 .venv310/Scripts/python.exe rag_main.py
 
-# 3. 启动后端（端口 8080）
-cd ../backend
+# ③ 启动后端（端口 8080，需已设置 JWT_SECRET）
+cd backend
 mvn spring-boot:run
 
-# 4. 启动前端（端口 5173）
-cd ../frontend
+# ④ 启动前端（端口 5173）
+cd frontend
 npm install   # 首次
 npm run dev
-
-# 5. 浏览器访问 http://localhost:5173
-#    登录账号: admin / 123456
 ```
+> 也可直接运行项目根目录的 `start-dev.ps1` 一键启动（会自动注入开发占位 JWT_SECRET）。
+
+### 步骤 5：访问系统
+- 浏览器打开 http://localhost:5173
+- 登录账号：**admin / 123456**
+- ⚠️ 该账号密码仅用于本地合成数据演示，**严禁作为实际部署的默认凭据**，生产环境必须修改。
 
 ## 项目目录说明
 
@@ -210,10 +246,4 @@ hospital/
 
 **Smart Hospital AI Platform** — a full-stack hospital information system (Spring Boot + React + Python FastAPI) that adds three AI modules on top of a legacy HIS: RAG knowledge-base QA (BGE embeddings + pgvector + BM25 hybrid retrieval), Text-to-SQL analytics (DeepSeek-generated SQL with three-layer security and a read-only DB role), and a data-governance center (rule-based quality scanning with masking). A lightweight LLM-routed agent dispatches tasks to the right tool, flagging medical-diagnosis questions for human confirmation. All data is synthetic; no real patient information is used.
 
-## 简历项目描述
-
-**智慧医院 AI 平台（Java + Python 全栈）**
-- 基于 Spring Boot + React + PostgreSQL/pgvector 构建医院 AI 平台，集成 RAG 知识库问答、Text-to-SQL 自然语言查询、数据治理三大模块
-- RAG：BGE-small-zh 512 维向量 + BM25 + RRF 混合检索，39 条评估集 Recall@5=1.0、MRR=0.956，双层门控拒答率 100%
-- Text-to-SQL：DeepSeek 真实生成 SQL，30 条问题执行成功率 100%，只读账户 + 三层安全防护
-- 认证：JWT(HS256) 无状态认证替代内存 token，103 项基线测试零回归
+> 面向不同岗位的项目描述与指标口径说明，见 [docs/interview/RESUME.md](docs/interview/RESUME.md)；系统学习与面试材料，见 [docs/interview/LEARNING.md](docs/interview/LEARNING.md)。
